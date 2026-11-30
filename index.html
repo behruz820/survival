@@ -1,4 +1,6 @@
 HTML
+
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -55,7 +57,7 @@ HTML
       box-shadow: 0 6px 16px rgba(0,0,0,0.45);
     }
 
-    /* Kontekstli Harakat Tugmalari */
+    /* Kontekstli Harakat Tugmalari (klaviatura yozuvi ko'rinmaydi) */
     #action-zone {
       position: fixed; right: 20px; bottom: 22px; z-index: 25;
       display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
@@ -80,7 +82,7 @@ HTML
       background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(6px);
     }
     #modal-box {
-      width: 100%; max-width: 640px; max-height: 82vh; overflow-y: auto;
+      width: 100%; max-width: 660px; max-height: 82vh; overflow-y: auto;
       background: #0f172a; border: 1px solid rgba(148,163,184,0.28);
       border-radius: 16px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
@@ -122,9 +124,9 @@ HTML
       <div class="hud-sub" id="world-sub">Binolar: 5/20 | Aholi: 12 | Ovqat: 150 | Koordinata: (0, 0)</div>
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:flex-start;">
-      <button class="btn-pill gold" id="btn-open-upgrade">Rivojlanish (5 Bosqich)</button>
+      <button class="btn-pill gold" id="btn-open-upgrade">Bino Qurish</button>
       <button class="btn-pill" id="btn-open-warehouse">Katta Ombor</button>
-      <button class="btn-pill secondary" id="btn-open-map">60k Xarita</button>
+      <button class="btn-pill secondary" id="btn-open-map">Menyu</button>
     </div>
   </div>
 
@@ -172,30 +174,30 @@ HTML
     };
 
     const ALL_20_BUILDINGS = [
-      { id: "b1",  tierReq: 1, baseName: "Asosiy Uy",         kind: "home",     x: -24,  z: -16 },
-      { id: "b2",  tierReq: 1, baseName: "Aholi Yig'ini",     kind: "council",  x: 0,    z: -24 },
-      { id: "b3",  tierReq: 1, baseName: "Tegirmon",          kind: "mill",     x: 24,   z: -16 },
-      { id: "b4",  tierReq: 1, baseName: "Katta Ombor",       kind: "storage",  x: -22,  z: 18 },
-      { id: "b5",  tierReq: 1, baseName: "Turar Joy Uyi 1",   kind: "house",    x: 22,   z: 18 },
+      { id: "b1",  tierReq: 1, baseName: "Asosiy Uy",          kind: "home",     x: -22,  z: -14 },
+      { id: "b2",  tierReq: 1, baseName: "Aholi Yig'ini",      kind: "council",  x: 0,    z: -22 },
+      { id: "b3",  tierReq: 1, baseName: "Tegirmon",           kind: "mill",     x: 22,   z: -14 },
+      { id: "b4",  tierReq: 1, baseName: "Katta Ombor",        kind: "storage",  x: -22,  z: 16 },
+      { id: "b5",  tierReq: 1, baseName: "Turar Joy Uyi 1",    kind: "house",    x: 22,   z: 16 },
 
-      { id: "b6",  tierReq: 2, baseName: "Ustaxona",          kind: "workshop", x: -46,  z: -6 },
-      { id: "b7",  tierReq: 2, baseName: "Turar Joy Uyi 2",   kind: "house",    x: 46,   z: -6 },
+      { id: "b6",  tierReq: 2, baseName: "Ustaxona",           kind: "workshop", x: -46,  z: -6 },
+      { id: "b7",  tierReq: 2, baseName: "Turar Joy Uyi 2",    kind: "house",    x: 46,   z: -6 },
 
-      { id: "b8",  tierReq: 3, baseName: "Uch Qavatli Bino",  kind: "multi",    x: -46,  z: 24 },
-      { id: "b9",  tierReq: 3, baseName: "Temirchixona",      kind: "smith",    x: 46,   z: 24 },
-      { id: "b10", tierReq: 3, baseName: "Tibbiyot Punkti",   kind: "clinic",   x: -24,  z: -48 },
+      { id: "b8",  tierReq: 3, baseName: "Uch Qavatli Bino",   kind: "multi",    x: -46,  z: 24 },
+      { id: "b9",  tierReq: 3, baseName: "Temirchixona",       kind: "smith",    x: 46,   z: 24 },
+      { id: "b10", tierReq: 3, baseName: "Tibbiyot Punkti",    kind: "clinic",   x: -24,  z: -48 },
       { id: "b11", tierReq: 3, baseName: "Qo'riqchi Minorasi", kind: "tower",    x: 24,   z: -48 },
 
-      { id: "b12", tierReq: 4, baseName: "Qal'a",             kind: "castle",   x: 0,    z: -74 },
-      { id: "b13", tierReq: 4, baseName: "Graflik Saroyi",    kind: "palace",   x: -74,  z: -24 },
-      { id: "b14", tierReq: 4, baseName: "Ta'minot Markazi",  kind: "depot",    x: 74,   z: -24 },
-      { id: "b15", tierReq: 4, baseName: "Harbiy Tayyorlov",   kind: "barracks", x: -74,  z: 24 },
+      { id: "b12", tierReq: 4, baseName: "Qal'a",              kind: "castle",   x: 0,    z: -74 },
+      { id: "b13", tierReq: 4, baseName: "Graflik Saroyi",     kind: "palace",   x: -74,  z: -24 },
+      { id: "b14", tierReq: 4, baseName: "Ta'minot Markazi",   kind: "depot",    x: 74,   z: -24 },
+      { id: "b15", tierReq: 4, baseName: "Harbiy Tayyorlov",    kind: "barracks", x: -74,  z: 24 },
 
-      { id: "b16", tierReq: 5, baseName: "Qirollik Qasri",    kind: "royal",    x: 74,   z: 24 },
-      { id: "b17", tierReq: 5, baseName: "Qirollik Kengashi", kind: "council",  x: -50,  z: -72 },
-      { id: "b18", tierReq: 5, baseName: "Qirollik Xazinasi", kind: "treasury", x: 50,   z: -72 },
-      { id: "b19", tierReq: 5, baseName: "Buyuk Tegirmon",    kind: "mill",     x: -50,  z: 56 },
-      { id: "b20", tierReq: 5, baseName: "Qirollik Qo'riqchisi",kind: "tower",   x: 50,   z: 56 }
+      { id: "b16", tierReq: 5, baseName: "Qirollik Qasri",     kind: "royal",    x: 74,   z: 24 },
+      { id: "b17", tierReq: 5, baseName: "Qirollik Kengashi",  kind: "council",  x: -50,  z: -72 },
+      { id: "b18", tierReq: 5, baseName: "Qirollik Xazinasi",  kind: "treasury", x: 50,   z: -72 },
+      { id: "b19", tierReq: 5, baseName: "Buyuk Tegirmon",     kind: "mill",     x: -50,  z: 56 },
+      { id: "b20", tierReq: 5, baseName: "Qirollik Qo'riqchisi", kind: "tower",   x: 50,   z: 56 }
     ];
 
     const STAGE_TITLES_BY_KIND = {
@@ -222,10 +224,10 @@ HTML
       civTier: 1,
       buildingLevels: {},
       warehouse: {
-        yogoch: 120, gosht: 90,
-        tosh: 110,   temir: 60,
-        tuya: 10,    oltin: 80,
-        suv: 140,    baliq: 85
+        yogoch: 160, gosht: 110,
+        tosh: 150,   temir: 85,
+        tuya: 14,    oltin: 100,
+        suv: 180,    baliq: 110
       },
       ratesPerSec: {
         yogoch: 0, gosht: 0,
@@ -260,16 +262,16 @@ HTML
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
     }
 
     // =========================================================================
-    // 2. THREE.JS SAHNA, KAMERA VA TO'LIQ 3D GAVDALI ODAM + YUK KO'TARISH
+    // 2. THREE.JS SAHNA, KAMERA VA TO'LIQ 3D GAVDALI ODAM
     // =========================================================================
     const container = document.getElementById("canvas-wrap");
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x69a7d8);
-    scene.fog = new THREE.FogExp2(0x69a7d8, 0.0022);
+    scene.fog = new THREE.FogExp2(0x69a7d8, 0.002);
 
     const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 1200);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -286,7 +288,7 @@ HTML
     dirLight.position.set(45, 75, 35);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.set(1024, 1024);
-    const dCam = 85;
+    const dCam = 95;
     dirLight.shadow.camera.left = -dCam;
     dirLight.shadow.camera.right = dCam;
     dirLight.shadow.camera.top = dCam;
@@ -297,6 +299,91 @@ HTML
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
+    const fxGroup = new THREE.Group();
+    scene.add(fxGroup);
+    let particleSystem = null;
+    let particleMode = null;
+    let animatedRings = [];
+    let animatedWaves = [];
+
+    function clearFxGroup() {
+      while (fxGroup.children.length > 0) {
+        fxGroup.remove(fxGroup.children[0]);
+      }
+      particleSystem = null;
+      particleMode = null;
+      animatedRings = [];
+      animatedWaves = [];
+    }
+
+    function spawnAmbientParticles(mode, colorHex, count = 140, spreadX = 120, spreadZ = 140, maxY = 18) {
+      particleMode = mode;
+      const positions = new Float32Array(count * 3);
+      const speeds = new Float32Array(count);
+
+      for (let i = 0; i < count; i++) {
+        positions[i * 3]     = (Math.random() - 0.5) * spreadX;
+        positions[i * 3 + 1] = 0.5 + Math.random() * maxY;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * spreadZ - 20;
+        speeds[i] = 0.6 + Math.random() * 1.4;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geo.userData = { speeds, spreadX, spreadZ, maxY };
+
+      const mat = new THREE.PointsMaterial({
+        color: colorHex,
+        size: mode === "snow" ? 0.55 : mode === "sand" ? 0.42 : 0.48,
+        transparent: true,
+        opacity: 0.85
+      });
+
+      particleSystem = new THREE.Points(geo, mat);
+      fxGroup.add(particleSystem);
+    }
+
+    function updateAmbientEffects(dt, elapsed) {
+      animatedRings.forEach((ring, idx) => {
+        ring.rotation.z += dt * (idx % 2 === 0 ? 1.3 : -1.1);
+        const pulse = 1 + Math.sin(elapsed * 3 + idx) * 0.06;
+        ring.scale.set(pulse, pulse, 1);
+      });
+
+      animatedWaves.forEach((w, idx) => {
+        w.position.y = 0.14 + Math.sin(elapsed * 2.2 + idx * 0.9) * 0.12;
+        const s = 1 + Math.sin(elapsed * 1.8 + idx) * 0.07;
+        w.scale.set(s, 1, s);
+      });
+
+      if (!particleSystem) return;
+      const attr = particleSystem.geometry.attributes.position;
+      const { speeds, spreadX, maxY } = particleSystem.geometry.userData;
+      const arr = attr.array;
+
+      for (let i = 0; i < arr.length / 3; i++) {
+        const sp = speeds[i];
+        if (particleMode === "snow") {
+          arr[i * 3 + 1] -= dt * 2.6 * sp;
+          arr[i * 3]     += Math.sin(elapsed * 1.5 + i) * dt * 0.9;
+          if (arr[i * 3 + 1] < 0.2) arr[i * 3 + 1] = maxY;
+        } else if (particleMode === "sand") {
+          arr[i * 3]     += dt * 4.5 * sp;
+          arr[i * 3 + 1] += Math.sin(elapsed * 2.5 + i) * dt * 0.5;
+          if (arr[i * 3] > spreadX / 2) arr[i * 3] = -spreadX / 2;
+        } else if (particleMode === "leaves") {
+          arr[i * 3 + 1] -= dt * 1.3 * sp;
+          arr[i * 3]     += Math.cos(elapsed * 1.8 + i) * dt * 0.8;
+          if (arr[i * 3 + 1] < 0.3) arr[i * 3 + 1] = maxY;
+        } else if (particleMode === "bubbles" || particleMode === "cave") {
+          arr[i * 3 + 1] += dt * 1.5 * sp;
+          arr[i * 3]     += Math.sin(elapsed * 2.0 + i) * dt * 0.6;
+          if (arr[i * 3 + 1] > maxY) arr[i * 3 + 1] = 0.4;
+        }
+      }
+      attr.needsUpdate = true;
+    }
+
     function createFullBodyHuman({ shirtHex = 0x1d4ed8, pantsHex = 0x1e293b, hairHex = 0x231f20, skinHex = 0xe8b896, carryType = null }) {
       const root = new THREE.Group();
 
@@ -306,7 +393,6 @@ HTML
       const pantsMat = new THREE.MeshStandardMaterial({ color: pantsHex, roughness: 0.7 });
       const bootMat  = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.8 });
 
-      // Uzun oyoqlar (0.95)
       const legGeo = new THREE.BoxGeometry(0.22, 0.95, 0.24);
       const leftLegPivot = new THREE.Group();
       leftLegPivot.position.set(-0.15, 0.95, 0);
@@ -326,12 +412,10 @@ HTML
       rightBoot.position.set(0, -0.9, 0.05);
       rightLegPivot.add(rightLeg, rightBoot);
 
-      // Uzun gavda (0.85)
       const torso = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.85, 0.28), shirtMat);
       torso.position.set(0, 0.95 + 0.425, 0);
       torso.castShadow = true;
 
-      // Uzun qo'llar (0.78)
       const armGeo = new THREE.BoxGeometry(0.17, 0.78, 0.18);
       const leftArmPivot = new THREE.Group();
       leftArmPivot.position.set(-0.37, 1.74, 0);
@@ -349,7 +433,6 @@ HTML
       rightHand.position.y = -0.74;
       rightArmPivot.add(rightArm, rightHand);
 
-      // Bosh
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 1.82, 0);
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), skinMat);
@@ -359,7 +442,6 @@ HTML
       hair.position.set(0, 0.26, -0.02);
       headGroup.add(head, hair);
 
-      // Agar yuk ko'targan ishchi bo'lsa: qo'llari oldinga ko'tarilib qop yoki sandiq ko'taradi
       let cargoMesh = null;
       if (carryType === "sack") {
         cargoMesh = new THREE.Mesh(
@@ -393,38 +475,38 @@ HTML
     }
 
     const player = createFullBodyHuman({ shirtHex: 0x1d4ed8, pantsHex: 0x1e293b, hairHex: 0x111827 });
-    player.position.set(0, 0, 8);
+    player.position.set(0, 0, 6);
     scene.add(player);
 
     // =========================================================================
-    // 3. AHOLI (NPC) 3D GAVDALARI — TASHQARIDA YUK BILAN VA BINOLAR ICHIDA
+    // 3. AHOLI (NPC) 3D GAVDALARI
     // =========================================================================
     const npcGroup = new THREE.Group();
     scene.add(npcGroup);
-    let npcs = []; // { mesh, role, waypoints, wpIndex, waitTimer, speed }
+    let npcs = [];
 
     function getNpcRoleConfig(role) {
       if (role === "mill") {
         return {
           shirtHex: 0x15803d, pantsHex: 0x365314, hairHex: 0x451a03, carryType: "sack",
-          waypoints: [new THREE.Vector3(24, 0, -10), new THREE.Vector3(-22, 0, 12), new THREE.Vector3(0, 0, -14)]
+          waypoints: [new THREE.Vector3(22, 0, -8), new THREE.Vector3(-22, 0, 10), new THREE.Vector3(0, 0, -14)]
         };
       }
       if (role === "sex") {
         return {
           shirtHex: 0x0369a1, pantsHex: 0x1e3a8a, hairHex: 0x1f2937, carryType: "crate",
-          waypoints: [new THREE.Vector3(-22, 0, 12), new THREE.Vector3(68, 0, 4), new THREE.Vector3(114, 0, 0)]
+          waypoints: [new THREE.Vector3(-22, 0, 10), new THREE.Vector3(68, 0, 4), new THREE.Vector3(114, 0, 0)]
         };
       }
       if (role === "builder") {
         return {
           shirtHex: 0xb45309, pantsHex: 0x334155, hairHex: 0x0f172a, carryType: null,
-          waypoints: [new THREE.Vector3(-34, 0, -28), new THREE.Vector3(34, 0, -28), new THREE.Vector3(34, 0, 30), new THREE.Vector3(-34, 0, 30)]
+          waypoints: [new THREE.Vector3(-34, 0, -28), new THREE.Vector3(34, 0, -28), new THREE.Vector3(34, 0, 28), new THREE.Vector3(-34, 0, 28)]
         };
       }
       return {
         shirtHex: 0x64748b, pantsHex: 0x1e293b, hairHex: 0x3f2e21, carryType: null,
-        waypoints: [new THREE.Vector3(-16, 0, 6), new THREE.Vector3(16, 0, 6), new THREE.Vector3(0, 0, -10)]
+        waypoints: [new THREE.Vector3(-14, 0, 6), new THREE.Vector3(14, 0, 6), new THREE.Vector3(0, 0, -10)]
       };
     }
 
@@ -434,7 +516,6 @@ HTML
       }
       npcs = [];
 
-      // Agar bino ichida bo'lsak, bino ichidagi 3D ishchilarni joylashtiramiz
       if (state.insideBuilding) {
         const b = state.insideBuilding;
         const lvl = state.buildingLevels[b.id] || 1;
@@ -455,21 +536,14 @@ HTML
           npcGroup.add(mesh);
 
           npcs.push({
-            mesh,
-            role: iw.role,
-            waypoints: [
-              new THREE.Vector3(iw.x, 0, iw.z),
-              new THREE.Vector3(iw.x + 2.2, 0, iw.z + 1.5)
-            ],
-            wpIndex: 0,
-            waitTimer: 1.2 + idx * 0.7,
-            speed: 2.1
+            mesh, role: iw.role,
+            waypoints: [new THREE.Vector3(iw.x, 0, iw.z), new THREE.Vector3(iw.x + 2.2, 0, iw.z + 1.5)],
+            wpIndex: 0, waitTimer: 1.2 + idx * 0.7, speed: 2.1
           });
         });
         return;
       }
 
-      // Asosiy olam (Shahar) tashqarisidagi 3D aholi
       if (state.currentWorld !== "main") return;
 
       const visibleCount = Math.min(state.population, 28);
@@ -494,9 +568,7 @@ HTML
         );
 
         npcs.push({
-          mesh,
-          role,
-          waypoints: shiftedWaypoints,
+          mesh, role, waypoints: shiftedWaypoints,
           wpIndex: (i + 1) % shiftedWaypoints.length,
           waitTimer: Math.random() * 1.4,
           speed: 3.3 + Math.random() * 1.6
@@ -587,6 +659,7 @@ HTML
       while (worldGroup.children.length > 0) {
         worldGroup.remove(worldGroup.children[0]);
       }
+      clearFxGroup();
       interactables = [];
       doorMeshes = {};
       colliders = [];
@@ -810,7 +883,7 @@ HTML
 
       interactables.push({
         id: "act_rest",
-        label: "Dam olish (Quvvatni tiklash)",
+        label: "Dam olish",
         actionType: "rest_bed",
         style: "",
         pos: new THREE.Vector3(bedPos.x + 2.2, 0, bedPos.z),
@@ -825,7 +898,7 @@ HTML
 
       interactables.push({
         id: "act_council",
-        label: "Aholi va Ishlarni Taqsimlash",
+        label: "Aholi va Ishlar",
         actionType: "open_council",
         style: "purple",
         pos: new THREE.Vector3(deskPos.x, 0, deskPos.z + 2.1),
@@ -840,7 +913,7 @@ HTML
 
       interactables.push({
         id: "act_mill_food",
-        label: "Oziq-ovqat Tayyorlash (+30 Ovqat)",
+        label: "Oziq-ovqat Tayyorlash",
         actionType: "mill_food",
         style: "amber",
         pos: new THREE.Vector3(millPos.x, 0, millPos.z + 2.3),
@@ -868,22 +941,129 @@ HTML
     }
 
     // =========================================================================
-    // 6. ASOSIY OLAM, SHARQIY G'OR VA 4 RESURS OLAMI (BOSHIDA YASHIL O'RMON + MUHIT)
+    // 6. ASOSIY OLAM (KO'L, DARYO, ADIRLAR, DARAXTLAR VA MO'L RESURSLAR) + 4 OLAM
     // =========================================================================
+    function addGreenTree(x, z, scale = 1.0) {
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45 * scale, 0.7 * scale, 4.5 * scale, 8),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 })
+      );
+      trunk.position.set(x, 2.25 * scale, z);
+      trunk.castShadow = true;
+
+      const crown1 = new THREE.Mesh(
+        new THREE.ConeGeometry(2.8 * scale, 5.5 * scale, 8),
+        new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 })
+      );
+      crown1.position.set(x, 6.2 * scale, z);
+      crown1.castShadow = true;
+
+      const crown2 = new THREE.Mesh(
+        new THREE.ConeGeometry(2.1 * scale, 4.2 * scale, 8),
+        new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 })
+      );
+      crown2.position.set(x, 8.6 * scale, z);
+      worldGroup.add(trunk, crown1, crown2);
+    }
+
     function buildMainWorld() {
       clearWorldGroup();
       state.insideBuilding = null;
       scene.background = new THREE.Color(0x69a7d8);
-      scene.fog = new THREE.FogExp2(0x69a7d8, 0.0022);
+      scene.fog = new THREE.FogExp2(0x69a7d8, 0.002);
 
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(520, 520),
+        new THREE.PlaneGeometry(540, 540),
         new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.9 })
       );
       ground.rotation.x = -Math.PI / 2;
       ground.receiveShadow = true;
       worldGroup.add(ground);
 
+      // Ko'l (janubi-g'arb) va daryo (ko'ldan sharqqa qarab oqadi)
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x0284c7, roughness: 0.2, metalness: 0.25, transparent: true, opacity: 0.9
+      });
+      const lake = new THREE.Mesh(new THREE.CircleGeometry(18, 28), waterMat);
+      lake.rotation.x = -Math.PI / 2;
+      lake.position.set(-56, 0.06, 56);
+      worldGroup.add(lake);
+
+      const river = new THREE.Mesh(new THREE.PlaneGeometry(140, 9), waterMat);
+      river.rotation.x = -Math.PI / 2;
+      river.position.set(16, 0.05, 56);
+      worldGroup.add(river);
+
+      // Daryo ustida yog'och ko'prik
+      const bridge = new THREE.Mesh(
+        new THREE.BoxGeometry(8, 0.5, 12),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 })
+      );
+      bridge.position.set(0, 0.35, 56);
+      worldGroup.add(bridge);
+
+      const lakeWave = new THREE.Mesh(
+        new THREE.RingGeometry(5.5, 6.1, 24),
+        new THREE.MeshBasicMaterial({ color: 0xe0f2fe, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+      );
+      lakeWave.rotation.x = -Math.PI / 2;
+      lakeWave.position.set(-56, 0.14, 56);
+      fxGroup.add(lakeWave);
+      animatedWaves.push(lakeWave);
+
+      // Adirlar va kichik tog'chalar (shimol va chekkalarda)
+      const hillCoords = [
+        { x: -78, z: -68, s: 1.5 }, { x: -42, z: -88, s: 1.8 },
+        { x: 44,  z: -88, s: 1.7 }, { x: 82,  z: -66, s: 1.4 },
+        { x: -96, z: 12,  s: 1.3 }, { x: 96,  z: 48,  s: 1.2 }
+      ];
+      hillCoords.forEach(h => {
+        const hill = new THREE.Mesh(
+          new THREE.ConeGeometry(16 * h.s, 9 * h.s, 7),
+          new THREE.MeshStandardMaterial({ color: 0x65a30d, roughness: 0.92 })
+        );
+        hill.position.set(h.x, 4.5 * h.s, h.z);
+        hill.castShadow = true;
+        hill.receiveShadow = true;
+        worldGroup.add(hill);
+      });
+
+      // Ko'plab daraxtlar (bino markazidan tashqarida)
+      const treeSpots = [
+        [-38, -36], [-14, -38], [14, -38], [38, -36],
+        [-38, 4],   [38, 4],    [-38, 38],  [38, 38],
+        [-74, 42],  [-34, 72],  [34, 72],   [74, 34]
+      ];
+      treeSpots.forEach(([tx, tz], idx) => addGreenTree(tx, tz, 0.95 + (idx % 3) * 0.15));
+
+      // Mo'l-ko'l resurs yig'ish nuqtalari (sensorli tugma yoki E tugmasi bilan yig'iladi)
+      const harvestSpots = [
+        { id: "res_wood_1",  label: "Yog'och Yig'ish", x: -34, z: -32, res: "yogoch", amt: 25, style: "" },
+        { id: "res_stone_1", label: "Tosh & Temir Yig'ish", x: 36, z: -76, res: "tosh", amt: 25, style: "blue", extraRes: "temir", extraAmt: 12 },
+        { id: "res_water_1", label: "Suv & Baliq Yig'ish", x: -48, z: 52, res: "suv", amt: 30, style: "blue", extraRes: "baliq", extraAmt: 15 },
+        { id: "res_meat_1",  label: "Go'sht & Yog'och", x: 34, z: 34, res: "gosht", amt: 18, style: "amber", extraRes: "yogoch", extraAmt: 15 }
+      ];
+
+      harvestSpots.forEach(hs => {
+        const marker = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.1, 1.4, 0.5, 14),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x78350f, roughness: 0.5 })
+        );
+        marker.position.set(hs.x, 0.25, hs.z);
+        worldGroup.add(marker);
+
+        interactables.push({
+          id: hs.id,
+          label: hs.label,
+          actionType: "harvest_spot",
+          style: hs.style,
+          pos: new THREE.Vector3(hs.x, 0, hs.z),
+          radius: 5.5,
+          data: hs
+        });
+      });
+
+      // Mudofaa panjarasi / devori
       const fenceRadius = 56 + state.civTier * 14;
       const fenceMat = new THREE.MeshStandardMaterial({
         color: state.civTier >= 4 ? 0x64748b : 0x78350f,
@@ -910,6 +1090,7 @@ HTML
       const activeBuildings = ALL_20_BUILDINGS.slice(0, tierInfo.buildingsCount);
       activeBuildings.forEach(b => buildRealisticExterior(b));
 
+      // Eng sharq tomonda G'or
       const caveX = 128, caveZ = 0;
       const caveGroup = new THREE.Group();
       caveGroup.position.set(caveX, 0, caveZ);
@@ -931,6 +1112,16 @@ HTML
       caveLabel.position.set(0, 14.5, 0);
       caveGroup.add(leftCliff, rightCliff, archTop, caveLabel);
       worldGroup.add(caveGroup);
+
+      const caveRing = new THREE.Mesh(
+        new THREE.TorusGeometry(3.2, 0.16, 10, 28),
+        new THREE.MeshBasicMaterial({ color: 0xc084fc })
+      );
+      caveRing.position.set(caveX - 4.2, 3.2, caveZ);
+      fxGroup.add(caveRing);
+      animatedRings.push(caveRing);
+
+      spawnAmbientParticles("leaves", 0xa7f3d0, 90, 180, 180, 16);
 
       interactables.push({
         id: "enter_east_cave",
@@ -974,6 +1165,14 @@ HTML
         );
         frame.position.set(p.x, 3.0, p.z);
 
+        const glowRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.95, 0.12, 8, 28),
+          new THREE.MeshBasicMaterial({ color: p.color })
+        );
+        glowRing.position.set(p.x, 3.0, p.z);
+        fxGroup.add(glowRing);
+        animatedRings.push(glowRing);
+
         const disc = new THREE.Mesh(
           new THREE.CircleGeometry(2.35, 24),
           new THREE.MeshBasicMaterial({ color: p.color, side: THREE.DoubleSide })
@@ -996,6 +1195,8 @@ HTML
         });
       });
 
+      spawnAmbientParticles("cave", 0xa855f7, 110, 48, 48, 12);
+
       interactables.push({
         id: "exit_cave_main",
         label: "Shaharga qaytish",
@@ -1008,29 +1209,6 @@ HTML
 
       player.position.set(0, 0, 11);
       showToast("G'or ichida 4 ta portal: O'rmon, Dengiz, Cho'l, Tog'");
-    }
-
-    function addGreenTree(x, z, scale = 1.0) {
-      const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.45 * scale, 0.7 * scale, 4.5 * scale, 8),
-        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 })
-      );
-      trunk.position.set(x, 2.25 * scale, z);
-      trunk.castShadow = true;
-
-      const crown1 = new THREE.Mesh(
-        new THREE.ConeGeometry(2.8 * scale, 5.5 * scale, 8),
-        new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 })
-      );
-      crown1.position.set(x, 6.2 * scale, z);
-      crown1.castShadow = true;
-
-      const crown2 = new THREE.Mesh(
-        new THREE.ConeGeometry(2.1 * scale, 4.2 * scale, 8),
-        new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 })
-      );
-      crown2.position.set(x, 8.6 * scale, z);
-      worldGroup.add(trunk, crown1, crown2);
     }
 
     function buildResourceWorld(wId) {
@@ -1048,7 +1226,6 @@ HTML
       scene.background = new THREE.Color(theme.sky);
       scene.fog = new THREE.FogExp2(theme.sky, 0.0028);
 
-      // 1) Boshlanish zonasi: hamma 4 olam boshida ozgina yashil o'rmon chizig'i (z: -10 dan +36 gacha)
       const entryForestGround = new THREE.Mesh(
         new THREE.PlaneGeometry(460, 48),
         new THREE.MeshStandardMaterial({ color: 0x3f7d20, roughness: 0.9 })
@@ -1058,7 +1235,6 @@ HTML
       entryForestGround.receiveShadow = true;
       worldGroup.add(entryForestGround);
 
-      // Boshlanish qismidagi yashil o'rmon daraxtlari (yo'lakning ikki chetida)
       for (let i = 0; i < 16; i++) {
         const side = i % 2 === 0 ? -1 : 1;
         const tx = side * (9 + (i % 5) * 7.5);
@@ -1066,7 +1242,6 @@ HTML
         addGreenTree(tx, tz, 0.9 + (i % 3) * 0.15);
       }
 
-      // 2) Qolgan asosiy olam qismi — o'z muhitiga mos (O'rmon, Dengiz, Cho'l, Tog')
       const mainBiomeGround = new THREE.Mesh(
         new THREE.PlaneGeometry(460, 420),
         new THREE.MeshStandardMaterial({
@@ -1080,7 +1255,6 @@ HTML
       mainBiomeGround.receiveShadow = true;
       worldGroup.add(mainBiomeGround);
 
-      // O'rmon va muhit o'rtasidagi o'tish chizig'i (sohil / qum chegarasi / tosh etagi)
       const borderMat = new THREE.MeshStandardMaterial({
         color: wId === "dengiz" ? 0xfde047 : wId === "chol" ? 0xca8a04 : wId === "tog" ? 0x475569 : 0x15803d,
         roughness: 0.9
@@ -1090,11 +1264,30 @@ HTML
       transitionStrip.position.set(0, 0.03, -10);
       worldGroup.add(transitionStrip);
 
-      // Muhit obyektlari (z < -14 hududida)
+      if (wId === "ormon") {
+        spawnAmbientParticles("leaves", 0x86efac, 150, 140, 140, 18);
+      } else if (wId === "chol") {
+        spawnAmbientParticles("sand", 0xfef08a, 180, 150, 140, 12);
+      } else if (wId === "tog") {
+        spawnAmbientParticles("snow", 0xf8fafc, 190, 140, 140, 22);
+      } else if (wId === "dengiz") {
+        spawnAmbientParticles("bubbles", 0xbae6fd, 130, 140, 130, 8);
+        for (let w = 0; w < 10; w++) {
+          const waveRing = new THREE.Mesh(
+            new THREE.RingGeometry(2.2, 2.7, 24),
+            new THREE.MeshBasicMaterial({ color: 0xe0f2fe, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+          );
+          waveRing.rotation.x = -Math.PI / 2;
+          waveRing.position.set(((w * 29) % 120) - 60, 0.08, -22 - w * 11);
+          fxGroup.add(waveRing);
+          animatedWaves.push(waveRing);
+        }
+      }
+
       for (let i = 0; i < 30; i++) {
         const px = ((i * 37) % 150) - 75;
         const pz = -18 - (i * 4.2);
-        if (Math.abs(px) < 12 && pz > -52 && pz < -22) continue; // Sex joyini bo'sh qoldiramiz
+        if (Math.abs(px) < 12 && pz > -52 && pz < -22) continue;
 
         if (wId === "ormon") {
           addGreenTree(px, pz, 1.15 + (i % 3) * 0.2);
@@ -1123,7 +1316,6 @@ HTML
         }
       }
 
-      // Dengiz olamida sex ostida yog'och platforma (pristan)
       if (wId === "dengiz") {
         const pier = new THREE.Mesh(
           new THREE.BoxGeometry(18, 0.8, 32),
@@ -1133,7 +1325,6 @@ HTML
         worldGroup.add(pier);
       }
 
-      // Ishlab chiqarish sexi
       const sexState = state.sexes[wId];
       const sexGroup = new THREE.Group();
       sexGroup.position.set(theme.pos.x, 0, theme.pos.z);
@@ -1157,7 +1348,7 @@ HTML
 
       interactables.push({
         id: `sex_action_${wId}`,
-        label: sexState.built ? `${theme.sexName} — Boshqaruv / Rivoj` : `${theme.sexName} qurish (30 Yog'och, 20 Tosh)`,
+        label: sexState.built ? `${theme.sexName} — Boshqaruv / Rivoj` : `${theme.sexName} qurish`,
         actionType: "manage_sex",
         style: sexState.built ? "blue" : "",
         pos: new THREE.Vector3(theme.pos.x, 0, theme.pos.z + 8.5),
@@ -1228,7 +1419,7 @@ HTML
     }, 1000);
 
     // =========================================================================
-    // 8. KAMERA (360°), SENSORLI JOYSTIK VA KONTEKSTLI TUGMALAR
+    // 8. BOSHQARUV: W A S D + JOYSTIK, E AMAL, R BINO QURISH, Q MENYU, SICHQONCHA
     // =========================================================================
     let camYaw = 0, camPitch = 0.52, camDist = 14;
     let isDraggingCam = false, lastPointerX = 0, lastPointerY = 0;
@@ -1259,6 +1450,7 @@ HTML
     const joyZone = document.getElementById("joy-zone");
     const joyKnob = document.getElementById("joy-knob");
     let joyActive = false, joyVec = { x: 0, y: 0 };
+    const keysDown = { w: false, a: false, s: false, d: false };
 
     function updateJoystick(clientX, clientY) {
       const rect = joyZone.getBoundingClientRect();
@@ -1281,8 +1473,18 @@ HTML
       joyKnob.style.transform = "translate(0px, 0px)";
     });
 
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    document.getElementById("modal-close").onclick = () => { modalBackdrop.style.display = "none"; };
+
+    function isModalOpen() {
+      return modalBackdrop.style.display === "flex";
+    }
+
     const actionZone = document.getElementById("action-zone");
     let lastActionSignature = "";
+    let currentNearbyList = [];
 
     function refreshActionButtons() {
       const nearby = interactables
@@ -1290,6 +1492,8 @@ HTML
         .filter(x => x.dist <= (x.item.radius || 5.0))
         .sort((a, b) => a.dist - b.dist)
         .slice(0, 3);
+
+      currentNearbyList = nearby.map(x => x.item);
 
       const sig = nearby.map(x => `${x.item.id}:${x.item.label}`).join("|");
       if (sig === lastActionSignature) return;
@@ -1321,6 +1525,16 @@ HTML
         if (doorMeshes[k]) doorMeshes[k].pivot.rotation.y = state.doorsOpen[k] ? -Math.PI / 2 : 0;
         lastActionSignature = "";
         showToast(state.doorsOpen[k] ? "Eshik ochildi" : "Eshik yopildi");
+      } else if (item.actionType === "harvest_spot") {
+        const hs = item.data;
+        state.warehouse[hs.res] += hs.amt;
+        let msg = `+${hs.amt} ${RESOURCE_META[hs.res].label} omborga qo'shildi`;
+        if (hs.extraRes) {
+          state.warehouse[hs.extraRes] += hs.extraAmt || 10;
+          msg += ` va +${hs.extraAmt || 10} ${RESOURCE_META[hs.extraRes].label}`;
+        }
+        showToast(msg);
+        updateHud();
       } else if (item.actionType === "rest_bed") {
         state.energy = 100;
         showToast("Yotoqda dam oldingiz — quvvat 100% tiklandi!");
@@ -1344,14 +1558,41 @@ HTML
       }
     }
 
+    window.addEventListener("keydown", (e) => {
+      const code = e.code;
+      if (code === "KeyW") keysDown.w = true;
+      if (code === "KeyA") keysDown.a = true;
+      if (code === "KeyS") keysDown.s = true;
+      if (code === "KeyD") keysDown.d = true;
+
+      if (code === "Escape") {
+        modalBackdrop.style.display = "none";
+        return;
+      }
+      if (isModalOpen()) return;
+
+      if (code === "KeyE") {
+        if (currentNearbyList.length > 0) {
+          executeAction(currentNearbyList[0]);
+        }
+      } else if (code === "KeyR") {
+        openUpgradeModal();
+      } else if (code === "KeyQ") {
+        openMapModal();
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      const code = e.code;
+      if (code === "KeyW") keysDown.w = false;
+      if (code === "KeyA") keysDown.a = false;
+      if (code === "KeyS") keysDown.s = false;
+      if (code === "KeyD") keysDown.d = false;
+    });
+
     // =========================================================================
     // 9. MODALLAR VA HUD
     // =========================================================================
-    const modalBackdrop = document.getElementById("modal-backdrop");
-    const modalTitle = document.getElementById("modal-title");
-    const modalBody = document.getElementById("modal-body");
-    document.getElementById("modal-close").onclick = () => { modalBackdrop.style.display = "none"; };
-
     function openModal(title, html) {
       modalTitle.textContent = title;
       modalBody.innerHTML = html;
@@ -1415,7 +1656,7 @@ HTML
       }).join("");
 
       openModal(
-        `Rivojlanish: ${curr.name} (${curr.level}/5) — ${curr.buildingsCount}/20 Bino`,
+        `Bino Qurish va Rivojlantirish: ${curr.name} (${curr.level}/5) — ${curr.buildingsCount}/20 Bino`,
         `${nextHtml}<div class="grid-2">${bList}</div>`
       );
 
@@ -1471,8 +1712,8 @@ HTML
         `<div class="stat-box" style="margin-bottom:10px;">
           Jami 3D aholi: <b>${state.population}</b> | Bo'sh aholi: <b>${freePop}</b> | Oziq-ovqat: <b>${Math.floor(state.food)}</b>
         </div>
-        ${workerRow("mill", "Tegirmon ishchilari (Qop ko'targan)", "Tegirmon va ombor o'rtasida qop tashib oziq-ovqat yetkazadi")}
-        ${workerRow("sex", "Sex ishchilari (Sandiq ko'targan)", "Ombor va g'or yo'nalishida yuk tashib mahsulot tezligini oshiradi")}
+        ${workerRow("mill", "Tegirmon ishchilari", "Tegirmon va ombor o'rtasida qop tashib oziq-ovqat yetkazadi")}
+        ${workerRow("sex", "Sex ishchilari", "Ombor va g'or yo'nalishida yuk tashib mahsulot tezligini oshiradi")}
         ${workerRow("builder", "Quruvchi / Qo'riqchi", "Shahar va binolar ichida tartib hamda qurilishni qo'llaydi")}`
       );
 
@@ -1564,10 +1805,10 @@ HTML
 
     function openMapModal() {
       openModal(
-        "60,000 × 60,000 Dunyo Xaritasi va Tezkor O'tish",
+        "Asosiy Menyu — 60,000 × 60,000 Dunyo",
         `<div class="stat-box" style="margin-bottom:10px; font-size:13px; color:#cbd5e1;">
           Dunyo o'lchami: <b>60,000 × 60,000</b> birlik.<br/>
-          Sharqiy g'or ichida <b>4 ta portal</b> (O'rmon, Dengiz, Cho'l, Tog') mavjud. Har bir olam boshida ozgina yashil o'rmon bilan boshlanadi.
+          Sharqiy g'or ichida <b>4 ta portal</b> (O'rmon, Dengiz, Cho'l, Tog') mavjud.
         </div>
         <div class="grid-2">
           <button class="mini-btn" onclick="switchWorld('main'); document.getElementById('modal-backdrop').style.display='none';">Asosiy Olam (Shahar)</button>
@@ -1609,9 +1850,11 @@ HTML
     updateHud();
 
     let prevTime = performance.now();
+    const startTime = prevTime;
     function animate(now) {
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - prevTime) / 1000);
+      const elapsed = (now - startTime) / 1000;
       prevTime = now;
 
       worldGroup.traverse(obj => {
@@ -1620,15 +1863,25 @@ HTML
         }
       });
 
+      updateAmbientEffects(dt, elapsed);
       update3DNpcs(dt);
 
       const moveSpeed = 12.5;
       const forward = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw));
       const right = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw));
 
+      let inX = joyVec.x;
+      let inY = joyVec.y;
+      if (!isModalOpen()) {
+        if (keysDown.a) inX -= 1;
+        if (keysDown.d) inX += 1;
+        if (keysDown.w) inY -= 1;
+        if (keysDown.s) inY += 1;
+      }
+
       const moveDir = new THREE.Vector3();
-      moveDir.addScaledVector(forward, -joyVec.y);
-      moveDir.addScaledVector(right, joyVec.x);
+      moveDir.addScaledVector(forward, -inY);
+      moveDir.addScaledVector(right, inX);
 
       if (moveDir.lengthSq() > 0.001) {
         moveDir.normalize();
