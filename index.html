@@ -85,7 +85,7 @@
 
     .hud-card {
       pointer-events: auto;
-      background: rgba(8, 16, 29, 0.78);
+      background: rgba(8, 16, 29, 0.8);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
@@ -109,6 +109,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-wrap: wrap;
     }
 
     .hud-sub {
@@ -161,7 +162,7 @@
 
     .btn-pill {
       pointer-events: auto;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(251, 191, 36, 0.35);
       color: #f8fafc;
       border-radius: 9px;
@@ -177,17 +178,16 @@
 
     .btn-pill:hover {
       background: rgba(30, 41, 59, 0.96);
-      border-color: rgba(251, 191, 36, 0.7);
+      border-color: rgba(251, 191, 36, 0.72);
     }
 
     .btn-pill:active {
       transform: scale(0.95);
     }
 
-    .btn-pill.active {
-      background: rgba(217, 119, 6, 0.35);
-      border-color: #fbbf24;
-      color: #fde68a;
+    .btn-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     #minimap-wrap {
@@ -215,7 +215,7 @@
       display: none;
       align-items: center;
       gap: 7px;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       border: 1.5px solid #fbbf24;
       border-radius: 999px;
       padding: 5px 12px;
@@ -241,8 +241,8 @@
     #toast-msg {
       align-self: center;
       pointer-events: none;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(251, 191, 36, 0.52);
       color: #fef08a;
       font-size: 11px;
       font-weight: 600;
@@ -409,7 +409,7 @@
     }
 
     .modal-card {
-      width: min(720px, 96vw);
+      width: min(760px, 96vw);
       max-height: 88vh;
       overflow-y: auto;
       background: linear-gradient(165deg, rgba(15, 23, 42, 0.97), rgba(7, 13, 25, 0.98));
@@ -438,7 +438,7 @@
 
     .item-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -448,6 +448,21 @@
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 11px;
       padding: 9px;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fbbf24, #22c55e);
+      transition: width 0.2s ease;
     }
   </style>
 </head>
@@ -460,13 +475,13 @@
       <div id="hud-layer">
         <div id="top-bar">
           <!-- Player, Ship/Foot Mode, Population & Resources -->
-          <div class="hud-card" style="min-width: 215px; max-width: 360px;">
+          <div class="hud-card" style="min-width: 225px; max-width: 390px;">
             <div class="hud-title">
               <span id="hud-mode-badge">🚶 O'ZBEKISTON BAZA (PIYODA)</span>
               <span style="color:#94a3b8;">•</span>
-              <span id="hud-ship-stage">Kema 1-Bosqich</span>
+              <span id="hud-ship-stage">1-Bosqich: Oddiy Qayiq</span>
             </div>
-            <div class="hud-sub" id="hud-coords">Koordinata: (0, 0) • Sardor: Ragnar</div>
+            <div class="hud-sub" id="hud-coords">Koordinata: (0, 75) • Sardor: Ragnar Temirpanja</div>
             <div class="bar-track" title="Jon (HP)">
               <div class="bar-fill-hp" id="hp-bar-fill"></div>
             </div>
@@ -474,15 +489,17 @@
               <div class="bar-fill-xp" id="xp-bar-fill"></div>
             </div>
             <div class="res-strip">
-              <span class="res-chip">🪵 <span id="res-wood">220</span></span>
-              <span class="res-chip">🪨 <span id="res-stone">180</span></span>
-              <span class="res-chip">🪙 <span id="res-gold">260</span></span>
-              <span class="res-chip">💎 <span id="res-crystal">60</span></span>
-              <span class="res-chip">👥 <span id="res-pop">12</span></span>
+              <span class="res-chip">🪵 <span id="res-wood">240</span></span>
+              <span class="res-chip">🪨 <span id="res-stone">200</span></span>
+              <span class="res-chip">🪙 <span id="res-gold">280</span></span>
+              <span class="res-chip">💎 <span id="res-crystal">70</span></span>
+              <span class="res-chip">📐 <span id="res-blueprints">2</span></span>
+              <span class="res-chip">👥 <span id="res-pop">14</span></span>
+              <span class="res-chip">🛡️ <span id="res-squad">4</span></span>
               <span class="res-chip">⚔️ <span id="res-kills">0</span></span>
             </div>
             <div class="hud-sub" id="hud-auto-status" style="margin-top:4px; color:#a7f3d0;">
-              🏗️ Avto-Qurilish: Tezlashtirilgan • Manzilgoh: Qishloq • Qo'shin: 4
+              Qishloq • Qo'shin Otryadi: 4 • Chizmalar: 2
             </div>
           </div>
 
@@ -490,6 +507,7 @@
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px;">
               <button class="btn-pill" id="btn-frame-toggle" type="button">🖥️ FULL</button>
+              <button class="btn-pill" id="btn-quests" type="button">📜 Topshiriqlar (<span id="quest-badge">0/4</span>)</button>
               <button class="btn-pill" id="btn-cabin-room" type="button">🚪 Kayuta (C)</button>
               <button class="btn-pill" id="btn-amikin-bag" type="button">🐾 Hayvonlar (<span id="amikin-count">1</span>)</button>
               <button class="btn-pill" id="btn-manage" type="button">🏰 Baza/Kema</button>
@@ -545,8 +563,8 @@
                 </svg>
               </button>
 
-              <!-- 3. Gather Resources / Rescue Boat -->
-              <button class="circle-icon-btn gather" id="btn-act-gather" type="button" title="Yig'ish / Qutqarish (R)">
+              <!-- 3. Chop Wood / Mine Stone / Gather (Q) -->
+              <button class="circle-icon-btn gather" id="btn-act-gather" type="button" title="Yog'och Kesish / Tosh Maydalash / Yig'ish (Q)">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14.5 4.5l5 5"/>
                   <path d="M3 21l9-9"/>
@@ -596,18 +614,18 @@
 
   <!-- Start Screen Modal -->
   <div class="modal-backdrop" id="start-screen">
-    <div class="modal-card" style="max-width:520px; text-align:center;">
+    <div class="modal-card" style="max-width:540px; text-align:center;">
       <div style="font-size:32px; margin-bottom:4px;">🛡️🐾⛵</div>
       <h1 class="font-viking" style="margin:0 0 8px; font-size:21px; color:#fbbf24;">
         AMIKIN: VIKINGLAR DENGIZI 3D
       </h1>
       <p style="margin:0 0 10px; font-size:11.5px; color:#cbd5e1; line-height:1.45;">
-        <b>O'zbekiston siluetidagi Baza Oroli</b>da keng yelkoli Viking sardor sifatida piyoda boshlang; barcha baza binolari, qurollar, <b>Aholi</b> va <b>Qo'shinlar</b> tezlashgan sur'atda rivojlanib, manzilgohni <b>Qishloq &rarr; Shaharcha &rarr; Shahar</b>ga o'stiradi. Sohildan kemaga chiqib <b>10 ta davlat silueti orollari</b> (Turkiya, Yaponiya, Italiya, Islandiya, Buyuk Britaniya, Qozog'iston, Braziliya, Avstraliya, Norvegiya) bo'ylab suzing, adashgan qayiqlardagi aholini qutqaring, dushmanlardan aholi/qo'shin oling va <b>&le;40% HP</b> gacha zaiflashtirilgan <b>Uy Hayvonlari</b>ni bo'ysundiring!
+        <b>O'zbekiston Baza Oroli</b>da keng yelkoli, aniq oyoqli Viking sardor sifatida piyoda boshlang; qo'shiningiz saf bo'lib ortingizdan ergashadi. <code>Q</code> bilan daraxt kesib yog'och oling va tosh maydalang, binolarni <b>birma-bir qo'lda quring</b> (poydevor &rarr; karkas &rarr; tayyor bino), manzilgoh rivojlangani sari <b>uylar, binolar va yo'laklar</b> resurslarga mos kengayadi. Kemaga chiqib <b>10 ta davlat silueti orollari</b> bo'ylab suzing, adashgan qayiqlardagi aholini qutqaring, dushmanlardan aholi/qo'shin oling, <b>&le;40% HP</b> hayvonlarni bo'ysundiring va <b>Kunlik Topshiriqlar</b>dan <b>bino chizmalari</b> yuting!
       </p>
       <div class="stat-box" style="text-align:left; font-size:10.5px; color:#cbd5e1;">
-        <div><b>🗺️ 1-Bosish Xarita:</b> Yuqoridagi mini-xaritani 1 marta bosing — barcha 10 davlat silueti, o'yinchi va dushman kemalar ko'rinadi.</div>
-        <div style="margin-top:3px;"><b>🏛️ Binolar Menyusi:</b> Bino yoniga borib <code>E</code> bosing yoki sensor tugmani tanlang.</div>
-        <div style="margin-top:3px;"><b>⌨️ Klaviatura:</b> <code>WASD</code>/Strelka = Harakat, <code>Space</code> = Otish, <code>F</code> = Bo'ysundirish (&le;40% HP), <code>E</code>/<code>G</code> = Kema/Bino, <code>R</code> = Yig'ish/Qutqarish, <code>C</code> = Kayuta, <code>K</code> = Kema bosqichi.</div>
+        <div><b>🗺️ 1-Bosish Xarita:</b> Yuqoridagi mini-xaritani 1 marta bosing — 10 ta davlat silueti, o'yinchi va dushman kemalar ko'rinadi.</div>
+        <div style="margin-top:3px;"><b>⛏️ Q Tugmasi:</b> Daraxt yonida yog'och kesish, tosh yonida tosh maydalash va resurs yig'ish.</div>
+        <div style="margin-top:3px;"><b>🏛️ Binolar &amp; Topshiriqlar:</b> Bino yonida <code>E</code> bosing; <b>Topshiriqlar</b> menyusida mukofot va <b>bino chizmalari</b> oling.</div>
       </div>
       <button class="btn-pill" id="btn-start-game" type="button" style="width:100%; justify-content:center; padding:10px; font-size:13px; margin-top:10px;">
         SARGUZASHTNI BOSHLASH ⚔️
@@ -626,15 +644,32 @@
       </div>
       <canvas id="full-map-canvas" width="720" height="440" style="width:100%; height:auto; max-height:66vh; margin-top:10px; border-radius:12px; border:1px solid rgba(251,191,36,0.4); background:#051629; cursor:pointer;"></canvas>
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:8px; font-size:11px; color:#cbd5e1;">
-        <div>🟡 O'zbekiston Baza Oroli • 🟢 Resurs/Jang Orollari • 🔴 Dushman Viking Kemalar • 🛶 Adashgan Qayiqlar • 🔵 Siz</div>
+        <div>🟡 O'zbekiston Baza Oroli • 🟢 9 ta Davlat Oroli • 🔴 Dushman Kemalar • 🛶 Adashgan Qayiqlar • 🔵 Siz</div>
         <div id="full-map-summary">Dunyo radiusi: 7200 • Orollar: 10 ta</div>
       </div>
     </div>
   </div>
 
+  <!-- Daily Quests Menu Modal (with Blueprint Rewards & Continuous Refresh) -->
+  <div class="modal-backdrop hidden" id="quests-modal">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2 class="font-viking" style="margin:0; font-size:16px; color:#fbbf24;">
+          📜 KUNLIK TOPSHIRIQLAR (CHIZMALAR &amp; MUKOFOTLAR)
+        </h2>
+        <button class="btn-pill" id="btn-close-quests" type="button">✕ Yopish</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:11px; color:#cbd5e1;">
+        <div>📐 Bino Chizmalari: <b id="quest-blueprint-count" style="color:#fbbf24;">0</b> ta • Sikl: <b id="quest-cycle-num">1</b></div>
+        <button class="btn-pill" id="btn-refresh-quests-now" type="button">🔄 Yangi Vazifalar To'plami</button>
+      </div>
+      <div id="quests-list-content" class="item-grid"></div>
+    </div>
+  </div>
+
   <!-- Building Dedicated Interior Menu Modal -->
   <div class="modal-backdrop hidden" id="building-modal">
-    <div class="modal-card" style="max-width:540px;">
+    <div class="modal-card" style="max-width:560px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h2 class="font-viking" id="building-modal-title" style="margin:0; font-size:16px; color:#fbbf24;">
           🏛️ BINO MENYUSI
@@ -656,7 +691,7 @@
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-        <button class="tab-btn active" data-tab="base" type="button">🏗️ Baza Oroli</button>
+        <button class="tab-btn active" data-tab="base" type="button">🏗️ Baza Binolari &amp; Uylar</button>
         <button class="tab-btn" data-tab="ship" type="button">⛵ Kema &amp; Qurollar</button>
         <button class="tab-btn" data-tab="leaders" type="button">🛡️ Sardorlar</button>
       </div>
@@ -681,9 +716,9 @@
     </div>
   </div>
 
-  <!-- Enterable 3D Ship Cabin Rooms Modal -->
+  <!-- Enterable 3D Ship Cabin Rooms Modal (Sea of Conquest style) -->
   <div class="modal-backdrop hidden" id="cabin-modal">
-    <div class="modal-card" style="max-width:740px;">
+    <div class="modal-card" style="max-width:760px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h2 class="font-viking" style="margin:0; font-size:16px; color:#e879f9;">
           🚪 KEMA KAYUTALARI VA XONALARI
@@ -691,12 +726,7 @@
         <button class="btn-pill" id="btn-close-cabin" type="button">🌊 Dengizga Chiqish</button>
       </div>
 
-      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-        <button class="tab-btn cabin-tab active" data-room="captain" type="button">🧭 Kapitan Kayutasi</button>
-        <button class="tab-btn cabin-tab" data-room="armory" type="button">💣 Qurol Kayutasi</button>
-        <button class="tab-btn cabin-tab" data-room="amikin" type="button">🐾 Uy Hayvonlari Kayutasi</button>
-        <button class="tab-btn cabin-tab" data-room="cargo" type="button">📦 Ombor Kayutasi</button>
-      </div>
+      <div id="cabin-tabs-bar" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:10px; align-items:center;">
         <canvas id="cabin-canvas" width="340" height="210" style="width:100%; height:210px; border-radius:12px; border:1px solid rgba(192,132,252,0.35); background:#091120;"></canvas>
@@ -711,7 +741,7 @@
     // =========================================================================
     // 1. CONSTANTS, CATALOGS & STATE INITIALIZATION (WORLD_RADIUS = 7200)
     // =========================================================================
-    const SAVE_KEY = "amikin_vikinglar_dengizi_3d_v6";
+    const SAVE_KEY = "amikin_vikinglar_dengizi_3d_v7";
     const WORLD_RADIUS = 7200;
     const MAX_PROJECTILES = 36;
     const MAX_PARTICLES = 44;
@@ -725,8 +755,8 @@
         element: "Olov",
         color: "#f97316",
         skill: "Oloviy Uchqun",
-        baseAtk: 20,
-        baseHp: 115
+        baseAtk: 21,
+        baseHp: 120
       },
       glacius_wolf: {
         id: "glacius_wolf",
@@ -734,8 +764,8 @@
         element: "Muz",
         color: "#38bdf8",
         skill: "Muzli Zarba",
-        baseAtk: 23,
-        baseHp: 140
+        baseAtk: 24,
+        baseHp: 145
       },
       voltaris_eagle: {
         id: "voltaris_eagle",
@@ -743,8 +773,8 @@
         element: "Chaqmoq",
         color: "#facc15",
         skill: "Chaqmoq Shiddati",
-        baseAtk: 26,
-        baseHp: 110
+        baseAtk: 27,
+        baseHp: 115
       },
       terra_bear: {
         id: "terra_bear",
@@ -752,8 +782,8 @@
         element: "Yer",
         color: "#a16207",
         skill: "Qoya Qalqoni",
-        baseAtk: 25,
-        baseHp: 175
+        baseAtk: 26,
+        baseHp: 180
       },
       tempest_panther: {
         id: "tempest_panther",
@@ -761,66 +791,78 @@
         element: "Bo'ron",
         color: "#a855f7",
         skill: "Shiddatli Sakrash",
-        baseAtk: 27,
-        baseHp: 130
+        baseAtk: 28,
+        baseHp: 135
       }
     };
 
+    // Full Amikin + Viking Rise building & house roster on O'zbekiston Base Island
     const BUILDING_DEFS = {
       hall: {
         key: "hall",
-        name: "Bosh Qal'a",
+        name: "Bosh Qal'a (Ulugh Qal'a)",
         icon: "🏰",
         x: 0,
         z: -24,
         color: 0xb45309,
         baseW: 16,
-        baseH: 13,
-        desc: "Manzilgoh markazi (Qishloq -> Shaharcha -> Shahar), tezlashgan ish va umumiy boshqaruv."
+        baseH: 13.5,
+        desc: "Manzilgoh markazi (Qishloq -> Shaharcha -> Shahar), umumiy rivoj va qo'lda bosqichma-bosqich qurish."
       },
-      nest: {
-        key: "nest",
-        name: "Uy Hayvonlari Uyasi",
-        icon: "🐾",
-        x: -44,
-        z: 32,
-        color: 0x059669,
+      council: {
+        key: "council",
+        name: "Kengash / Xarita Zali",
+        icon: "🗺️",
+        x: 24,
+        z: -34,
+        color: 0x0284c7,
         baseW: 11,
-        baseH: 8.5,
-        desc: "Qo'lga o'rgatilgan Tulki, Bo'ri, Burgut, Ayiq va Qoplon hamrohlarini boshqarish va davolash."
-      },
-      storage: {
-        key: "storage",
-        name: "Omborxona",
-        icon: "📦",
-        x: 44,
-        z: 32,
-        color: 0x7c3aed,
-        baseW: 11.5,
         baseH: 9,
-        desc: "Yog'och, tosh, ma'dan, oltin va o'ljalar ombori, sig'im va yig'im tezligi."
+        desc: "10 ta davlat oroli yo'nalishi, ekspeditsiyalar va strategik kengash zali."
       },
-      weapons: {
-        key: "weapons",
-        name: "Qurol Ustaxonasi",
-        icon: "⚔️",
-        x: -42,
-        z: -12,
-        color: 0xdc2626,
-        baseW: 11,
-        baseH: 9.5,
-        desc: "Piyoda qurollar, qalqon va kema to'plarini yasash hamda zarba kuchini oshirish."
+      houses: {
+        key: "houses",
+        name: "Aholi Uylari",
+        icon: "🏡",
+        x: -74,
+        z: 14,
+        color: 0xd97706,
+        baseW: 10.5,
+        baseH: 7.5,
+        desc: "Bir nechta turar-joy uylari; rivojlangani sari uylar ko'payib, aholini avtomatik o'stiradi."
+      },
+      shelter: {
+        key: "shelter",
+        name: "Qutqarilganlar / Mehmonxona Uyi",
+        icon: "🛖",
+        x: -66,
+        z: 48,
+        color: 0x15803d,
+        baseW: 10,
+        baseH: 7.2,
+        desc: "Dengiz qayiqlardan qutqarilgan va dushmandan olingan aholi joylashadigan uy."
       },
       barracks: {
         key: "barracks",
         name: "Qo'shin Kazarmasi",
         icon: "🛡️",
-        x: 42,
-        z: -12,
+        x: 44,
+        z: -10,
         color: 0x2563eb,
         baseW: 12,
         baseH: 9.5,
-        desc: "Avtomatik ko'payadigan va yollanadigan Viking qo'shinlari hamda jangovar kuch."
+        desc: "Avtomatik ko'payadigan va o'yinchiga ergashadigan Viking qo'shin otryadi bazasi."
+      },
+      training: {
+        key: "training",
+        name: "Mashq Maydoni / Qalqon Zal",
+        icon: "⚔️",
+        x: 68,
+        z: 12,
+        color: 0x4338ca,
+        baseW: 11.5,
+        baseH: 8.2,
+        desc: "Qo'shinning jangovar kuchini va otryad hujum/himoya samaradorligini oshiruvchi zal."
       },
       tower: {
         key: "tower",
@@ -830,19 +872,74 @@
         z: -62,
         color: 0x475569,
         baseW: 7.5,
-        baseH: 17,
-        desc: "Baza mudofaasi, tezlashgan resurs/ish oqimi va qo'riqchi kuchi."
+        baseH: 17.5,
+        desc: "Baza mudofaasi va kuzatuv minorasi; rivojlangani sari qo'shimcha minoralar paydo bo'ladi."
       },
-      houses: {
-        key: "houses",
-        name: "Aholi Uylari",
-        icon: "🏡",
-        x: -78,
-        z: 10,
-        color: 0xd97706,
-        baseW: 10.5,
+      nest: {
+        key: "nest",
+        name: "Uy Hayvonlari Uyasi",
+        icon: "🐾",
+        x: -40,
+        z: 30,
+        color: 0x059669,
+        baseW: 11,
+        baseH: 8.5,
+        desc: "Tulki, Bo'ri, Burgut, Ayiq va Qoplon uy hayvonlari qo'rasi va hamroh boshqaruvi."
+      },
+      pet_clinic: {
+        key: "pet_clinic",
+        name: "Hayvonlar Mashq & Davolash Katagi",
+        icon: "🩺",
+        x: -24,
+        z: 56,
+        color: 0x0d9488,
+        baseW: 10,
         baseH: 7.5,
-        desc: "Aholi sonining avtomatik o'sishi, qayiqlardan qutqarilgan aholi va tezlashgan ish sur'ati."
+        desc: "Uy hayvonlarini tez davolash va mashq qildirish katagi."
+      },
+      storage: {
+        key: "storage",
+        name: "Omborxona",
+        icon: "📦",
+        x: 42,
+        z: 34,
+        color: 0x7c3aed,
+        baseW: 11.5,
+        baseH: 9,
+        desc: "Yog'och, tosh, oltin, ma'dan va chizmalar ombori; resurs oqimi va yo'laklar kengayishiga ta'sir qiladi."
+      },
+      weapons: {
+        key: "weapons",
+        name: "Qurol va Sovut Ustaxonasi",
+        icon: "🔨",
+        x: -44,
+        z: -14,
+        color: 0xdc2626,
+        baseW: 11,
+        baseH: 9.5,
+        desc: "Qilich, kamon, qalqon va kema to'plarini mustahkamlash ustaxonasi."
+      },
+      lumber_mill: {
+        key: "lumber_mill",
+        name: "Yog'och va Tosh Ustaxonasi",
+        icon: "🪓",
+        x: -24,
+        z: -42,
+        color: 0x92400e,
+        baseW: 10.5,
+        baseH: 8,
+        desc: "`Q` tugmasi bilan yog'och kesish va tosh maydalash tezligi hamda hajmini oshiradi."
+      },
+      shipyard: {
+        key: "shipyard",
+        name: "Kema Tersanasi / Bandargoh Ayvoni",
+        icon: "⛵",
+        x: 24,
+        z: 58,
+        color: 0x0f766e,
+        baseW: 11.5,
+        baseH: 8.5,
+        desc: "Kema bosqichlari, kayutalari va dengiz ekspeditsiyalari tayanch nuqtasi."
       }
     };
 
@@ -853,13 +950,46 @@
     ];
 
     const SHIP_STAGES = [
-      { stage: 1, name: "1-Bosqich: Oddiy Qayiq", speed: 68, turnRate: 2.35, maxHp: 180, cannonDmg: 26, hullColor: 0x8b5a2b, sailColor: 0xe2e8f0, cost: { wood: 0, stone: 0, gold: 0 } },
-      { stage: 2, name: "2-Bosqich: Mustahkam Drakkar", speed: 84, turnRate: 2.5, maxHp: 290, cannonDmg: 42, hullColor: 0x6d431d, sailColor: 0xfef08a, cost: { wood: 100, stone: 70, gold: 85 } },
-      { stage: 3, name: "3-Bosqich: Sardor Kemasi", speed: 100, turnRate: 2.65, maxHp: 440, cannonDmg: 64, hullColor: 0x4a2c11, sailColor: 0xfca5a5, cost: { wood: 190, stone: 135, gold: 170 } },
-      { stage: 4, name: "4-Bosqich: Ulkan Armada Flagmani", speed: 118, turnRate: 2.8, maxHp: 650, cannonDmg: 92, hullColor: 0x2e1a08, sailColor: 0xfbbf24, cost: { wood: 310, stone: 220, gold: 280 } }
+      { stage: 1, name: "1-Bosqich: Oddiy Qayiq", speed: 70, turnRate: 2.4, maxHp: 190, cannonDmg: 28, hullColor: 0x8b5a2b, sailColor: 0xe2e8f0, cost: { wood: 0, stone: 0, gold: 0 } },
+      { stage: 2, name: "2-Bosqich: Mustahkam Drakkar", speed: 86, turnRate: 2.55, maxHp: 300, cannonDmg: 45, hullColor: 0x6d431d, sailColor: 0xfef08a, cost: { wood: 95, stone: 65, gold: 80 } },
+      { stage: 3, name: "3-Bosqich: Sardor Kemasi", speed: 102, turnRate: 2.7, maxHp: 450, cannonDmg: 66, hullColor: 0x4a2c11, sailColor: 0xfca5a5, cost: { wood: 180, stone: 130, gold: 160 } },
+      { stage: 4, name: "4-Bosqich: Ulkan Armada Flagmani", speed: 120, turnRate: 2.85, maxHp: 660, cannonDmg: 95, hullColor: 0x2e1a08, sailColor: 0xfbbf24, cost: { wood: 290, stone: 210, gold: 265 } }
     ];
 
+    const QUEST_TEMPLATES = [
+      { id: "q_gather", title: "Q bilan Yog'och Kesish / Tosh Maydalash", desc: "`Q` tugmasi yoki yig'ish tugmasi bilan 6 marotaba resurs oling.", target: 6, statKey: "gatherActions", rewardWood: 45, rewardStone: 35, rewardGold: 30, rewardBlueprints: 1 },
+      { id: "q_build", title: "Binolarni Birma-Bir Qurish", desc: "Binolarga 5 qurilish qadami qo'shing yoki yangilang.", target: 5, statKey: "buildSteps", rewardWood: 50, rewardStone: 40, rewardGold: 45, rewardBlueprints: 1 },
+      { id: "q_combat", title: "Dushmanlarni Yengib Aholi/Qo'shin Olish", desc: "3 ta dushman Viking yoki dushman kemasini yenging.", target: 3, statKey: "kills", rewardWood: 40, rewardStone: 30, rewardGold: 65, rewardBlueprints: 1 },
+      { id: "q_rescue_tame", title: "Qutqaruv yoki Hayvon Bo'ysundirish", desc: "2 ta qayiq aholisini qutqaring yoki 1 ta hayvonni bo'ysundiring.", target: 2, statKey: "rescueOrTame", rewardWood: 55, rewardStone: 45, rewardGold: 55, rewardBlueprints: 2 }
+    ];
+
+    function generateQuestSet(cycleNum) {
+      return QUEST_TEMPLATES.map((tpl, idx) => {
+        const bump = Math.max(0, Math.floor((cycleNum - 1) / 2));
+        return {
+          id: `${tpl.id}_${cycleNum}_${idx}`,
+          title: tpl.title,
+          desc: tpl.desc,
+          statKey: tpl.statKey,
+          target: tpl.target + bump,
+          progress: 0,
+          claimed: false,
+          rewardWood: tpl.rewardWood + bump * 10,
+          rewardStone: tpl.rewardStone + bump * 10,
+          rewardGold: tpl.rewardGold + bump * 15,
+          rewardBlueprints: tpl.rewardBlueprints
+        };
+      });
+    }
+
     function createInitialState() {
+      const initialBuildings = {};
+      const initialBuildProgress = {};
+      for (const k of Object.keys(BUILDING_DEFS)) {
+        initialBuildings[k] = 1;
+        initialBuildProgress[k] = 100; // Lv.1 starts complete; Lv.2+ builds step-by-step manually
+      }
+
       return {
         started: false,
         frameMode: "full",
@@ -868,19 +998,27 @@
         inCabin: null,
         population: 14,
         troopCount: 4,
+        blueprints: 2,
         resources: {
-          wood: 220,
-          stone: 180,
-          gold: 260,
-          crystal: 65
+          wood: 240,
+          stone: 200,
+          gold: 280,
+          crystal: 70
         },
         kills: 0,
+        questCycle: 1,
+        questStats: {
+          gatherActions: 0,
+          buildSteps: 0,
+          rescueOrTame: 0
+        },
+        quests: generateQuestSet(1),
         playerFoot: {
           x: 0,
           z: 75,
           yaw: Math.PI,
-          hp: 160,
-          maxHp: 160,
+          hp: 165,
+          maxHp: 165,
           xp: 0,
           level: 1
         },
@@ -889,8 +1027,8 @@
           z: 420,
           yaw: 0,
           speed: 0,
-          hp: 180,
-          maxHp: 180,
+          hp: 190,
+          maxHp: 190,
           stage: 1
         },
         camera: {
@@ -903,18 +1041,11 @@
         },
         activeLeader: "ragnar",
         ownedAmikins: [
-          { catalogId: "ignis_fox", level: 1, xp: 0, hp: 115, maxHp: 115 }
+          { catalogId: "ignis_fox", level: 1, xp: 0, hp: 120, maxHp: 120 }
         ],
         activeAmikin: 0,
-        baseBuildings: {
-          hall: 1,
-          nest: 1,
-          storage: 1,
-          weapons: 1,
-          barracks: 1,
-          tower: 1,
-          houses: 1
-        },
+        baseBuildings: initialBuildings,
+        buildingBuildPct: initialBuildProgress,
         weapons: {
           sword: 1,
           bow: 1,
@@ -925,14 +1056,14 @@
           captain: 1,
           armory: 1,
           amikin: 1,
-          cargo: 1
+          cargo: 1,
+          crew: 1,
+          workshop: 1
         },
-        autoBuildEnabled: true,
         timers: {
           income: 5.5,
-          autoBuild: 1.2,
-          popGrowth: 4.5,
-          troopGrowth: 5.0
+          popGrowth: 4.8,
+          troopGrowth: 5.2
         },
         bossTimer: 45
       };
@@ -944,6 +1075,7 @@
     const islands = [];
     let baseIsland = null;
     const lakes = [];
+    const pathMeshes = [];
     const resourceNodes = [];
     const seaCrates = [];
     const survivorBoats = [];
@@ -995,66 +1127,75 @@
     }
 
     // =========================================================================
-    // 2. MUSCULAR VIKING HUMANOID & MULTI-PART ANIMAL BUILDERS
+    // 2. MUSCULAR VIKING HUMANOID (ARTICULATED LEGS) & MULTI-PART ANIMALS
     // =========================================================================
     function createMuscularVikingMesh(opts = {}) {
       const grp = new THREE.Group();
       const tunicColor = opts.tunicColor || 0x1d4ed8;
       const skinColor = opts.skinColor || 0xfdba74;
       const helmetColor = opts.helmetColor || 0x94a3b8;
+      const bootColor = opts.bootColor || 0x3f2310;
       const scale = opts.scale || 1.0;
 
       const matTunic = new THREE.MeshStandardMaterial({ color: tunicColor, roughness: 0.65 });
       const matSkin = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.6 });
       const matHelmet = new THREE.MeshStandardMaterial({ color: helmetColor, metalness: 0.55, roughness: 0.35 });
       const matPants = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      const matBoot = new THREE.MeshStandardMaterial({ color: bootColor, roughness: 0.85 });
 
       // Broad muscular shoulders & chest
-      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.35, 0.92), matTunic);
-      chest.position.y = 1.65;
+      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.62, 1.35, 0.95), matTunic);
+      chest.position.y = 1.72;
       grp.add(chest);
 
-      const waist = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.55, 0.76), matPants);
-      waist.position.y = 0.85;
-      grp.add(waist);
+      const beltWaist = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.52, 0.78), matPants);
+      beltWaist.position.y = 0.95;
+      grp.add(beltWaist);
 
       // Head & Viking helmet
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 8, 8), matSkin);
-      head.position.y = 2.62;
+      head.position.y = 2.68;
       grp.add(head);
 
       const helmet = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.52, 8), matHelmet);
-      helmet.position.y = 3.0;
+      helmet.position.y = 3.06;
       grp.add(helmet);
 
       // Muscular arms (pivoted at shoulders)
       const leftArm = new THREE.Group();
-      leftArm.position.set(-0.96, 2.15, 0);
-      const lArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.15, 0.46), matSkin);
+      leftArm.position.set(-1.0, 2.2, 0);
+      const lArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.15, 0.46), matSkin);
       lArmMesh.position.y = -0.45;
       leftArm.add(lArmMesh);
       grp.add(leftArm);
 
       const rightArm = new THREE.Group();
-      rightArm.position.set(0.96, 2.15, 0);
-      const rArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.15, 0.46), matSkin);
+      rightArm.position.set(1.0, 2.2, 0);
+      const rArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.15, 0.46), matSkin);
       rArmMesh.position.y = -0.45;
       rightArm.add(rArmMesh);
       grp.add(rightArm);
 
-      // Muscular legs (pivoted at hips)
+      // Articulated left leg (thigh + boot)
       const leftLeg = new THREE.Group();
-      leftLeg.position.set(-0.34, 0.72, 0);
-      const lLegMesh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.52), matPants);
-      lLegMesh.position.y = -0.45;
-      leftLeg.add(lLegMesh);
+      leftLeg.position.set(-0.36, 0.78, 0);
+      const lThigh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.52), matPants);
+      lThigh.position.y = -0.24;
+      leftLeg.add(lThigh);
+      const lBoot = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.46, 0.62), matBoot);
+      lBoot.position.set(0, -0.62, 0.06);
+      leftLeg.add(lBoot);
       grp.add(leftLeg);
 
+      // Articulated right leg (thigh + boot)
       const rightLeg = new THREE.Group();
-      rightLeg.position.set(0.34, 0.72, 0);
-      const rLegMesh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.52), matPants);
-      rLegMesh.position.y = -0.45;
-      rightLeg.add(rLegMesh);
+      rightLeg.position.set(0.36, 0.78, 0);
+      const rThigh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.52), matPants);
+      rThigh.position.y = -0.24;
+      rightLeg.add(rThigh);
+      const rBoot = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.46, 0.62), matBoot);
+      rBoot.position.set(0, -0.62, 0.06);
+      rightLeg.add(rBoot);
       grp.add(rightLeg);
 
       grp.scale.set(scale, scale, scale);
@@ -1065,7 +1206,7 @@
     function animateHumanoidLimbs(mesh, phase, moving) {
       if (!mesh || !mesh.userData) return;
       const { leftArm, rightArm, leftLeg, rightLeg } = mesh.userData;
-      const swing = moving ? Math.sin(phase * 8) * 0.65 : Math.sin(phase * 2) * 0.08;
+      const swing = moving ? Math.sin(phase * 8.5) * 0.72 : 0;
       if (leftLeg) leftLeg.rotation.x = swing;
       if (rightLeg) rightLeg.rotation.x = -swing;
       if (leftArm) leftArm.rotation.x = -swing * 0.85;
@@ -1082,7 +1223,6 @@
       const isBird = catalogId === "voltaris_eagle";
       const isBear = catalogId === "terra_bear";
 
-      // Torso
       const torso = new THREE.Mesh(
         new THREE.BoxGeometry(isBear ? 1.75 : 1.15, isBear ? 1.35 : 0.95, isBird ? 1.5 : 2.1),
         matBody
@@ -1090,7 +1230,6 @@
       torso.position.y = isBird ? 1.5 : 1.15;
       grp.add(torso);
 
-      // Head + snout/beak
       const headGrp = new THREE.Group();
       headGrp.position.set(0, isBird ? 2.0 : 1.75, isBird ? 0.85 : 1.15);
       const head = new THREE.Mesh(new THREE.BoxGeometry(isBear ? 1.15 : 0.85, 0.82, 0.95), matBody);
@@ -1100,7 +1239,6 @@
       snout.position.set(0, -0.1, 0.62);
       headGrp.add(snout);
 
-      // Ears / crest
       const earL = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.65, 4), matBody);
       earL.position.set(-0.3, 0.62, 0.05);
       headGrp.add(earL);
@@ -1111,7 +1249,6 @@
 
       grp.add(headGrp);
 
-      // Tail
       const tail = new THREE.Mesh(
         new THREE.ConeGeometry(isBird ? 0.55 : 0.36, isBird ? 1.2 : 1.5, 5),
         matAccent
@@ -1120,7 +1257,6 @@
       tail.position.set(0, isBird ? 1.4 : 1.35, -1.35);
       grp.add(tail);
 
-      // Limbs or Wings
       const limbA = new THREE.Group();
       const limbB = new THREE.Group();
       if (isBird) {
@@ -1224,17 +1360,21 @@
         const payload = {
           population: state.population,
           troopCount: state.troopCount,
+          blueprints: state.blueprints,
           resources: state.resources,
           kills: state.kills,
+          questCycle: state.questCycle,
+          questStats: state.questStats,
+          quests: state.quests,
           playerFoot: state.playerFoot,
           ship: state.ship,
           activeLeader: state.activeLeader,
           ownedAmikins: state.ownedAmikins,
           activeAmikin: state.activeAmikin,
           baseBuildings: state.baseBuildings,
+          buildingBuildPct: state.buildingBuildPct,
           weapons: state.weapons,
-          cabinUpgrades: state.cabinUpgrades,
-          autoBuildEnabled: state.autoBuildEnabled !== undefined ? !!state.autoBuildEnabled : true
+          cabinUpgrades: state.cabinUpgrades
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
       } catch (_e) {}
@@ -1247,8 +1387,12 @@
         const p = JSON.parse(raw);
         if (typeof p.population === "number") state.population = p.population;
         if (typeof p.troopCount === "number") state.troopCount = p.troopCount;
+        if (typeof p.blueprints === "number") state.blueprints = p.blueprints;
         if (p.resources) Object.assign(state.resources, p.resources);
         if (typeof p.kills === "number") state.kills = p.kills;
+        if (typeof p.questCycle === "number") state.questCycle = p.questCycle;
+        if (p.questStats) Object.assign(state.questStats, p.questStats);
+        if (Array.isArray(p.quests) && p.quests.length > 0) state.quests = p.quests;
         if (p.playerFoot) Object.assign(state.playerFoot, p.playerFoot);
         if (p.ship) Object.assign(state.ship, p.ship);
         if (p.activeLeader) state.activeLeader = p.activeLeader;
@@ -1259,9 +1403,9 @@
           state.activeAmikin = Math.max(0, Math.min(state.ownedAmikins.length - 1, p.activeAmikin));
         }
         if (p.baseBuildings) Object.assign(state.baseBuildings, p.baseBuildings);
+        if (p.buildingBuildPct) Object.assign(state.buildingBuildPct, p.buildingBuildPct);
         if (p.weapons) Object.assign(state.weapons, p.weapons);
         if (p.cabinUpgrades) Object.assign(state.cabinUpgrades, p.cabinUpgrades);
-        if (p.autoBuildEnabled !== undefined) state.autoBuildEnabled = !!p.autoBuildEnabled;
         VIKING_LEADERS.forEach(l => {
           if (l.id === "ragnar" || l.id === state.activeLeader) l.unlocked = true;
         });
@@ -1274,18 +1418,17 @@
     function resetProgress() {
       try { localStorage.removeItem(SAVE_KEY); } catch (_e) {}
       const fresh = createInitialState();
-      state.population = fresh.population;
-      state.troopCount = fresh.troopCount;
-      Object.assign(state.resources, fresh.resources);
-      state.kills = fresh.kills;
-      Object.assign(state.playerFoot, fresh.playerFoot);
-      Object.assign(state.ship, fresh.ship);
-      state.activeLeader = fresh.activeLeader;
-      state.ownedAmikins = fresh.ownedAmikins.slice();
-      state.activeAmikin = fresh.activeAmikin;
-      state.onFoot = true;
-      state.inCabin = null;
-      state.autoBuildEnabled = true;
+      Object.assign(state, fresh);
+      state.resources = { ...fresh.resources };
+      state.questStats = { ...fresh.questStats };
+      state.quests = fresh.quests.map(q => ({ ...q }));
+      state.playerFoot = { ...fresh.playerFoot };
+      state.ship = { ...fresh.ship };
+      state.ownedAmikins = fresh.ownedAmikins.map(a => ({ ...a }));
+      state.baseBuildings = { ...fresh.baseBuildings };
+      state.buildingBuildPct = { ...fresh.buildingBuildPct };
+      state.weapons = { ...fresh.weapons };
+      state.cabinUpgrades = { ...fresh.cabinUpgrades };
       VIKING_LEADERS.forEach(l => { l.unlocked = l.id === "ragnar"; });
       buildWorldEntities();
       applyShipStageVisuals();
@@ -1383,14 +1526,22 @@
 
     function getSettlementStageLabel() {
       const totalLvl = Object.values(state.baseBuildings).reduce((a, b) => a + b, 0) + Math.floor(state.population / 12);
-      if (totalLvl >= 36) return "Shahar";
-      if (totalLvl >= 18) return "Shaharcha";
+      if (totalLvl >= 46) return "Shahar";
+      if (totalLvl >= 25) return "Shaharcha";
       return "Qishloq";
     }
 
     function getWorkSpeedMultiplier() {
       const leader = getActiveLeaderObj();
-      return 1.35 * (leader.workMult || 1.0) * (1 + (state.baseBuildings.houses - 1) * 0.1 + (state.baseBuildings.hall - 1) * 0.08 + Math.min(0.8, state.population * 0.01));
+      const millBonus = 1 + ((state.baseBuildings.lumber_mill || 1) - 1) * 0.12;
+      return 1.3 * (leader.workMult || 1.0) * millBonus * (1 + ((state.baseBuildings.houses || 1) - 1) * 0.08 + Math.min(0.75, state.population * 0.008));
+    }
+
+    function getResourceAbundanceFactor() {
+      const totalRes = state.resources.wood + state.resources.stone + state.resources.gold;
+      if (totalRes >= 850) return 1.35; // Abundant resources: faster building & wider paths
+      if (totalRes >= 350) return 1.0;
+      return 0.65; // Scarce resources: slower expansion
     }
 
     // 10 Country-Silhouette Islands across WORLD_RADIUS = 7200
@@ -1402,8 +1553,8 @@
         isBase: true,
         x: 0,
         z: 0,
-        scaleX: 340,
-        scaleZ: 215,
+        scaleX: 350,
+        scaleZ: 225,
         topColor: 0x3b873e,
         foliageMatKey: "foliageWarm",
         poly: smoothClosedPolygon([
@@ -1711,7 +1862,7 @@
     }
 
     // =========================================================================
-    // 7. WORLD CONSTRUCTION: 10 ISLANDS, BUILDINGS, CITIZENS, TROOPS & BOATS
+    // 7. WORLD CONSTRUCTION: 10 ISLANDS, PATHS, BUILDINGS, SQUAD & BOATS
     // =========================================================================
     function clearWorldGroup() {
       if (!useWebGL || !worldGroup) return;
@@ -1745,6 +1896,7 @@
       islands.length = 0;
       baseIsland = null;
       lakes.length = 0;
+      pathMeshes.length = 0;
       resourceNodes.length = 0;
       seaCrates.length = 0;
       survivorBoats.length = 0;
@@ -1782,8 +1934,8 @@
 
       // Internal lakes on islands
       const lakeDefs = [
-        { x: -95, z: -38, radius: 28 },
-        { x: 105, z: 34, radius: 24 },
+        { x: -115, z: -48, radius: 24 },
+        { x: 118, z: 44, radius: 22 },
         { x: -1430, z: -655, radius: 26 },
         { x: 1665, z: -920, radius: 24 },
         { x: -1730, z: -1820, radius: 24 },
@@ -1810,9 +1962,9 @@
         lakes.push({ ...ld, mesh: lakeMesh });
       }
 
-      // Rich trees, rocks, and crystals across all 10 islands
+      // Trees, rocks, and crystals across all 10 islands
       for (const isl of islands) {
-        const treeCount = isl.isBase ? 48 : 34;
+        const treeCount = isl.isBase ? 46 : 34;
         const rockCount = isl.isBase ? 26 : 20;
 
         for (let t = 0; t < treeCount; t++) {
@@ -1821,10 +1973,10 @@
           let ok = false;
           for (let attempt = 0; attempt < 25; attempt++) {
             const ang = (t / treeCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
-            const radFactor = 0.26 + Math.random() * 0.62;
+            const radFactor = 0.34 + Math.random() * 0.56;
             tx = isl.x + Math.cos(ang) * isl.scaleX * radFactor;
             tz = isl.z + Math.sin(ang) * isl.scaleZ * radFactor;
-            if (isPointOnIsland(tx, tz) === isl && !isPointInLake(tx, tz) && Math.hypot(tx - isl.x, tz - isl.z) > 38) {
+            if (isPointOnIsland(tx, tz) === isl && !isPointInLake(tx, tz) && Math.hypot(tx - isl.x, tz - isl.z) > 96) {
               ok = true;
               break;
             }
@@ -1860,10 +2012,10 @@
           let ok = false;
           for (let attempt = 0; attempt < 25; attempt++) {
             const ang = (r / rockCount) * Math.PI * 2 + Math.random() * 0.6;
-            const radFactor = 0.3 + Math.random() * 0.6;
+            const radFactor = 0.36 + Math.random() * 0.54;
             rx = isl.x + Math.cos(ang) * isl.scaleX * radFactor;
             rz = isl.z + Math.sin(ang) * isl.scaleZ * radFactor;
-            if (isPointOnIsland(rx, rz) === isl && !isPointInLake(rx, rz) && Math.hypot(rx - isl.x, rz - isl.z) > 35) {
+            if (isPointOnIsland(rx, rz) === isl && !isPointInLake(rx, rz) && Math.hypot(rx - isl.x, rz - isl.z) > 96) {
               ok = true;
               break;
             }
@@ -1919,60 +2071,76 @@
       rebuildActiveAmikinMesh();
     }
 
-    function createArchitecturalBuildingMesh(bDef, lvl) {
+    function createArchitecturalBuildingMesh(bDef, lvl, buildPct = 100) {
       const grp = new THREE.Group();
-      const hScale = 1 + (lvl - 1) * 0.14;
-      const w = bDef.baseW;
+      const stageFactor = Math.max(0.2, Math.min(1, buildPct / 100));
+      const hScale = (1 + (lvl - 1) * 0.12) * stageFactor;
+      const w = bDef.baseW * (0.65 + 0.35 * stageFactor);
       const h = bDef.baseH * hScale;
 
       const wallMat = new THREE.MeshStandardMaterial({ color: bDef.color, roughness: 0.72, flatShading: true });
       const roofMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, flatShading: true });
       const trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.35, roughness: 0.45 });
+      const timberMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
 
-      if (bDef.key === "hall") {
-        // Grand Viking Hall with pitched roof & side wings
+      // Stone foundation plinth always present
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(w * 1.08, 0.7, w * 1.02), timberMat);
+      plinth.position.y = 0.35;
+      grp.add(plinth);
+
+      if (buildPct < 55) {
+        // Under-construction timber scaffold frame
+        for (const sx of [-w * 0.42, w * 0.42]) {
+          for (const sz of [-w * 0.38, w * 0.38]) {
+            const post = new THREE.Mesh(new THREE.BoxGeometry(0.45, Math.max(2.2, h), 0.45), timberMat);
+            post.position.set(sx, Math.max(1.1, h * 0.5), sz);
+            grp.add(post);
+          }
+        }
+        return grp;
+      }
+
+      if (bDef.key === "hall" || bDef.key === "council") {
         const mainBody = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.85), wallMat);
-        mainBody.position.y = h * 0.5;
+        mainBody.position.y = h * 0.5 + 0.4;
         grp.add(mainBody);
 
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.78, h * 0.55, 4), roofMat);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.78, h * 0.52, 4), roofMat);
         roof.rotation.y = Math.PI / 4;
-        roof.position.y = h + h * 0.25;
+        roof.position.y = h + h * 0.25 + 0.4;
         grp.add(roof);
 
-        const banner = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 5.5, 6), trimMat);
-        banner.position.set(0, h + h * 0.45, 0);
+        const banner = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 5.0, 6), trimMat);
+        banner.position.set(0, h + h * 0.44 + 0.4, 0);
         grp.add(banner);
       } else if (bDef.key === "tower") {
-        // Tall watchtower with battlements
         const shaft = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.48, w * 0.62, h, 8), wallMat);
-        shaft.position.y = h * 0.5;
+        shaft.position.y = h * 0.5 + 0.4;
         grp.add(shaft);
 
-        const cap = new THREE.Mesh(new THREE.ConeGeometry(w * 0.68, 4.5, 8), trimMat);
-        cap.position.y = h + 2.2;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(w * 0.68, 4.2, 8), trimMat);
+        cap.position.y = h + 2.1 + 0.4;
         grp.add(cap);
-      } else if (bDef.key === "houses") {
-        // Twin cottage dwellings with gabled/conical roofs
-        for (const ox of [-3.4, 3.4]) {
-          const cottage = new THREE.Mesh(new THREE.BoxGeometry(w * 0.52, h * 0.82, w * 0.52), wallMat);
-          cottage.position.set(ox, h * 0.41, 0);
+      } else if (bDef.key === "houses" || bDef.key === "shelter") {
+        // Twin cottage dwellings with roofs
+        for (const ox of [-3.2, 3.2]) {
+          const cottage = new THREE.Mesh(new THREE.BoxGeometry(w * 0.52, h * 0.8, w * 0.52), wallMat);
+          cottage.position.set(ox, h * 0.4 + 0.4, 0);
           grp.add(cottage);
 
-          const cRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.42, h * 0.45, 4), roofMat);
+          const cRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.42, h * 0.44, 4), roofMat);
           cRoof.rotation.y = Math.PI / 4;
-          cRoof.position.set(ox, h * 0.82 + h * 0.21, 0);
+          cRoof.position.set(ox, h * 0.8 + h * 0.2 + 0.4, 0);
           grp.add(cRoof);
         }
       } else {
-        // Workshop / Barracks / Storage / Nest with arched/sloped roof
         const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.88), wallMat);
-        box.position.y = h * 0.5;
+        box.position.y = h * 0.5 + 0.4;
         grp.add(box);
 
-        const pitched = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, h * 0.42, 4), roofMat);
+        const pitched = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, h * 0.4, 4), roofMat);
         pitched.rotation.y = Math.PI / 4;
-        pitched.position.y = h + h * 0.2;
+        pitched.position.y = h + h * 0.19 + 0.4;
         grp.add(pitched);
       }
 
@@ -1983,6 +2151,7 @@
       if (!baseIsland) return;
       if (useWebGL && worldGroup) {
         for (const m of baseStructureMeshes) worldGroup.remove(m);
+        for (const pm of pathMeshes) worldGroup.remove(pm);
         for (const cz of alliedCitizens) {
           if (cz.mesh) worldGroup.remove(cz.mesh);
         }
@@ -1991,25 +2160,70 @@
         }
       }
       baseStructureMeshes.length = 0;
+      pathMeshes.length = 0;
       alliedCitizens.length = 0;
       alliedTroops.length = 0;
 
       const keys = Object.keys(BUILDING_DEFS);
-      for (const key of keys) {
-        const bDef = BUILDING_DEFS[key];
-        const lvl = state.baseBuildings[key] || 1;
-        const bx = baseIsland.x + bDef.x;
-        const bz = baseIsland.z + bDef.z;
-        if (useWebGL) {
-          const mesh = createArchitecturalBuildingMesh(bDef, lvl);
-          mesh.position.set(bx, 2.6, bz);
-          worldGroup.add(mesh);
-          baseStructureMeshes.push(mesh);
+      const abundance = getResourceAbundanceFactor();
+      const totalBldLvl = Object.values(state.baseBuildings).reduce((a, b) => a + b, 0);
+
+      // Paths connecting base buildings, expanding based on resources & building levels
+      if (useWebGL) {
+        const pathMat = new THREE.MeshStandardMaterial({
+          color: abundance >= 1.2 ? 0xd6b47c : 0xb89660,
+          roughness: 0.92
+        });
+        const pathWidth = (3.4 + Math.min(3.5, totalBldLvl * 0.12)) * (abundance >= 1.2 ? 1.2 : abundance < 0.8 ? 0.8 : 1.0);
+        const activeBuildingCount = Math.min(keys.length, 6 + Math.floor(totalBldLvl / 5));
+
+        for (let i = 0; i < activeBuildingCount; i++) {
+          const bDef = BUILDING_DEFS[keys[i]];
+          const x1 = baseIsland.x;
+          const z1 = baseIsland.z;
+          const x2 = baseIsland.x + bDef.x;
+          const z2 = baseIsland.z + bDef.z;
+          const dx = x2 - x1;
+          const dz = z2 - z1;
+          const len = Math.hypot(dx, dz);
+          if (len > 2) {
+            const roadGeo = new THREE.BoxGeometry(pathWidth, 0.25, len);
+            const road = new THREE.Mesh(roadGeo, pathMat);
+            road.position.set((x1 + x2) * 0.5, 2.75, (z1 + z2) * 0.5);
+            road.rotation.y = Math.atan2(dx, dz);
+            worldGroup.add(road);
+            pathMeshes.push(road);
+          }
         }
       }
 
-      // Visible walking citizens ("Aholi") on Base Island scaling with population & houses
-      const citizenVisualCount = Math.min(14, Math.max(4, Math.floor(state.population / 3) + state.baseBuildings.houses));
+      // Buildings & extra houses/towers multiplying as buildings level up
+      for (const key of keys) {
+        const bDef = BUILDING_DEFS[key];
+        const lvl = state.baseBuildings[key] || 1;
+        const pct = state.buildingBuildPct[key] !== undefined ? state.buildingBuildPct[key] : 100;
+        const bx = baseIsland.x + bDef.x;
+        const bz = baseIsland.z + bDef.z;
+        if (useWebGL) {
+          const mesh = createArchitecturalBuildingMesh(bDef, lvl, pct);
+          mesh.position.set(bx, 2.6, bz);
+          worldGroup.add(mesh);
+          baseStructureMeshes.push(mesh);
+
+          // Extra multiplied dwellings/towers as level rises
+          const extraCount = (key === "houses" || key === "shelter" || key === "tower") ? Math.min(3, lvl - 1) : 0;
+          for (let e = 1; e <= extraCount; e++) {
+            const extraMesh = createArchitecturalBuildingMesh(bDef, Math.max(1, lvl - 1), 100);
+            extraMesh.scale.multiplyScalar(0.84);
+            extraMesh.position.set(bx + e * 14, 2.6, bz + (e % 2 === 0 ? 11 : -11));
+            worldGroup.add(extraMesh);
+            baseStructureMeshes.push(extraMesh);
+          }
+        }
+      }
+
+      // Citizens ("Aholi") on Base Island
+      const citizenVisualCount = Math.min(14, Math.max(4, Math.floor(state.population / 3) + (state.baseBuildings.houses || 1)));
       for (let i = 0; i < citizenVisualCount; i++) {
         const ang = (i / citizenVisualCount) * Math.PI * 2;
         const cx = baseIsland.x + Math.cos(ang) * 58;
@@ -2035,28 +2249,24 @@
         });
       }
 
-      // Visible armed troops ("Qo'shin") on Base Island scaling with troopCount & barracks
-      const troopVisualCount = Math.min(14, Math.max(3, state.troopCount + state.baseBuildings.barracks - 1));
-      for (let i = 0; i < troopVisualCount; i++) {
-        const ang = (i / troopVisualCount) * Math.PI * 2 + 0.35;
-        const tx = baseIsland.x + Math.cos(ang) * 38;
-        const tz = baseIsland.z + Math.sin(ang) * 30;
+      // Following troop squad ("Qo'shin")
+      const squadVisualCount = Math.min(8, Math.max(2, state.troopCount));
+      for (let i = 0; i < squadVisualCount; i++) {
         let tMesh = null;
         if (useWebGL) {
           tMesh = createMuscularVikingMesh({
             tunicColor: 0x16a34a,
             skinColor: 0xfdba74,
             helmetColor: 0xe2e8f0,
-            scale: 0.95
+            scale: 0.94
           });
-          tMesh.position.set(tx, 2.6, tz);
+          tMesh.position.set(state.playerFoot.x, 2.6, state.playerFoot.z + 4 + i * 3);
           worldGroup.add(tMesh);
         }
         alliedTroops.push({
-          x: tx,
-          z: tz,
-          homeX: tx,
-          homeZ: tz,
+          slotIndex: i,
+          x: state.playerFoot.x,
+          z: state.playerFoot.z + 4 + i * 3,
           phase: i * 1.1,
           mesh: tMesh
         });
@@ -2210,6 +2420,7 @@
         if (Math.hypot(state.ship.x - sb.x, state.ship.z - sb.z) <= radius) {
           rescuedTotal += sb.survivors;
           state.population += sb.survivors;
+          recordQuestProgress("rescueOrTame", 1);
           spawnBurstParticles(sb.x, 1.6, sb.z, 0x38bdf8, 8);
           if (useWebGL && sb.mesh) worldGroup.remove(sb.mesh);
           survivorBoats.splice(i, 1);
@@ -2309,51 +2520,94 @@
     }
 
     // =========================================================================
-    // 8. PROJECTILES, PARTICLES & COMBAT / TAMING / EMBARK / BUILDING MENUS
+    // 8. QUESTS, STEP-BY-STEP BUILDING, Q CHOP/MINE, COMBAT & TAMING
     // =========================================================================
-    function spawnProjectile(x, y, z, vx, vz, fromPlayer, dmg) {
-      while (projectiles.length >= MAX_PROJECTILES) {
-        const old = projectiles.shift();
-        if (useWebGL && old && old.mesh) worldGroup.remove(old.mesh);
+    function recordQuestProgress(statKey, amount = 1) {
+      if (!state.questStats[statKey] && state.questStats[statKey] !== 0) {
+        state.questStats[statKey] = 0;
       }
-      let mesh = null;
-      if (useWebGL) {
-        mesh = new THREE.Mesh(SHARED_GEO.proj, fromPlayer ? SHARED_MAT.projPlayer : SHARED_MAT.projEnemy);
-        mesh.position.set(x, y, z);
-        worldGroup.add(mesh);
+      state.questStats[statKey] += amount;
+      for (const q of state.quests) {
+        if (q.statKey === statKey && !q.claimed) {
+          q.progress = Math.min(q.target, q.progress + amount);
+        }
       }
-      projectiles.push({
-        x, y, z, vx, vz,
-        fromPlayer,
-        dmg,
-        life: 2.2,
-        mesh
-      });
+      checkAutoRefreshQuestsIfAllDone();
     }
 
-    function spawnBurstParticles(x, y, z, colorHex = 0xfbbf24, count = 6) {
-      for (let i = 0; i < count; i++) {
-        while (particles.length >= MAX_PARTICLES) {
-          const old = particles.shift();
-          if (useWebGL && old && old.mesh) worldGroup.remove(old.mesh);
-        }
-        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.5;
-        const spd = 4 + Math.random() * 8;
-        let mesh = null;
-        if (useWebGL) {
-          mesh = new THREE.Mesh(SHARED_GEO.particle, getParticleMat(colorHex));
-          mesh.position.set(x, y, z);
-          worldGroup.add(mesh);
-        }
-        particles.push({
-          x, y, z,
-          vx: Math.cos(ang) * spd,
-          vy: 3 + Math.random() * 5,
-          vz: Math.sin(ang) * spd,
-          life: 0.45 + Math.random() * 0.25,
-          mesh
-        });
+    function checkAutoRefreshQuestsIfAllDone() {
+      if (!Array.isArray(state.quests) || state.quests.length === 0) return;
+      const allClaimed = state.quests.every(q => q.claimed);
+      if (allClaimed) {
+        state.questCycle += 1;
+        state.quests = generateQuestSet(state.questCycle);
+        showToast(`📜 Barcha topshiriqlar bajarildi! Yangi ${state.questCycle}-to'plam vazifalar ochildi!`);
       }
+    }
+
+    function claimQuestReward(questId) {
+      const q = state.quests.find(item => item.id === questId);
+      if (!q || q.claimed || q.progress < q.target) return;
+      q.claimed = true;
+      state.resources.wood += q.rewardWood;
+      state.resources.stone += q.rewardStone;
+      state.resources.gold += q.rewardGold;
+      state.blueprints += q.rewardBlueprints;
+      sfx.tameSuccess();
+      checkAutoRefreshQuestsIfAllDone();
+      saveProgress();
+      updateHUD();
+      renderQuestsModal();
+      showToast(`🎁 Mukofot olindi: +${q.rewardBlueprints}📐 chizma, +${q.rewardGold}🪙!`);
+    }
+
+    function stepBuildBuildingManual(key) {
+      const bDef = BUILDING_DEFS[key];
+      if (!bDef) return false;
+      const lvl = state.baseBuildings[key] || 1;
+      const curPct = state.buildingBuildPct[key] !== undefined ? state.buildingBuildPct[key] : 100;
+
+      // Each step advances build progress by +35% (or +50% with a blueprint discount)
+      const useBlueprint = state.blueprints > 0;
+      const woodCost = Math.max(8, Math.round((useBlueprint ? 8 : 14) * lvl));
+      const stoneCost = Math.max(6, Math.round((useBlueprint ? 6 : 11) * lvl));
+      const goldCost = Math.max(5, Math.round((useBlueprint ? 5 : 9) * lvl));
+
+      const cost = { wood: woodCost, stone: stoneCost, gold: goldCost };
+      if (!canAfford(cost)) {
+        const missWood = Math.max(0, woodCost - Math.floor(state.resources.wood));
+        const missStone = Math.max(0, stoneCost - Math.floor(state.resources.stone));
+        const missGold = Math.max(0, goldCost - Math.floor(state.resources.gold));
+        showToast(`❌ Yetishmayapti: ${missWood}🪵 ${missStone}🪨 ${missGold}🪙 (Q bilan yog'och/tosh oling)`);
+        return false;
+      }
+
+      payCost(cost);
+      if (useBlueprint && curPct < 40) {
+        state.blueprints -= 1;
+      }
+
+      const stepGain = 35;
+      const nextPct = curPct + stepGain;
+      recordQuestProgress("buildSteps", 1);
+
+      if (nextPct >= 100) {
+        state.baseBuildings[key] = lvl + 1;
+        state.buildingBuildPct[key] = 25; // Ready for next tier's step-by-step build
+        state.population += 3;
+        state.troopCount += 1;
+        sfx.tameSuccess();
+        showToast(`🏗️ ${bDef.name} Lv.${lvl + 1} bosqichiga yetdi! (+3 aholi, +1 qo'shin)`);
+      } else {
+        state.buildingBuildPct[key] = nextPct;
+        sfx.gather();
+        showToast(`🔨 ${bDef.name} qo'lda qurilmoqda: ${nextPct}%`);
+      }
+
+      refreshBaseBuildingsAndPopulation();
+      saveProgress();
+      updateHUD();
+      return true;
     }
 
     function getActiveLeaderObj() {
@@ -2366,10 +2620,11 @@
 
     function applyShipStageVisuals() {
       const stg = getShipStageObj();
-      state.ship.maxHp = stg.maxHp + (state.cabinUpgrades.captain - 1) * 35;
+      state.ship.maxHp = stg.maxHp + ((state.cabinUpgrades.captain || 1) - 1) * 35;
       if (state.ship.hp > state.ship.maxHp) state.ship.hp = state.ship.maxHp;
       if (useWebGL && playerShip) {
-        const sc = 0.9 + (stg.stage - 1) * 0.16;
+        // Ship physically grows larger across all 4 stages
+        const sc = 0.85 + (stg.stage - 1) * 0.24;
         playerShip.scale.set(sc, sc, sc);
         const sail = playerShip.getObjectByName("sail");
         if (sail && sail.material) sail.material.color.setHex(stg.sailColor);
@@ -2394,7 +2649,7 @@
       sfx.tameSuccess();
       saveProgress();
       updateHUD();
-      showToast(`⛵ ${nextStg.name}ga rivojlandi!`);
+      showToast(`⛵ ${nextStg.name}ga kattalashib rivojlandi! Yangi kayutalar ochildi.`);
     }
 
     function performShootAction(targetX = null, targetZ = null) {
@@ -2402,7 +2657,8 @@
       const leader = getActiveLeaderObj();
       const pet = state.ownedAmikins[state.activeAmikin];
       const petSpec = pet ? (AMIKIN_CATALOG[pet.catalogId] || AMIKIN_CATALOG.ignis_fox) : null;
-      const petBonus = pet ? (petSpec.baseAtk * (1 + (pet.level - 1) * 0.22) + state.cabinUpgrades.amikin * 4) * 0.35 : 0;
+      const petBonus = pet ? (petSpec.baseAtk * (1 + (pet.level - 1) * 0.22) + (state.cabinUpgrades.amikin || 1) * 4) * 0.35 : 0;
+      const squadBonus = state.troopCount * (1.2 + ((state.baseBuildings.training || 1) - 1) * 0.5);
 
       if (state.onFoot) {
         let dirX = Math.sin(state.playerFoot.yaw);
@@ -2415,7 +2671,7 @@
           dirZ = dz / len;
           state.playerFoot.yaw = Math.atan2(dirX, dirZ);
         }
-        const dmg = Math.round((18 + state.weapons.sword * 5 + state.weapons.bow * 6 + state.baseBuildings.weapons * 4 + state.troopCount * 1.2 + petBonus) * leader.atkMult);
+        const dmg = Math.round((19 + state.weapons.sword * 5 + state.weapons.bow * 6 + state.baseBuildings.weapons * 4 + squadBonus + petBonus) * leader.atkMult);
         const spd = 72;
         spawnProjectile(
           state.playerFoot.x + dirX * 2.4,
@@ -2438,7 +2694,7 @@
           dirX = dx / len;
           dirZ = dz / len;
         }
-        const dmg = Math.round((stg.cannonDmg + state.weapons.cannon * 9 + state.cabinUpgrades.armory * 8 + petBonus) * leader.atkMult);
+        const dmg = Math.round((stg.cannonDmg + state.weapons.cannon * 9 + (state.cabinUpgrades.armory || 1) * 8 + petBonus) * leader.atkMult);
         const spd = 88;
         spawnProjectile(
           state.ship.x + dirX * 6.0,
@@ -2494,6 +2750,7 @@
       });
       state.activeAmikin = state.ownedAmikins.length - 1;
       rebuildActiveAmikinMesh();
+      recordQuestProgress("rescueOrTame", 1);
 
       if (useWebGL && nearest.mesh) worldGroup.remove(nearest.mesh);
       const idx = wildAmikins.indexOf(nearest);
@@ -2542,7 +2799,7 @@
         if (!curIsl) return;
         const waterPt = findNearestWaterPoint(state.playerFoot.x, state.playerFoot.z, curIsl);
         const distToWater = Math.hypot(state.playerFoot.x - waterPt.x, state.playerFoot.z - waterPt.z);
-        if (distToWater > 68) {
+        if (distToWater > 74) {
           showToast("🌊 Kemaga chiqish uchun orol qirg'og'iga yaqinroq boring!");
           return;
         }
@@ -2558,7 +2815,7 @@
         let targetIsl = null;
         for (const isl of islands) {
           const shore = findNearestShorePoint(state.ship.x, state.ship.z, isl);
-          if (Math.hypot(state.ship.x - shore.x, state.ship.z - shore.z) <= 72) {
+          if (Math.hypot(state.ship.x - shore.x, state.ship.z - shore.z) <= 78) {
             targetIsl = isl;
             state.playerFoot.x = shore.x;
             state.playerFoot.z = shore.z;
@@ -2578,11 +2835,18 @@
       }
     }
 
+    // Q key chops wood from trees and mines stone/crystals from rocks
     function gatherNearbyResources() {
       if (!state.started) return;
       const workMult = getWorkSpeedMultiplier();
-      const cargoMult = (1 + (state.cabinUpgrades.cargo - 1) * 0.25 + (state.baseBuildings.storage - 1) * 0.14) * workMult;
-      let gathered = 0;
+      const workshopBonus = 1 + ((state.cabinUpgrades.cargo || 1) - 1) * 0.25 + ((state.cabinUpgrades.workshop || 1) - 1) * 0.2 + ((state.baseBuildings.storage || 1) - 1) * 0.14;
+      const mult = workMult * workshopBonus;
+
+      let woodCut = 0;
+      let stoneMined = 0;
+      let crystalMined = 0;
+      let goldLooted = 0;
+      let actionsCount = 0;
 
       if (!state.onFoot) {
         rescueNearbySurvivorBoats(85);
@@ -2593,21 +2857,25 @@
         const pz = state.playerFoot.z;
         for (const rn of resourceNodes) {
           if (rn.cooldown > 0) continue;
-          if (Math.hypot(px - rn.x, pz - rn.z) <= 34) {
-            rn.cooldown = 10;
+          if (Math.hypot(px - rn.x, pz - rn.z) <= 38) {
+            rn.cooldown = 8;
             if (useWebGL && rn.mesh) rn.mesh.visible = false;
+            actionsCount += 1;
             if (rn.kind === "tree") {
-              const amt = Math.round((24 + state.weapons.sword * 3) * cargoMult);
+              const amt = Math.round((26 + state.weapons.sword * 3) * mult);
               state.resources.wood += amt;
-              gathered += amt;
+              woodCut += amt;
+              spawnBurstParticles(rn.x, 5.2, rn.z, 0x22c55e, 6);
             } else if (rn.kind === "crystal") {
-              const amt = Math.max(6, Math.round(9 * cargoMult));
+              const amt = Math.max(7, Math.round(10 * mult));
               state.resources.crystal += amt;
-              gathered += amt;
+              crystalMined += amt;
+              spawnBurstParticles(rn.x, 4.2, rn.z, 0x38bdf8, 6);
             } else {
-              const amt = Math.round((22 + state.weapons.bow * 3) * cargoMult);
+              const amt = Math.round((24 + state.weapons.bow * 3) * mult);
               state.resources.stone += amt;
-              gathered += amt;
+              stoneMined += amt;
+              spawnBurstParticles(rn.x, 4.0, rn.z, 0x94a3b8, 6);
             }
           }
         }
@@ -2619,101 +2887,35 @@
           if (Math.hypot(sx - sc.x, sz - sc.z) <= 46) {
             if (useWebGL && sc.mesh) worldGroup.remove(sc.mesh);
             seaCrates.splice(i, 1);
-            const wAmt = Math.round(22 * cargoMult);
-            const sAmt = Math.round(18 * cargoMult);
-            const gAmt = Math.round(24 * cargoMult);
+            const wAmt = Math.round(22 * mult);
+            const sAmt = Math.round(18 * mult);
+            const gAmt = Math.round(24 * mult);
             state.resources.wood += wAmt;
             state.resources.stone += sAmt;
             state.resources.gold += gAmt;
-            gathered += wAmt + sAmt + gAmt;
+            woodCut += wAmt;
+            stoneMined += sAmt;
+            goldLooted += gAmt;
+            actionsCount += 1;
             spawnSeaCrate();
           }
         }
-
-        for (const rn of resourceNodes) {
-          if (rn.cooldown > 0) continue;
-          if (Math.hypot(sx - rn.x, sz - rn.z) <= 54) {
-            rn.cooldown = 12;
-            if (useWebGL && rn.mesh) rn.mesh.visible = false;
-            if (rn.kind === "tree") {
-              const amt = Math.round((20 + state.ship.stage * 4) * cargoMult);
-              state.resources.wood += amt;
-              gathered += amt;
-            } else if (rn.kind === "crystal") {
-              const amt = Math.max(5, Math.round(8 * cargoMult));
-              state.resources.crystal += amt;
-              gathered += amt;
-            } else {
-              const amt = Math.round((18 + state.ship.stage * 3) * cargoMult);
-              state.resources.stone += amt;
-              gathered += amt;
-            }
-          }
-        }
       }
 
-      if (gathered > 0) {
+      if (actionsCount > 0) {
         sfx.gather();
-        runAutoBaseConstruction(false);
+        recordQuestProgress("gatherActions", actionsCount);
+        refreshBaseBuildingsAndPopulation();
         saveProgress();
         updateHUD();
-        showToast(state.onFoot
-          ? `⛏️ Tezlashgan ish bilan resurslar yig'ildi (+${gathered})!`
-          : `⛵ Kemada resurslar yig'ildi (+${gathered})!`);
+        const parts = [];
+        if (woodCut > 0) parts.push(`+${woodCut}🪵 kesildi`);
+        if (stoneMined > 0) parts.push(`+${stoneMined}🪨 maydalandi`);
+        if (crystalMined > 0) parts.push(`+${crystalMined}💎`);
+        if (goldLooted > 0) parts.push(`+${goldLooted}🪙`);
+        showToast(`🪓 ${parts.join(", ")}!`);
       } else if (state.onFoot) {
-        showToast("🔍 Yaqin atrofda daraxt yoki tosh topilmadi — orol ichida yuring.");
-      }
-    }
-
-    function runAutoBaseConstruction(manualTrigger = false) {
-      if (!state.started) return;
-      if (!state.autoBuildEnabled && !manualTrigger) return;
-
-      const bOrder = ["hall", "houses", "barracks", "weapons", "nest", "storage", "tower"];
-      for (const key of bOrder) {
-        const lvl = state.baseBuildings[key] || 1;
-        if (lvl >= 10) continue;
-        const cost = { wood: 30 * lvl, stone: 22 * lvl, gold: 18 * lvl };
-        if (canAfford(cost)) {
-          payCost(cost);
-          state.baseBuildings[key] = lvl + 1;
-          state.population += 3;
-          state.troopCount += 1;
-          refreshBaseBuildingsAndPopulation();
-          sfx.tameSuccess();
-          saveProgress();
-          updateHUD();
-          const bDef = BUILDING_DEFS[key];
-          showToast(`🏗️ Avto-Qurilish: ${bDef ? bDef.name : key} Lv.${lvl + 1} (${getSettlementStageLabel()})!`);
-          return;
-        }
-      }
-
-      const wOrder = ["sword", "bow", "shield", "cannon"];
-      for (const wKey of wOrder) {
-        const lvl = state.weapons[wKey] || 1;
-        if (lvl >= 10) continue;
-        const cost = { wood: 24 * lvl, stone: 22 * lvl, gold: 30 * lvl };
-        if (canAfford(cost)) {
-          payCost(cost);
-          state.weapons[wKey] = lvl + 1;
-          if (wKey === "shield") state.playerFoot.maxHp += 18;
-          state.playerFoot.hp = state.playerFoot.maxHp;
-          refreshBaseBuildingsAndPopulation();
-          sfx.tameSuccess();
-          saveProgress();
-          updateHUD();
-          showToast(`⚔️ Avto-Qurol: ${wKey.toUpperCase()} Lv.${lvl + 1} ga kuchaytirildi!`);
-          return;
-        }
-      }
-
-      if (manualTrigger) {
-        state.autoBuildEnabled = !state.autoBuildEnabled;
-        updateHUD();
-        showToast(state.autoBuildEnabled
-          ? "🏗️ Avto-Qurilish YOQILDI!"
-          : "⏸️ Avto-Qurilish to'xtatildi.");
+        showToast("🔍 Daraxt yoki tosh yoniga yaqin boring va Q bosing!");
       }
     }
 
@@ -2797,7 +2999,6 @@
       applyFrameMode();
     });
 
-    // Virtual Joystick
     const joyZone = document.getElementById("joystick-zone");
     const joyKnob = document.getElementById("joystick-knob");
     let joyPointerId = null;
@@ -2839,7 +3040,6 @@
     });
     joyZone.addEventListener("pointercancel", resetJoystick);
 
-    // D-Pad buttons
     document.querySelectorAll(".dpad-btn").forEach(btn => {
       const dir = btn.dataset.dir;
       const press = e => {
@@ -2857,7 +3057,6 @@
       btn.addEventListener("pointercancel", release);
     });
 
-    // Circular action buttons
     document.getElementById("btn-act-fire").addEventListener("click", () => performShootAction());
     document.getElementById("btn-act-tame").addEventListener("click", () => performTameAction());
     document.getElementById("btn-act-gather").addEventListener("click", () => gatherNearbyResources());
@@ -2865,12 +3064,10 @@
     document.getElementById("btn-act-cabin").addEventListener("click", () => enterCabinRoom("captain"));
     document.getElementById("btn-act-shipup").addEventListener("click", () => upgradeShipStageAction());
 
-    // Proximity sensor button for buildings
     document.getElementById("proximity-sensor").addEventListener("click", () => {
       if (nearbyBuildingDef) openBuildingMenu(nearbyBuildingDef.key);
     });
 
-    // Keyboard controls
     window.addEventListener("keydown", e => {
       const code = e.code;
       input.keys[code] = true;
@@ -2883,13 +3080,13 @@
         performTameAction();
       } else if (code === "KeyE" || code === "KeyG") {
         handleInteractKeyOrSensor();
-      } else if (code === "KeyR") {
+      } else if (code === "KeyQ") {
         gatherNearbyResources();
       } else if (code === "KeyC") {
         enterCabinRoom("captain");
       } else if (code === "KeyK") {
         upgradeShipStageAction();
-      } else if (code === "KeyQ" || code === "Digit1" || code === "Digit2" || code === "Digit3") {
+      } else if (code === "Digit1" || code === "Digit2" || code === "Digit3") {
         if (state.ownedAmikins.length > 0) {
           state.activeAmikin = (state.activeAmikin + 1) % state.ownedAmikins.length;
           rebuildActiveAmikinMesh();
@@ -2904,7 +3101,6 @@
       input.keys[e.code] = false;
     });
 
-    // Mouse controls: left click shoot/aim, drag/right-drag camera, wheel zoom
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -2.8);
@@ -2958,9 +3154,10 @@
     }, { passive: false });
 
     // =========================================================================
-    // 10. MODALS: 1-TAP FULL WORLD MAP, BUILDINGS, BASE/SHIP, PETS & CABINS
+    // 10. MODALS: FULL WORLD MAP, QUESTS, BUILDINGS, BASE/SHIP, PETS & CABINS
     // =========================================================================
     const worldMapModal = document.getElementById("world-map-modal");
+    const questsModal = document.getElementById("quests-modal");
     const buildingModal = document.getElementById("building-modal");
     const manageModal = document.getElementById("manage-modal");
     const amikinModal = document.getElementById("amikin-modal");
@@ -2992,7 +3189,6 @@
       const cy = h * 0.5;
       const scale = (Math.min(w, h) * 0.44) / WORLD_RADIUS;
 
-      // Draw all 10 country-silhouette islands
       for (const isl of islands) {
         fullMapCtx.beginPath();
         isl.poly.forEach((pt, idx) => {
@@ -3016,7 +3212,6 @@
         fullMapCtx.fillText(isl.country, lx, ly - 5);
       }
 
-      // Stranded survivor boats
       for (const sb of survivorBoats) {
         const bx = cx + sb.x * scale;
         const by = cy + sb.z * scale;
@@ -3026,7 +3221,6 @@
         fullMapCtx.fill();
       }
 
-      // Enemy Viking ships
       for (const es of enemyShips) {
         const ex = cx + es.x * scale;
         const ey = cy + es.z * scale;
@@ -3036,7 +3230,6 @@
         fullMapCtx.fill();
       }
 
-      // Player position (foot or ship)
       const px = cx + (state.onFoot ? state.playerFoot.x : state.ship.x) * scale;
       const py = cy + (state.onFoot ? state.playerFoot.z : state.ship.z) * scale;
       fullMapCtx.fillStyle = "#60a5fa";
@@ -3051,7 +3244,53 @@
         `Dunyo radiusi: ${WORLD_RADIUS} • Orollar: ${islands.length} ta • Dushman kemalar: ${enemyShips.length} ta • Aholi: ${state.population}`;
     }
 
-    // Dedicated Building Interior Task Menus
+    // Daily Quests Modal
+    document.getElementById("btn-quests").addEventListener("click", () => {
+      questsModal.classList.remove("hidden");
+      renderQuestsModal();
+    });
+    document.getElementById("btn-close-quests").addEventListener("click", () => questsModal.classList.add("hidden"));
+    document.getElementById("btn-refresh-quests-now").addEventListener("click", () => {
+      state.questCycle += 1;
+      state.quests = generateQuestSet(state.questCycle);
+      saveProgress();
+      updateHUD();
+      renderQuestsModal();
+      showToast(`📜 Yangi ${state.questCycle}-siklda kunlik topshiriqlar yaratildi!`);
+    });
+
+    function renderQuestsModal() {
+      document.getElementById("quest-blueprint-count").textContent = state.blueprints;
+      document.getElementById("quest-cycle-num").textContent = state.questCycle;
+      const grid = document.getElementById("quests-list-content");
+      grid.innerHTML = "";
+
+      for (const q of state.quests) {
+        const pct = Math.min(100, Math.round((q.progress / q.target) * 100));
+        const canClaim = !q.claimed && q.progress >= q.target;
+        const card = document.createElement("div");
+        card.className = "stat-box";
+        card.innerHTML = `
+          <div style="font-weight:700; font-size:12px; color:#fbbf24;">${q.title}</div>
+          <div style="font-size:10.5px; color:#cbd5e1; margin:3px 0;">${q.desc}</div>
+          <div style="font-size:10.5px; color:#94a3b8;">Jarayon: ${q.progress}/${q.target}</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
+          <div style="font-size:10px; color:#fde68a; margin-top:6px;">
+            Mukofot: +${q.rewardBlueprints}📐 chizma, +${q.rewardWood}🪵 +${q.rewardStone}🪨 +${q.rewardGold}🪙
+          </div>
+          <button class="btn-pill" type="button" style="margin-top:6px;" ${canClaim ? "" : "disabled"}>
+            ${q.claimed ? "✅ Olingan" : canClaim ? "🎁 Mukofotni Olish" : "⏳ Jarayonda"}
+          </button>
+        `;
+        const btn = card.querySelector("button");
+        if (canClaim) {
+          btn.addEventListener("click", () => claimQuestReward(q.id));
+        }
+        grid.appendChild(card);
+      }
+    }
+
+    // Building Dedicated Interior Task Menus (step-by-step manual construction)
     document.getElementById("btn-close-building").addEventListener("click", () => {
       buildingModal.classList.add("hidden");
     });
@@ -3060,40 +3299,40 @@
       const bDef = BUILDING_DEFS[key];
       if (!bDef) return;
       const lvl = state.baseBuildings[key] || 1;
-      const upgCost = { wood: 30 * lvl, stone: 22 * lvl, gold: 18 * lvl };
+      const pct = state.buildingBuildPct[key] !== undefined ? state.buildingBuildPct[key] : 100;
 
-      document.getElementById("building-modal-title").textContent = `${bDef.icon} ${bDef.name} (Lv.${lvl})`;
+      document.getElementById("building-modal-title").textContent = `${bDef.icon} ${bDef.name} (Lv.${lvl} • ${pct}%)`;
       const body = document.getElementById("building-modal-body");
 
       let taskHtml = "";
-      if (key === "hall") {
+      if (key === "hall" || key === "council") {
         taskHtml = `
           <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
-            <div><b>Manzilgoh Bosqichi:</b> ${getSettlementStageLabel()}</div>
-            <div><b>Aholi:</b> ${state.population} • <b>Qo'shin:</b> ${state.troopCount} • <b>Ish Tezligi:</b> x${getWorkSpeedMultiplier().toFixed(2)}</div>
+            <div><b>Manzilgoh Bosqichi:</b> ${getSettlementStageLabel()} • <b>Chizmalar:</b> ${state.blueprints}📐</div>
+            <div><b>Aholi:</b> ${state.population} • <b>Ergashuvchi Qo'shin:</b> ${state.troopCount} • <b>Yo'lak Oqimi:</b> x${getResourceAbundanceFactor().toFixed(2)}</div>
           </div>
-          <button class="btn-pill" id="b-act-boost" type="button">⚡ Tezlashgan Avto-Qurilish</button>
+          <button class="btn-pill" id="b-act-map" type="button">🗺️ 10 Davlat Xaritasini Ochish</button>
         `;
-      } else if (key === "nest") {
+      } else if (key === "nest" || key === "pet_clinic") {
         const pet = state.ownedAmikins[state.activeAmikin];
         const pSpec = pet ? AMIKIN_CATALOG[pet.catalogId] : null;
         taskHtml = `
           <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
             <div><b>Faol Uy Hayvoni:</b> ${pSpec ? `${pSpec.name} (Lv.${pet.level})` : "Yo'q"}</div>
-            <div><b>Jami Uy Hayvonlari:</b> ${state.ownedAmikins.length} ta (Tulki, Bo'ri, Burgut, Ayiq, Qoplon)</div>
+            <div><b>Jami Uy Hayvonlari:</b> ${state.ownedAmikins.length} ta</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn-pill" id="b-act-heal-pet" type="button">💚 Faol Hayvonni Davolash (15🪙)</button>
+            <button class="btn-pill" id="b-act-heal-pet" type="button">💚 Hayvonni Davolash (15🪙)</button>
             <button class="btn-pill" id="b-act-open-pets" type="button">🐾 Barcha Hayvonlar</button>
           </div>
         `;
-      } else if (key === "storage") {
+      } else if (key === "storage" || key === "lumber_mill") {
         taskHtml = `
           <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
             <div>🪵 Yog'och: ${Math.floor(state.resources.wood)} • 🪨 Tosh: ${Math.floor(state.resources.stone)}</div>
-            <div>🪙 Oltin: ${Math.floor(state.resources.gold)} • 💎 Ma'dan: ${Math.floor(state.resources.crystal)}</div>
+            <div>🪙 Oltin: ${Math.floor(state.resources.gold)} • 💎 Ma'dan: ${Math.floor(state.resources.crystal)} • 📐 Chizma: ${state.blueprints}</div>
           </div>
-          <button class="btn-pill" id="b-act-collect-bonus" type="button">📦 Ombor Tezligini Ishlatish (+25🪵, +20🪨, +20🪙)</button>
+          <button class="btn-pill" id="b-act-collect-bonus" type="button">🪓 Q/Yig'im Tezligini Ishlatish (+25🪵, +20🪨, +20🪙)</button>
         `;
       } else if (key === "weapons") {
         taskHtml = `
@@ -3102,12 +3341,12 @@
           </div>
           <button class="btn-pill" id="b-act-forge" type="button">⚔️ Qurollarni Kuchaytirish (30🪵, 25🪙)</button>
         `;
-      } else if (key === "barracks") {
+      } else if (key === "barracks" || key === "training") {
         taskHtml = `
           <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
-            <div><b>Joriy Qo'shin:</b> ${state.troopCount} askar • <b>Aholi:</b> ${state.population}</div>
+            <div><b>Ergashuvchi Qo'shin:</b> ${state.troopCount} askar • <b>Aholi:</b> ${state.population}</div>
           </div>
-          <button class="btn-pill" id="b-act-recruit" type="button">🛡️ +3 Jangchi Yollash (25🪙, 15🪵)</button>
+          <button class="btn-pill" id="b-act-recruit" type="button">🛡️ +3 Jangchi Qo'shish (25🪙, 15🪵)</button>
         `;
       } else if (key === "tower") {
         taskHtml = `
@@ -3116,51 +3355,53 @@
           </div>
           <button class="btn-pill" id="b-act-fortify" type="button">🗼 Mudofaani Kuchaytirish (25🪨, 20🪙)</button>
         `;
-      } else if (key === "houses") {
+      } else if (key === "houses" || key === "shelter") {
         taskHtml = `
           <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
             <div><b>Aholi Soni:</b> ${state.population} • <b>Ish Tezligi:</b> x${getWorkSpeedMultiplier().toFixed(2)}</div>
           </div>
-          <button class="btn-pill" id="b-act-welcome" type="button">🏡 +4 Yangi Aholi Joylashtirish (20🪵, 20🪙)</button>
+          <button class="btn-pill" id="b-act-welcome" type="button">🏡 +4 Aholi Joylashtirish (20🪵, 20🪙)</button>
+        `;
+      } else if (key === "shipyard") {
+        const stg = getShipStageObj();
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div><b>Kema:</b> ${stg.name} • <b>HP:</b> ${Math.round(state.ship.hp)}/${state.ship.maxHp}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-pill" id="b-act-ship-up" type="button">⛵ Kema Bosqichini Oshirish</button>
+            <button class="btn-pill" id="b-act-cabin" type="button">🚪 Kema Kayutalari</button>
+          </div>
         `;
       }
 
       body.innerHTML = `
         <p style="margin:0 0 8px; font-size:11.5px; color:#cbd5e1; line-height:1.4;">${bDef.desc}</p>
         ${taskHtml}
-        <div class="stat-box" style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div style="font-size:11px; color:#fbbf24;">
-            Binoni Yangilash (Lv.${lvl + 1}): ${upgCost.wood}🪵 ${upgCost.stone}🪨 ${upgCost.gold}🪙
+        <div class="stat-box" style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="font-size:11px; color:#fbbf24;">
+              🔨 Qo'lda Birma-Bir Qurish (+35% &rarr; Lv.${lvl + 1}): ${Math.max(8, Math.round((state.blueprints > 0 ? 8 : 14) * lvl))}🪵 ${Math.max(6, Math.round((state.blueprints > 0 ? 6 : 11) * lvl))}🪨 ${Math.max(5, Math.round((state.blueprints > 0 ? 5 : 9) * lvl))}🪙
+            </div>
+            <button class="btn-pill" id="b-act-step-build" type="button">🔨 Qurish Qadami</button>
           </div>
-          <button class="btn-pill" id="b-act-upgrade" type="button">⬆️ Yangilash</button>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
         </div>
       `;
 
-      const upgBtn = body.querySelector("#b-act-upgrade");
-      if (upgBtn) {
-        upgBtn.addEventListener("click", () => {
-          if (!canAfford(upgCost)) {
-            showToast("❌ Binoni yangilash uchun resurs yetarli emas!");
-            return;
-          }
-          payCost(upgCost);
-          state.baseBuildings[key] = lvl + 1;
-          state.population += 3;
-          state.troopCount += 1;
-          refreshBaseBuildingsAndPopulation();
-          sfx.tameSuccess();
-          saveProgress();
-          updateHUD();
+      const stepBtn = body.querySelector("#b-act-step-build");
+      if (stepBtn) {
+        stepBtn.addEventListener("click", () => {
+          stepBuildBuildingManual(key);
           openBuildingMenu(key);
-          showToast(`🏗️ ${bDef.name} Lv.${lvl + 1} ga ko'tarildi!`);
         });
       }
 
-      const boostBtn = body.querySelector("#b-act-boost");
-      if (boostBtn) {
-        boostBtn.addEventListener("click", () => {
-          runAutoBaseConstruction(true);
-          openBuildingMenu(key);
+      const mapBtn = body.querySelector("#b-act-map");
+      if (mapBtn) {
+        mapBtn.addEventListener("click", () => {
+          buildingModal.classList.add("hidden");
+          openFullWorldMap();
         });
       }
 
@@ -3199,7 +3440,7 @@
           saveProgress();
           updateHUD();
           openBuildingMenu(key);
-          showToast("📦 Omborxona unumdorligi resurs qo'shdi!");
+          showToast("📦 Ombor/Ustaxona unumdorligi resurs qo'shdi!");
         });
       }
 
@@ -3229,7 +3470,7 @@
           saveProgress();
           updateHUD();
           openBuildingMenu(key);
-          showToast("🛡️ +3 yangi jangchi qo'shinga qo'shildi!");
+          showToast("🛡️ +3 yangi jangchi ergashuvchi qo'shinga qo'shildi!");
         });
       }
 
@@ -3263,6 +3504,22 @@
         });
       }
 
+      const shipUpBtn = body.querySelector("#b-act-ship-up");
+      if (shipUpBtn) {
+        shipUpBtn.addEventListener("click", () => {
+          upgradeShipStageAction();
+          openBuildingMenu(key);
+        });
+      }
+
+      const cabBtn = body.querySelector("#b-act-cabin");
+      if (cabBtn) {
+        cabBtn.addEventListener("click", () => {
+          buildingModal.classList.add("hidden");
+          enterCabinRoom("captain");
+        });
+      }
+
       buildingModal.classList.remove("hidden");
     }
 
@@ -3293,30 +3550,23 @@
         for (const key of Object.keys(BUILDING_DEFS)) {
           const bd = BUILDING_DEFS[key];
           const lvl = state.baseBuildings[key] || 1;
-          const cost = { wood: 30 * lvl, stone: 22 * lvl, gold: 18 * lvl };
+          const pct = state.buildingBuildPct[key] !== undefined ? state.buildingBuildPct[key] : 100;
+          const wCost = Math.max(8, Math.round((state.blueprints > 0 ? 8 : 14) * lvl));
+          const sCost = Math.max(6, Math.round((state.blueprints > 0 ? 6 : 11) * lvl));
+          const gCost = Math.max(5, Math.round((state.blueprints > 0 ? 5 : 9) * lvl));
+
           const card = document.createElement("div");
           card.className = "stat-box";
           card.innerHTML = `
-            <div style="font-weight:700; font-size:12px; color:#fbbf24;">${bd.icon} ${bd.name} (Lv.${lvl})</div>
+            <div style="font-weight:700; font-size:12px; color:#fbbf24;">${bd.icon} ${bd.name} (Lv.${lvl} • ${pct}%)</div>
             <div style="font-size:10.5px; color:#cbd5e1; margin:3px 0 6px;">${bd.desc}</div>
-            <div style="font-size:10px; color:#94a3b8; margin-bottom:6px;">Narx: ${cost.wood}🪵 ${cost.stone}🪨 ${cost.gold}🪙</div>
-            <button class="btn-pill" type="button">Qurish / Oshirish</button>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
+            <div style="font-size:10px; color:#94a3b8; margin:5px 0;">+35% bosqich: ${wCost}🪵 ${sCost}🪨 ${gCost}🪙</div>
+            <button class="btn-pill" type="button">🔨 Birma-Bir Qurish</button>
           `;
           card.querySelector("button").addEventListener("click", () => {
-            if (!canAfford(cost)) {
-              showToast("❌ Resurs yetarli emas!");
-              return;
-            }
-            payCost(cost);
-            state.baseBuildings[key] = lvl + 1;
-            state.population += 3;
-            state.troopCount += 1;
-            refreshBaseBuildingsAndPopulation();
-            sfx.tameSuccess();
-            saveProgress();
-            updateHUD();
+            stepBuildBuildingManual(key);
             renderManageTab();
-            showToast(`🏗️ ${bd.name} Lv.${lvl + 1} ga rivojlandi!`);
           });
           grid.appendChild(card);
         }
@@ -3334,7 +3584,7 @@
             <div style="font-size:11px; color:#cbd5e1; margin-top:6px;">
               Keyingi bosqich: <b>${nextStg.name}</b> — Narx: ${nextStg.cost.wood}🪵 ${nextStg.cost.stone}🪨 ${nextStg.cost.gold}🪙
             </div>
-            <button class="btn-pill" id="btn-upgrade-ship-modal" type="button" style="margin-top:6px;">⛵ Kemani Rivojlantirish</button>
+            <button class="btn-pill" id="btn-upgrade-ship-modal" type="button" style="margin-top:6px;">⛵ Kemani Kattalashtirish</button>
           `;
         }
 
@@ -3342,9 +3592,6 @@
           <div style="font-weight:700; font-size:13px; color:#fbbf24;">${curStg.name}</div>
           <div style="font-size:11px; color:#cbd5e1; margin-top:3px;">
             Kema HP: ${Math.round(state.ship.hp)}/${state.ship.maxHp} • Tezlik: ${curStg.speed} • Zarba: ${curStg.cannonDmg + state.weapons.cannon * 9}
-          </div>
-          <div style="font-size:11px; color:#94a3b8; margin-top:3px;">
-            Qurollar: Qilich Lv.${state.weapons.sword} • Kamon Lv.${state.weapons.bow} • Qalqon Lv.${state.weapons.shield} • To'p Lv.${state.weapons.cannon}
           </div>
           ${shipUpgradeHtml}
         `;
@@ -3441,7 +3688,58 @@
       });
     }
 
-    // Enterable 3D Ship Cabin Rooms
+    // Sea of Conquest style Enterable 3D Ship Cabin Rooms (expanding with ship stage)
+    const CABIN_ROOMS = [
+      {
+        key: "captain",
+        minStage: 1,
+        title: "🧭 Kapitan Kayutasi",
+        desc: "Kema boshqaruvi, xarita va korpus chidamliligi kayutasi.",
+        bg: "#172554",
+        accent: "#fbbf24"
+      },
+      {
+        key: "armory",
+        minStage: 1,
+        title: "💣 Qurol Xonasi",
+        desc: "To'p va kema artilleriyasini kuchaytirish xonasi.",
+        bg: "#450a0a",
+        accent: "#f87171"
+      },
+      {
+        key: "amikin",
+        minStage: 1,
+        title: "🐾 Uy Hayvonlari Xonasi",
+        desc: "Hamroh hayvonlar dam oladigan va kuchini oshiradigan xona.",
+        bg: "#082f49",
+        accent: "#38bdf8"
+      },
+      {
+        key: "cargo",
+        minStage: 1,
+        title: "📦 Ombor Xonasi",
+        desc: "Dengiz o'ljalari va qutqaruv resurslari sig'imini kengaytiruvchi xona.",
+        bg: "#2e1065",
+        accent: "#e879f9"
+      },
+      {
+        key: "crew",
+        minStage: 2,
+        title: "🛡️ Ekipaj Kayutasi",
+        desc: "2-bosqich kemada ochiladigan askar va qutqarilgan aholi kayutasi.",
+        bg: "#064e3b",
+        accent: "#34d399"
+      },
+      {
+        key: "workshop",
+        minStage: 3,
+        title: "🔧 Ustaxona Xonasi",
+        desc: "3-bosqich kemada ochiladigan tezkor ta'mir va qurol ustaxonasi.",
+        bg: "#431407",
+        accent: "#fb923c"
+      }
+    ];
+
     document.getElementById("btn-cabin-room").addEventListener("click", () => enterCabinRoom(activeCabinRoom));
     document.getElementById("btn-close-cabin").addEventListener("click", () => {
       state.inCabin = null;
@@ -3449,62 +3747,40 @@
       updateHUD();
     });
 
-    document.querySelectorAll(".cabin-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cabin-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        enterCabinRoom(btn.dataset.room);
-      });
-    });
+    function buildCabinTabs() {
+      const bar = document.getElementById("cabin-tabs-bar");
+      bar.innerHTML = "";
+      for (const rm of CABIN_ROOMS) {
+        const unlocked = state.ship.stage >= rm.minStage;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn cabin-tab ${activeCabinRoom === rm.key ? "active" : ""}`;
+        btn.textContent = unlocked ? rm.title : `🔒 ${rm.title} (${rm.minStage}-Bosqich)`;
+        btn.disabled = !unlocked;
+        btn.addEventListener("click", () => {
+          if (!unlocked) return;
+          enterCabinRoom(rm.key);
+        });
+        bar.appendChild(btn);
+      }
+    }
 
     function enterCabinRoom(roomKey) {
-      activeCabinRoom = roomKey;
-      state.inCabin = roomKey;
+      const targetRm = CABIN_ROOMS.find(r => r.key === roomKey && state.ship.stage >= r.minStage) || CABIN_ROOMS[0];
+      activeCabinRoom = targetRm.key;
+      state.inCabin = targetRm.key;
       cabinModal.classList.remove("hidden");
-      document.querySelectorAll(".cabin-tab").forEach(b => {
-        b.classList.toggle("active", b.dataset.room === roomKey);
-      });
+      buildCabinTabs();
       renderCabinRoomView();
       updateHUD();
     }
 
     function renderCabinRoomView() {
-      const roomMeta = {
-        captain: {
-          title: "🧭 Kapitan Kayutasi",
-          desc: "Kema korpusi va navigatsiya markazi. Har daraja kema maksimal HP ni oshiradi.",
-          stat: `Daraja: Lv.${state.cabinUpgrades.captain} • Kema HP: ${Math.round(state.ship.hp)}/${state.ship.maxHp}`,
-          cost: { wood: 30 * state.cabinUpgrades.captain, gold: 25 * state.cabinUpgrades.captain },
-          bg: "#172554",
-          accent: "#fbbf24"
-        },
-        armory: {
-          title: "💣 Qurol Kayutasi",
-          desc: "To'p va kema qurollarini kuchaytirish kayutasi.",
-          stat: `Daraja: Lv.${state.cabinUpgrades.armory} • Qo'shimcha Zarba: +${state.cabinUpgrades.armory * 8}`,
-          cost: { wood: 28 * state.cabinUpgrades.armory, stone: 20 * state.cabinUpgrades.armory, gold: 30 * state.cabinUpgrades.armory },
-          bg: "#450a0a",
-          accent: "#f87171"
-        },
-        amikin: {
-          title: "🐾 Uy Hayvonlari Kayutasi",
-          desc: "Hamroh Uy Hayvonlari dam oladigan va jangovar quvvatini oshiradigan kayuta.",
-          stat: `Daraja: Lv.${state.cabinUpgrades.amikin} • Hayvonlar: ${state.ownedAmikins.length} ta`,
-          cost: { wood: 25 * state.cabinUpgrades.amikin, gold: 28 * state.cabinUpgrades.amikin },
-          bg: "#082f49",
-          accent: "#38bdf8"
-        },
-        cargo: {
-          title: "📦 Ombor Kayutasi",
-          desc: "Dengiz va orollardan yig'ilgan resurslar hajmini oshiruvchi kayuta.",
-          stat: `Daraja: Lv.${state.cabinUpgrades.cargo} • Yig'im Bonusi: +${(state.cabinUpgrades.cargo - 1) * 25}%`,
-          cost: { wood: 32 * state.cabinUpgrades.cargo, stone: 24 * state.cabinUpgrades.cargo },
-          bg: "#2e1065",
-          accent: "#e879f9"
-        }
-      };
+      const info = CABIN_ROOMS.find(r => r.key === activeCabinRoom) || CABIN_ROOMS[0];
+      const lvl = state.cabinUpgrades[info.key] || 1;
+      const cost = { wood: 28 * lvl, stone: 20 * lvl, gold: 25 * lvl };
+      const statText = `Daraja: Lv.${lvl} • Kema Bosqichi: ${state.ship.stage}/4 • Kema HP: ${Math.round(state.ship.hp)}/${state.ship.maxHp}`;
 
-      const info = roomMeta[activeCabinRoom] || roomMeta.captain;
       cabinCtx.clearRect(0, 0, cabinCanvas.width, cabinCanvas.height);
       cabinCtx.fillStyle = info.bg;
       cabinCtx.fillRect(0, 0, cabinCanvas.width, cabinCanvas.height);
@@ -3527,32 +3803,32 @@
 
       cabinCtx.fillStyle = "#e2e8f0";
       cabinCtx.font = "11px Inter, sans-serif";
-      cabinCtx.fillText(info.stat, 26, 60);
+      cabinCtx.fillText(statText, 26, 60);
 
       const details = document.getElementById("cabin-room-details");
       details.innerHTML = `
         <div style="font-weight:700; font-size:13px; color:${info.accent};">${info.title}</div>
         <p style="font-size:11px; color:#cbd5e1; margin:5px 0 8px; line-height:1.4;">${info.desc}</p>
-        <div style="font-size:11px; color:#e2e8f0; margin-bottom:8px;">${info.stat}</div>
+        <div style="font-size:11px; color:#e2e8f0; margin-bottom:8px;">${statText}</div>
         <div style="font-size:10.5px; color:#94a3b8; margin-bottom:8px;">
-          Yangilash narxi: ${info.cost.wood || 0}🪵 ${info.cost.stone || 0}🪨 ${info.cost.gold || 0}🪙
+          Xonani rivojlantirish: ${cost.wood}🪵 ${cost.stone}🪨 ${cost.gold}🪙
         </div>
-        <button class="btn-pill" id="btn-upgrade-cabin-room" type="button">⬆️ Kayutani Yangilash</button>
+        <button class="btn-pill" id="btn-upgrade-cabin-room" type="button">⬆️ Kayuta Xonasini Oshirish</button>
       `;
 
       details.querySelector("#btn-upgrade-cabin-room").addEventListener("click", () => {
-        if (!canAfford(info.cost)) {
-          showToast("❌ Kayutani yangilash uchun resurs yetarli emas!");
+        if (!canAfford(cost)) {
+          showToast("❌ Xonani rivojlantirish uchun resurs yetarli emas!");
           return;
         }
-        payCost(info.cost);
-        state.cabinUpgrades[activeCabinRoom] += 1;
+        payCost(cost);
+        state.cabinUpgrades[info.key] = lvl + 1;
         applyShipStageVisuals();
         sfx.tameSuccess();
         saveProgress();
         updateHUD();
         renderCabinRoomView();
-        showToast(`✨ ${info.title} Lv.${state.cabinUpgrades[activeCabinRoom]} ga yangilandi!`);
+        showToast(`✨ ${info.title} Lv.${state.cabinUpgrades[info.key]} ga ko'tarildi!`);
       });
     }
 
@@ -3575,13 +3851,12 @@
       document.getElementById("start-screen").classList.add("hidden");
       state.started = true;
       sfx.gather();
-      runAutoBaseConstruction(false);
       updateHUD();
-      showToast("🚶 Baza Oroli (O'zbekiston)da piyoda boshladingiz! Aholi, qo'shin va avto-qurilish faol.");
+      showToast("🚶 O'zbekiston Baza Orolida piyoda boshladingiz! Q bilan yog'och/tosh oling va binolarni quring.");
     });
 
     // =========================================================================
-    // 11. SIMULATION LOOP, SMART ENEMIES, MINIMAP & HIGH-FPS RENDERING
+    // 11. SIMULATION LOOP, FOLLOWING SQUAD, MINIMAP & HIGH-FPS RENDERING
     // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -3615,13 +3890,18 @@
       document.getElementById("res-stone").textContent = Math.floor(state.resources.stone);
       document.getElementById("res-gold").textContent = Math.floor(state.resources.gold);
       document.getElementById("res-crystal").textContent = Math.floor(state.resources.crystal);
+      document.getElementById("res-blueprints").textContent = state.blueprints;
       document.getElementById("res-pop").textContent = state.population;
+      document.getElementById("res-squad").textContent = state.troopCount;
       document.getElementById("res-kills").textContent = state.kills;
       document.getElementById("amikin-count").textContent = state.ownedAmikins.length;
 
+      const doneQuests = state.quests.filter(q => q.progress >= q.target || q.claimed).length;
+      document.getElementById("quest-badge").textContent = `${doneQuests}/${state.quests.length}`;
+
       const autoEl = document.getElementById("hud-auto-status");
       if (autoEl) {
-        autoEl.textContent = `${state.autoBuildEnabled ? "🏗️ Avto-Qurilish: Tez" : "⏸️ Avto-Qurilish: O'chiq"} • ${getSettlementStageLabel()} • Qo'shin: ${state.troopCount}`;
+        autoEl.textContent = `${getSettlementStageLabel()} • Qo'shin Otryadi: ${state.troopCount} • Chizmalar: ${state.blueprints}📐`;
       }
 
       const sensorEl = document.getElementById("proximity-sensor");
@@ -3664,7 +3944,7 @@
     }
 
     function updateSimulation(dt) {
-      // Resource node cooldown recovery (accelerated)
+      // Resource node cooldown recovery
       for (let i = 0; i < resourceNodes.length; i++) {
         const rn = resourceNodes[i];
         if (rn.cooldown > 0) {
@@ -3676,15 +3956,15 @@
         }
       }
 
-      // Accelerated income, population growth, troop growth, and auto-building
+      // Passive income, automatic population growth & automatic troop growth
       if (state.started) {
         const workMult = getWorkSpeedMultiplier();
 
         state.timers.income -= dt * workMult;
         if (state.timers.income <= 0) {
           state.timers.income = 5.5;
-          const goldInc = 7 + (state.baseBuildings.houses - 1) * 5 + (state.baseBuildings.hall - 1) * 6 + Math.floor(state.population * 0.25);
-          const woodInc = 5 + (state.baseBuildings.tower - 1) * 3;
+          const goldInc = 7 + ((state.baseBuildings.houses || 1) - 1) * 5 + ((state.baseBuildings.hall || 1) - 1) * 6 + Math.floor(state.population * 0.25);
+          const woodInc = 5 + ((state.baseBuildings.tower || 1) - 1) * 3;
           state.resources.gold += goldInc;
           state.resources.wood += woodInc;
           updateHUD();
@@ -3692,8 +3972,8 @@
 
         state.timers.popGrowth -= dt * workMult;
         if (state.timers.popGrowth <= 0) {
-          state.timers.popGrowth = 4.5;
-          const popGain = 1 + Math.floor(state.baseBuildings.houses / 2);
+          state.timers.popGrowth = 4.8;
+          const popGain = 1 + Math.floor((state.baseBuildings.houses || 1) / 2);
           state.population += popGain;
           refreshBaseBuildingsAndPopulation();
           updateHUD();
@@ -3701,21 +3981,15 @@
 
         state.timers.troopGrowth -= dt * workMult;
         if (state.timers.troopGrowth <= 0) {
-          state.timers.troopGrowth = 5.0;
-          const troopGain = 1 + Math.floor(state.baseBuildings.barracks / 3);
+          state.timers.troopGrowth = 5.2;
+          const troopGain = 1 + Math.floor((state.baseBuildings.barracks || 1) / 3);
           state.troopCount += troopGain;
           refreshBaseBuildingsAndPopulation();
           updateHUD();
         }
-
-        state.timers.autoBuild -= dt * workMult;
-        if (state.timers.autoBuild <= 0) {
-          state.timers.autoBuild = 1.2;
-          runAutoBaseConstruction(false);
-        }
       }
 
-      // Read combined movement & rotation inputs
+      // Read combined movement & rotation inputs (A = left, D = right, W = forward, S = backward)
       let mx = input.moveX;
       let my = input.moveY;
       if (input.keys["KeyA"] || input.keys["ArrowLeft"] || input.dpad.left) mx -= 1;
@@ -3738,7 +4012,7 @@
 
       if (state.started && !state.inCabin) {
         if (state.onFoot) {
-          const walkSpeed = 28 + state.weapons.sword * 0.9;
+          const walkSpeed = 29 + state.weapons.sword * 0.9;
           if (mLen > 0.05) {
             isPlayerMoving = true;
             const camYaw = state.camera.yaw;
@@ -3747,6 +4021,7 @@
             const rightX = Math.cos(camYaw);
             const rightZ = -Math.sin(camYaw);
 
+            // mx < 0 (A) moves along -rightX/-rightZ (left); mx > 0 (D) moves along +rightX/+rightZ (right)
             const moveXWorld = rightX * mx - forwardX * my;
             const moveZWorld = rightZ * mx - forwardZ * my;
             const nextX = state.playerFoot.x + moveXWorld * walkSpeed * dt;
@@ -3763,6 +4038,7 @@
           const leader = getActiveLeaderObj();
           const maxSpd = stg.speed * leader.speedMult;
 
+          // A (mx < 0) turns ship left (+yaw); D (mx > 0) turns ship right (-yaw)
           if (Math.abs(mx) > 0.05) {
             state.ship.yaw -= mx * stg.turnRate * dt;
           }
@@ -3788,7 +4064,7 @@
         }
       }
 
-      // Animate walking citizens & troops on Base Island
+      // Animate walking citizens on Base Island
       for (let i = 0; i < alliedCitizens.length; i++) {
         const cz = alliedCitizens[i];
         cz.phase += dt * 1.6;
@@ -3801,15 +4077,40 @@
         }
       }
 
+      // Following troop squad ("Qo'shin") trailing behind player on foot (Viking Rise style)
+      const backX = -Math.sin(state.playerFoot.yaw);
+      const backZ = -Math.cos(state.playerFoot.yaw);
+      const sideX = Math.cos(state.playerFoot.yaw);
+      const sideZ = -Math.sin(state.playerFoot.yaw);
+
       for (let i = 0; i < alliedTroops.length; i++) {
         const tr = alliedTroops[i];
-        tr.phase += dt * 1.8;
-        tr.x = tr.homeX + Math.cos(tr.phase) * 4.2;
-        tr.z = tr.homeZ + Math.sin(tr.phase) * 4.2;
+        const row = Math.floor(i / 2) + 1;
+        const side = (i % 2 === 0 ? -1 : 1) * (3.2 + (i % 2) * 1.4);
+        const goalX = state.playerFoot.x + backX * (row * 4.5) + sideX * side;
+        const goalZ = state.playerFoot.z + backZ * (row * 4.5) + sideZ * side;
+
+        const dx = goalX - tr.x;
+        const dz = goalZ - tr.z;
+        const dist = Math.hypot(dx, dz);
+        let movingTroop = false;
+
+        if (dist > 0.6) {
+          movingTroop = true;
+          const step = Math.min(dist, 32 * dt);
+          const nx = tr.x + (dx / dist) * step;
+          const nz = tr.z + (dz / dist) * step;
+          if (isPointOnIsland(nx, nz) && !isPointInLake(nx, nz)) {
+            tr.x = nx;
+            tr.z = nz;
+          }
+        }
+        tr.phase += dt * (movingTroop ? 1.9 : 0.8);
         if (useWebGL && tr.mesh) {
+          tr.mesh.visible = state.onFoot;
           tr.mesh.position.set(tr.x, 2.6, tr.z);
-          tr.mesh.rotation.y = Math.atan2(-Math.sin(tr.phase), Math.cos(tr.phase));
-          animateHumanoidLimbs(tr.mesh, tr.phase, true);
+          tr.mesh.rotation.y = movingTroop ? Math.atan2(dx, dz) : state.playerFoot.yaw;
+          animateHumanoidLimbs(tr.mesh, tr.phase, movingTroop);
         }
       }
 
@@ -3902,7 +4203,7 @@
         const dist = Math.hypot(anchorX - es.x, anchorZ - es.z);
 
         if (!state.onFoot && dist < 44 && Math.random() < 0.03) {
-          const wLoot = Math.round((12 + state.ship.stage * 3) * (1 + (state.cabinUpgrades.cargo - 1) * 0.25));
+          const wLoot = Math.round((12 + state.ship.stage * 3) * (1 + ((state.cabinUpgrades.cargo || 1) - 1) * 0.25));
           const gLoot = Math.round(14 + state.ship.stage * 4);
           state.resources.wood += wLoot;
           state.resources.gold += gLoot;
@@ -3990,7 +4291,7 @@
         }
       }
 
-      // Update projectiles & collisions (including capturing enemy population/troops)
+      // Update projectiles & collisions
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const p = projectiles[i];
         p.life -= dt;
@@ -4035,6 +4336,7 @@
                   const capTroop = 1;
                   state.population += capPop;
                   state.troopCount += capTroop;
+                  recordQuestProgress("kills", 1);
                   refreshBaseBuildingsAndPopulation();
                   grantXp(40);
                   saveProgress();
@@ -4064,6 +4366,7 @@
                   const capTroop = 2;
                   state.population += capPop;
                   state.troopCount += capTroop;
+                  recordQuestProgress("kills", 1);
                   refreshBaseBuildingsAndPopulation();
                   grantXp(55);
                   spawnEnemyShip();
@@ -4091,6 +4394,7 @@
               state.resources.crystal += 25;
               state.population += 6;
               state.troopCount += 4;
+              recordQuestProgress("kills", 1);
               refreshBaseBuildingsAndPopulation();
               grantXp(130);
               saveProgress();
