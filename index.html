@@ -1,1956 +1,1430 @@
-HTML
-
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Saltanat 3D — Shahar va 4 Olam Sivilizatsiya Simulyatori</title>
+  <title>Saltanat 3D — Shahar va 4 Graflik Simulyatori</title>
   <style>
-    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      background: #101820; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: #f3f6fa; touch-action: none;
-    }
-    #canvas-wrap { position: fixed; inset: 0; width: 100%; height: 100%; }
-
-    /* Yuqori panel */
-    #top-bar {
-      position: fixed; top: 10px; left: 10px; right: 192px; z-index: 20;
-      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;
-      pointer-events: none;
-    }
-    .hud-card {
-      pointer-events: auto;
-      background: rgba(16, 24, 35, 0.85); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
-      padding: 8px 12px; font-size: 13px; line-height: 1.35;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-    }
-    .hud-title { font-weight: 700; color: #7dd3fc; font-size: 14px; }
-    .hud-sub { color: #cbd5e1; font-size: 12px; }
-    .btn-pill {
-      pointer-events: auto;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      color: #fff; border: none; border-radius: 10px; padding: 8px 12px;
-      font-weight: 600; font-size: 12px; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(14,165,233,0.35);
-    }
-    .btn-pill:active { transform: scale(0.97); }
-    .btn-pill.secondary { background: rgba(51,65,85,0.9); box-shadow: none; }
-    .btn-pill.gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
-
-    /* Mini xarita — tepa o'ng tomonda */
-    #mini-map-wrap {
-      position: fixed; top: 10px; right: 10px; width: 168px; height: 168px;
-      z-index: 22; border-radius: 12px; overflow: hidden;
-      background: rgba(15, 23, 42, 0.88);
-      border: 2px solid rgba(245, 158, 11, 0.55);
-      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
-      pointer-events: auto;
-    }
-    #mini-map-canvas { width: 100%; height: 100%; display: block; }
-    #mini-map-label {
-      position: absolute; left: 6px; top: 5px;
-      background: rgba(15,23,42,0.75); color: #fde68a;
-      font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
-    }
-
-    /* Sensorli Joystik — past chapda */
-    #joy-zone {
-      position: fixed; left: 22px; bottom: 22px; width: 136px; height: 136px;
-      z-index: 25; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.55); border: 2px solid rgba(255,255,255,0.22);
-      display: flex; align-items: center; justify-content: center;
-    }
-    #joy-knob {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7);
-      border: 2px solid rgba(255,255,255,0.65);
-      transform: translate(0px, 0px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
-    }
-
-    /* Past o'ng tomonda: harakat/yo'nalish (tepa/past/chap/o'ng) va kontekst tugmalari */
-    #right-controls-wrap {
-      position: fixed; right: 14px; bottom: 14px; z-index: 25;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
-      max-width: 310px;
-    }
-    #action-zone {
-      display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
-    }
-    .action-btn {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #fff; border: 2px solid rgba(255,255,255,0.45);
-      border-radius: 14px; padding: 10px 16px; font-size: 13px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 8px 22px rgba(22,163,74,0.4);
-      min-width: 168px; text-align: center;
-    }
-    .action-btn:active { transform: scale(0.96); }
-    .action-btn.blue { background: linear-gradient(135deg, #2563eb, #3b82f6); box-shadow: 0 8px 22px rgba(37,99,235,0.4); }
-    .action-btn.amber { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 8px 22px rgba(217,119,6,0.4); }
-    .action-btn.purple { background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 8px 22px rgba(124,58,237,0.4); }
-
-    #dpad-zone {
-      display: grid;
-      grid-template-columns: repeat(3, 48px);
-      grid-template-rows: repeat(3, 48px);
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.52);
-      padding: 8px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.16);
-      backdrop-filter: blur(6px);
-    }
-    .dpad-btn {
-      background: rgba(30, 41, 59, 0.92);
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0f172a;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 11px;
-      font-size: 16px;
+    }
+    #gameCanvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Tepa chapda FAQAT "Asos" va "Topshiriqlar" tugmalari */
+    #topLeftHud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-menu-btn {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      border: 1.5px solid rgba(245, 158, 11, 0.6);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+    /* Past chapda: FAQAT bitta joystik */
+    #leftBottomControls {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 25;
+      display: flex;
+      align-items: flex-end;
+    }
+    #joyZone {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      border: 2px solid rgba(251, 191, 36, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
-    .dpad-btn:active {
-      background: #0284c7;
-      transform: scale(0.95);
-    }
-    .dpad-spacer { pointer-events: none; }
-
-    /* Modal Oyna */
-    #modal-backdrop {
-      position: fixed; inset: 0; z-index: 40; display: none;
-      align-items: center; justify-content: center; padding: 16px;
-      background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(6px);
-    }
-    #modal-box {
-      width: 100%; max-width: 680px; max-height: 82vh; overflow-y: auto;
-      background: #0f172a; border: 1px solid rgba(148,163,184,0.28);
-      border-radius: 16px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(148,163,184,0.18); padding-bottom: 10px; margin-bottom: 14px;
-    }
-    .modal-title { font-size: 17px; font-weight: 700; color: #f8fafc; }
-    .close-btn {
-      background: #334155; color: #fff; border: none; border-radius: 8px;
-      padding: 6px 12px; font-weight: 700; cursor: pointer;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .stat-box {
-      background: rgba(30,41,59,0.75); border: 1px solid rgba(148,163,184,0.16);
-      border-radius: 10px; padding: 10px 12px; font-size: 13px;
-    }
-    .row-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
-    .mini-btn {
-      background: #0284c7; color: #fff; border: none; border-radius: 7px;
-      padding: 5px 10px; font-weight: 700; cursor: pointer; font-size: 12px;
-    }
-    #toast {
-      position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
-      z-index: 35; background: rgba(15,23,42,0.92); border: 1px solid #38bdf8;
-      color: #e0f2fe; padding: 8px 16px; border-radius: 999px; font-size: 13px;
-      font-weight: 600; display: none; pointer-events: none;
+    #joyKnob {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      transform: translate(0px, 0px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.5);
     }
 
-    @media (max-width: 720px) {
-      #top-bar { right: 144px; }
-      #mini-map-wrap { width: 124px; height: 124px; }
-      #joy-zone { width: 116px; height: 116px; left: 14px; bottom: 14px; }
-      #dpad-zone { grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(3, 42px); gap: 5px; }
+    /* Past o'ngda: FAQAT 3 ta dumaloq tugma (Narsa ko'rsatuvchi, Yig'ish, Sakrash) */
+    #rightBottomControls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    /* Mini xarita — yuqori o'ng tomonda */
+    #miniMapBox {
+      position: fixed;
+      right: 14px;
+      top: 12px;
+      width: 152px;
+      height: 152px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(245, 158, 11, 0.7);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      z-index: 26;
+    }
+    #miniMapCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #miniMapTag {
+      position: absolute;
+      left: 6px;
+      top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.82);
+      padding: 2px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* Past o'ngda: Mini xarita + 3 ta dumaloq tugma (Narsa ko'rsatuvchi, Yig'ish, Sakrash) */
+    #rightBottomControls {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    #miniMapBox {
+      width: 142px;
+      height: 142px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    #miniMapCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #miniMapTag {
+      position: absolute;
+      left: 6px;
+      top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    #circleActions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .round-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.7);
+      color: #fff;
+      font-weight: 700;
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+      transition: transform 0.1s ease;
+    }
+    .round-btn:active {
+      transform: scale(0.92);
+    }
+    .round-icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+    #btnItemIndicator {
+      background: radial-gradient(circle at 30% 30%, #475569, #0f172a);
+      border-color: #fbbf24;
+    }
+    #btnCollect {
+      background: radial-gradient(circle at 30% 30%, #22c55e, #15803d);
+    }
+    #btnJump {
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7);
+    }
+
+    /* Modal oynalar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 45;
+      padding: 14px;
+      backdrop-filter: blur(5px);
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .close-modal-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .info-tile {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .info-tile strong {
+      color: #fbbf24;
+      font-size: 14px;
+    }
+    .action-btn {
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn.gold {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      border-color: #fde68a;
+    }
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .task-card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    #toastMsg {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 55;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    #toastMsg.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 700px) {
+      #joyZone { width: 98px; height: 98px; }
+      #joyKnob { width: 40px; height: 40px; }
+      #miniMapBox { width: 120px; height: 120px; }
+      .round-btn { width: 52px; height: 52px; font-size: 9px; }
+      .round-icon { font-size: 18px; }
     }
   </style>
 </head>
 <body>
-  <div id="canvas-wrap"></div>
-  <div id="toast"></div>
+  <canvas id="gameCanvas"></canvas>
+  <canvas id="fallback2d" style="display:none; position:fixed; inset:0; width:100vw; height:100vh; z-index:1;"></canvas>
 
-  <!-- Yuqori Resurs va Holat Menyusi -->
-  <div id="top-bar">
-    <div class="hud-card" id="hud-world">
-      <div class="hud-title" id="world-label">Asosiy Olam — Qishloq (1/5)</div>
-      <div class="hud-sub" id="world-sub">Binolar: 5/20 | Aholi: 12 | Ovqat: 150 | (0, 0)</div>
-    </div>
-    <div class="hud-card" id="hud-resources">
-      <div class="hud-title" id="warehouse-summary">Katta Ombor</div>
-      <div class="hud-sub" id="warehouse-chips"></div>
-    </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:flex-start;">
-      <button class="btn-pill gold" id="btn-open-upgrade">Bino Qurish</button>
-      <button class="btn-pill" id="btn-open-warehouse">Katta Ombor</button>
-      <button class="btn-pill secondary" id="btn-open-map">Menyu</button>
-    </div>
+  <!-- Tepa chapda FAQAT Asos va Topshiriqlar tugmalari -->
+  <div id="topLeftHud">
+    <button class="top-menu-btn gold" id="btnAsos">👑 Asos</button>
+    <button class="top-menu-btn" id="btnTopshiriqlar">📋 Topshiriqlar</button>
   </div>
 
-  <!-- Tepa o'ngda Mini Xarita -->
-  <div id="mini-map-wrap" title="Mini Xarita">
-    <canvas id="mini-map-canvas" width="168" height="168"></canvas>
-    <div id="mini-map-label">Mini Xarita</div>
+  <!-- Mini xarita — yuqori o'ng tomonda -->
+  <div id="miniMapBox">
+    <span id="miniMapTag">Mini Xarita</span>
+    <canvas id="miniMapCanvas" width="152" height="152"></canvas>
   </div>
 
-  <!-- Past chapda Sensorli Joystik -->
-  <div id="joy-zone">
-    <div id="joy-knob"></div>
-  </div>
+  <div id="toastMsg"></div>
 
-  <!-- Past o'ngda Buyruqlar va Tepa/Past/Chap/O'ng Harakat Tugmalari -->
-  <div id="right-controls-wrap">
-    <div id="action-zone"></div>
-    <div id="dpad-zone">
-      <div class="dpad-spacer"></div>
-      <button class="dpad-btn" id="btn-up">▲</button>
-      <div class="dpad-spacer"></div>
-      <button class="dpad-btn" id="btn-left">◀</button>
-      <button class="dpad-btn" id="btn-down">▼</button>
-      <button class="dpad-btn" id="btn-right">▶</button>
-      <button class="dpad-btn" id="btn-turn-l">↺</button>
-      <button class="dpad-btn" id="btn-interact">●</button>
-      <button class="dpad-btn" id="btn-turn-r">↻</button>
+  <!-- Past chapda FAQAT bitta joystik -->
+  <div id="leftBottomControls">
+    <div id="joyZone">
+      <div id="joyKnob"></div>
     </div>
   </div>
 
-  <!-- Modal Oyna -->
-  <div id="modal-backdrop">
-    <div id="modal-box">
-      <div class="modal-head">
-        <div class="modal-title" id="modal-title">Oyna</div>
-        <button class="close-btn" id="modal-close">Yopish</button>
+  <!-- Past o'ngda FAQAT 3 ta dumaloq tugma (Narsa ko'rsatuvchi, Yig'ish, Sakrash) -->
+  <div id="rightBottomControls">
+    <div id="circleActions">
+      <button class="round-btn" id="btnItemIndicator" title="Yig'ilayotgan narsa">
+        <span class="round-icon" id="itemIcon">🪵</span>
+        <span id="itemLabel">Yog‘och</span>
+      </button>
+      <button class="round-btn" id="btnCollect" title="Yig'ish">
+        <span class="round-icon">⛏️</span>
+        <span>Yig‘ish</span>
+      </button>
+      <button class="round-btn" id="btnJump" title="Sakrash">
+        <span class="round-icon">⬆️</span>
+        <span>Sakrash</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Asos Menyusi Modali (Katta Ombor, Yog'och, Barcha resurslar, Qo'lda qurish, 4 Graf, Toj & Hurmat, Ob-havo) -->
+  <div class="modal-backdrop" id="asosModal">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="modal-heading">👑 Asos — Qirollik, Katta Ombor va Boshqaruv</span>
+        <button class="close-modal-btn" data-close="asosModal">✕</button>
       </div>
-      <div id="modal-body"></div>
+      <div id="asosBody"></div>
+    </div>
+  </div>
+
+  <!-- Topshiriqlar Modali (Kunlik topshiriqlar — bajarilganda yangilanib boradi) -->
+  <div class="modal-backdrop" id="tasksModal">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="modal-heading">📋 Kunlik Topshiriqlar (Avtomatik Yangilanadi)</span>
+        <button class="close-modal-btn" data-close="tasksModal">✕</button>
+      </div>
+      <div id="tasksBody"></div>
+    </div>
+  </div>
+
+  <!-- Qo'lda Bino Qurish Modali (1-4 qavat, zina, deraza, jigarrang ichki xona) -->
+  <div class="modal-backdrop" id="buildModal">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="modal-heading">🏗️ Uylar va Binolarni Qo‘lda Qurish (1–4 Qavat)</span>
+        <button class="close-modal-btn" data-close="buildModal">✕</button>
+      </div>
+      <div id="buildBody" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:10px;"></div>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    if (!window.THREE) {
-      var s = document.createElement("script");
-      s.src = "https://unpkg.com/three@0.128.0/build/three.min.js";
-      document.head.appendChild(s);
-    }
-  </script>
-  <script>
-    const WORLD_BOUNDARY = 148;
+    // =========================================================================
+    // 1. HOLAT VA KONFIGURATSIYA (10x DUNYO, QO'LDA QURILISH, TOJ & HURMAT)
+    // =========================================================================
+    const WORLD_HALF = 1200;
 
-    const TIERS = [
-      { level: 1, name: "Qishloq",   buildingsCount: 5,  popCap: 24,  cost: {} },
-      { level: 2, name: "Shaharcha", buildingsCount: 7,  popCap: 45,  cost: { yogoch: 40, tosh: 30, oltin: 20 } },
-      { level: 3, name: "Shahar",    buildingsCount: 11, popCap: 90,  cost: { yogoch: 90, tosh: 80, temir: 40, oltin: 50 } },
-      { level: 4, name: "Graflik",   buildingsCount: 15, popCap: 160, cost: { yogoch: 160, tosh: 150, temir: 90, oltin: 110, tuya: 15 } },
-      { level: 5, name: "Qirollik",  buildingsCount: 20, popCap: 300, cost: { yogoch: 260, tosh: 250, temir: 160, oltin: 220, tuya: 35, suv: 120 } }
+    const SEASONS = [
+      { id: "yoz", label: "☀️ Yoz", coatHex: 0x2563eb },
+      { id: "qish", label: "❄️ Qish (Qalin kiyim)", coatHex: 0xf8fafc },
+      { id: "yomgir", label: "🌧️ Yomg‘ir (Plash)", coatHex: 0x0f766e }
     ];
-
-    const RESOURCE_META = {
-      yogoch: { label: "Yog'och",        world: "O'rmon" },
-      gosht:  { label: "Hayvon go'shti", world: "O'rmon" },
-      tosh:   { label: "Tosh",           world: "Tog'" },
-      temir:  { label: "Temir",          world: "Tog'" },
-      tuya:   { label: "Tuya",           world: "Cho'l" },
-      oltin:  { label: "Oltin",          world: "Cho'l" },
-      suv:    { label: "Suv",            world: "Dengiz" },
-      baliq:  { label: "Baliq",          world: "Dengiz" }
-    };
-
-    const ALL_20_BUILDINGS = [
-      { id: "b1",  tierReq: 1, baseName: "Asosiy Uy",          kind: "home",     x: -22,  z: -14 },
-      { id: "b2",  tierReq: 1, baseName: "Aholi Yig'ini",      kind: "council",  x: 0,    z: -22 },
-      { id: "b3",  tierReq: 1, baseName: "Tegirmon",           kind: "mill",     x: 22,   z: -14 },
-      { id: "b4",  tierReq: 1, baseName: "Katta Ombor",        kind: "storage",  x: -22,  z: 16 },
-      { id: "b5",  tierReq: 1, baseName: "Turar Joy Uyi 1",    kind: "house",    x: 22,   z: 16 },
-
-      { id: "b6",  tierReq: 2, baseName: "Ustaxona",           kind: "workshop", x: -46,  z: -6 },
-      { id: "b7",  tierReq: 2, baseName: "Turar Joy Uyi 2",    kind: "house",    x: 46,   z: -6 },
-
-      { id: "b8",  tierReq: 3, baseName: "Uch Qavatli Bino",   kind: "multi",    x: -46,  z: 24 },
-      { id: "b9",  tierReq: 3, baseName: "Temirchixona",       kind: "smith",    x: 46,   z: 24 },
-      { id: "b10", tierReq: 3, baseName: "Tibbiyot Punkti",    kind: "clinic",   x: -24,  z: -48 },
-      { id: "b11", tierReq: 3, baseName: "Qo'riqchi Minorasi", kind: "tower",    x: 24,   z: -48 },
-
-      { id: "b12", tierReq: 4, baseName: "Qal'a",              kind: "castle",   x: 0,    z: -74 },
-      { id: "b13", tierReq: 4, baseName: "Graflik Saroyi",     kind: "palace",   x: -74,  z: -24 },
-      { id: "b14", tierReq: 4, baseName: "Ta'minot Markazi",   kind: "depot",    x: 74,   z: -24 },
-      { id: "b15", tierReq: 4, baseName: "Harbiy Tayyorlov",    kind: "barracks", x: -74,  z: 24 },
-
-      { id: "b16", tierReq: 5, baseName: "Qirollik Qasri",     kind: "royal",    x: 74,   z: 24 },
-      { id: "b17", tierReq: 5, baseName: "Qirollik Kengashi",  kind: "council",  x: -50,  z: -72 },
-      { id: "b18", tierReq: 5, baseName: "Qirollik Xazinasi",  kind: "treasury", x: 50,   z: -72 },
-      { id: "b19", tierReq: 5, baseName: "Buyuk Tegirmon",     kind: "mill",     x: -50,  z: 56 },
-      { id: "b20", tierReq: 5, baseName: "Qirollik Qo'riqchisi", kind: "tower",   x: 50,   z: 56 }
-    ];
-
-    const STAGE_TITLES_BY_KIND = {
-      home:     ["Uy", "Mehmonxona", "Uch Qavatli Uy", "Qal'a Uy", "Qasr"],
-      house:    ["Kulba", "Keng Uy", "Ikki Qavatli Uy", "Graflik Uyi", "Qirollik Uyi"],
-      multi:    ["Kichik Bino", "Mehmonxona", "Uch Qavatli Bino", "Graflik Binosi", "Saroy Binosi"],
-      castle:   ["Qal'a", "Mustahkam Qal'a", "Katta Qal'a", "Graflik Qal'asi", "Buyuk Qal'a"],
-      palace:   ["Saroycha", "Hokimiyat", "Shahar Saroyi", "Graflik Saroyi", "Qirollik Saroyi"],
-      royal:    ["Qasrcha", "Katta Uy", "Saroy", "Qal'a-Qasr", "Qirollik Qasri"],
-      council:  ["Kichik Yig'in", "Boshqaruv Uyi", "Shahar Kengashi", "Graflik Majlisi", "Qirollik Kengashi"],
-      mill:     ["Qo'l Tegirmoni", "Shamol Tegirmoni", "Yirik Tegirmon", "Tegirmon Majmuasi", "Qirollik Tegirmoni"],
-      storage:  ["Kichik Ombor", "Keng Ombor", "Ko'p Qavatli Ombor", "Graflik Ombori", "Cheksiz Xazina"],
-      depot:    ["Ta'minot Nuqtasi", "Yukxona", "Markaziy Ombor", "Graflik Markazi", "Qirollik Ta'minoti"],
-      treasury: ["Sandiqxona", "Xazina", "Katta Xazina", "Graflik Xazinasi", "Qirollik Xazinasi"],
-      workshop: ["Ustaxona", "Keng Ustaxona", "Ishlab Chiqarish", "Graflik Ustaxonasi", "Qirollik Ustaxonasi"],
-      smith:    ["Temirchixona", "O'choqxona", "Metall Sexi", "Graflik Temirchisi", "Qirollik Temirchisi"],
-      clinic:   ["Quduq/Shifo", "Tibbiyot Uyi", "Shifoxona", "Graflik Shifosi", "Qirollik Shifosi"],
-      tower:    ["Panjara Posti", "Qo'riqchi Uyi", "Qo'riqchi Minorasi", "Graflik Minorasi", "Qirollik Minorasi"],
-      barracks: ["Mashq Joyi", "Qo'shin Uyi", "Kazarma", "Graflik Qo'shini", "Qirollik Gvardiyasi"]
-    };
 
     const state = {
-      currentWorld: "main",
-      civTier: 1,
-      buildingLevels: {},
-      warehouse: {
-        yogoch: 160, gosht: 110,
-        tosh: 150,   temir: 85,
-        tuya: 14,    oltin: 100,
-        suv: 180,    baliq: 110
+      resources: {
+        yogoch: 85,
+        gosht: 45,
+        tosh: 80,
+        temir: 40,
+        tuya: 14,
+        yoqilgi: 30,
+        oltin: 55,
+        baliq: 35
       },
-      ratesPerSec: {
-        yogoch: 0, gosht: 0,
-        tosh: 0,   temir: 0,
-        tuya: 0,   oltin: 0,
-        suv: 0,    baliq: 0
-      },
-      population: 12,
-      food: 150,
-      energy: 100,
-      workers: { mill: 3, sex: 4, builder: 2 },
-      sexes: {
-        ormon:  { built: false, level: 1, workers: 1, resA: "yogoch", resB: "gosht" },
-        tog:    { built: false, level: 1, workers: 1, resA: "tosh",   resB: "temir" },
-        chol:   { built: false, level: 1, workers: 1, resA: "tuya",   resB: "oltin" },
-        dengiz: { built: false, level: 1, workers: 1, resA: "suv",    resB: "baliq" }
-      },
+      population: 32,
+      score: 0,
+      royalCrown: true,
+      royalRespect: 100,
+      seasonIdx: 0,
+      currentZone: "Asosiy Qirollik",
       insideBuilding: null,
-      doorsOpen: {},
-      playerPos: { x: 0, z: 6, rotY: 0 }
+      currentFloor: 1,
+      boardedShip: false,
+      roadBuilt: false,
+      dailyCycle: 1,
+      tasks: [
+        {
+          id: "build_task",
+          title: "Uy yoki bino qurish / qavat qo‘shish",
+          desc: "Asos menyusidan istalgan binoni qo‘lda quring yoki darajasini oshiring",
+          type: "build",
+          target: 1,
+          progress: 0,
+          rewardScore: 70,
+          rewardRespect: 5,
+          rewardYogoch: 15
+        },
+        {
+          id: "tree_task",
+          title: "Daraxt (yog‘och) resursini yig‘ish",
+          desc: "Yig‘ish tugmasi orqali yog‘och to‘plang",
+          type: "yogoch",
+          target: 18,
+          progress: 0,
+          rewardScore: 60,
+          rewardRespect: 4,
+          rewardTosh: 12
+        },
+        {
+          id: "stone_task",
+          title: "Tog‘ toshi va rudasini yig‘ish",
+          desc: "Tosh yig‘ib, qurilish zaxirasini oshiring",
+          type: "tosh",
+          target: 16,
+          progress: 0,
+          rewardScore: 65,
+          rewardRespect: 4,
+          rewardOltin: 12
+        },
+        {
+          id: "food_task",
+          title: "Go‘sht, baliq, tuya yoki boylik yig‘ish",
+          desc: "Oziq-ovqat va savdo boyligini Katta Ombor’ga kiriting",
+          type: "trade",
+          target: 14,
+          progress: 0,
+          rewardScore: 75,
+          rewardRespect: 5,
+          rewardYogoch: 10
+        }
+      ],
+      army: {
+        infantry: 14,
+        archers: 8,
+        cavalry: 5,
+        order: "Qo‘riqlash"
+      }
     };
 
-    ALL_20_BUILDINGS.forEach(b => { state.buildingLevels[b.id] = 1; });
-
-    function getBuildingDisplayName(b) {
-      const lvl = state.buildingLevels[b.id] || 1;
-      const arr = STAGE_TITLES_BY_KIND[b.kind] || [b.baseName];
-      return `${arr[Math.min(lvl - 1, arr.length - 1)]} (Lv.${lvl})`;
+    function getWarehouseTotal() {
+      return Object.values(state.resources).reduce((sum, v) => sum + v, 0);
     }
 
     function showToast(msg) {
-      const el = document.getElementById("toast");
+      const el = document.getElementById("toastMsg");
       el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    const container = document.getElementById("canvas-wrap");
+    function setClick(id, fn) {
+      const el = document.getElementById(id);
+      if (el) el.onclick = fn;
+    }
+
+    function regenerateTask(task) {
+      state.dailyCycle += 1;
+      const mult = 1 + Math.floor(state.dailyCycle / 3) * 0.25;
+      task.progress = 0;
+      if (task.type === "build") {
+        task.target = 1;
+        task.title = `Uy yoki bino qurish / qavat qo‘shish (#${state.dailyCycle})`;
+        task.rewardScore += 15;
+        task.rewardRespect = Math.min(10, task.rewardRespect + 1);
+      } else if (task.type === "yogoch") {
+        task.target = Math.round(18 * mult);
+        task.title = `${task.target} dona daraxt (yog‘och) yig‘ish`;
+        task.rewardScore += 15;
+      } else if (task.type === "tosh") {
+        task.target = Math.round(16 * mult);
+        task.title = `${task.target} dona tosh yig‘ish`;
+        task.rewardScore += 15;
+      } else if (task.type === "trade") {
+        task.target = Math.round(14 * mult);
+        task.title = `${task.target} birlik go‘sht/baliq/tuya/boylik yig‘ish`;
+        task.rewardScore += 20;
+      }
+    }
+
+    function advanceTasks(type, amount = 1) {
+      let updated = false;
+      state.tasks.forEach(t => {
+        if (t.type === type) {
+          t.progress += amount;
+          if (t.progress >= t.target) {
+            state.score += t.rewardScore;
+            state.royalRespect = Math.min(100, state.royalRespect + t.rewardRespect);
+            if (t.rewardYogoch) state.resources.yogoch += t.rewardYogoch;
+            if (t.rewardTosh) state.resources.tosh += t.rewardTosh;
+            if (t.rewardOltin) state.resources.oltin += t.rewardOltin;
+            updated = true;
+            showToast(`✅ Topshiriq bajarildi: "${t.title}"! Yangisi ochildi.`);
+            regenerateTask(t);
+          }
+        }
+      });
+      if (updated && document.getElementById("tasksModal").classList.contains("open")) {
+        renderTasksModal();
+      }
+    }
+
+    function syncTopTaskButton() {
+      const btn = document.getElementById("btnTopshiriqlar");
+      const ready = state.tasks.some(t => t.progress >= t.target);
+      btn.classList.toggle("ready", ready);
+      if (document.getElementById("asosModal").classList.contains("open")) {
+        renderAsosModal();
+      }
+    }
+
+    // =========================================================================
+    // 2. 5 HUDUD (ASOSIY QIROLLIK + 4 GRAFLIK) VA RELYEF BALANDLIGI
+    // =========================================================================
+    const REGIONS = [
+      { id: "Asosiy Qirollik", cx: 0,    cz: 0,    halfW: 400, halfD: 400, groundHex: 0x4d7c3f },
+      { id: "O‘rmon Grafligi", cx: -820, cz: -700, halfW: 380, halfD: 380, groundHex: 0x2f5e2e },
+      { id: "Tog‘ Grafligi",   cx: 820,  cz: -700, halfW: 380, halfD: 380, groundHex: 0x6b7280 },
+      { id: "Cho‘l Grafligi",  cx: 820,  cz: 700,  halfW: 380, halfD: 380, groundHex: 0xd9a75c },
+      { id: "Dengiz Grafligi", cx: -820, cz: 700,  halfW: 380, halfD: 380, groundHex: 0x3b82a6 }
+    ];
+
+    function detectZone(x, z) {
+      let best = REGIONS[0];
+      let bestD = Infinity;
+      for (const r of REGIONS) {
+        const d = Math.hypot(x - r.cx, z - r.cz);
+        if (d < bestD) { bestD = d; best = r; }
+      }
+      return best.id;
+    }
+
+    function getTerrainHeight(x, z) {
+      // Tog' Grafligi markazida ustiga chiqsa bo'ladigan haqiqiy tog'
+      const dPeak = Math.hypot(x - 820, z + 740);
+      if (dPeak < 170) {
+        return Math.cos((dPeak / 170) * Math.PI * 0.5) * 34;
+      }
+      // Cho'l Grafligida qum barxanlari
+      const dDesert = Math.hypot(x - 820, z - 700);
+      if (dDesert < 340) {
+        return Math.sin(x * 0.04) * Math.cos(z * 0.04) * 3.0 + 1.0;
+      }
+      // Dengiz Grafligi: kirish sohili va shahar oroli quruq, qolgani dengiz
+      if (x < -440 && z > 320) {
+        const dShore = Math.hypot(x + 560, z - 520);
+        const dIsland = Math.hypot(x + 900, z - 750);
+        if (dShore < 140 || dIsland < 105) return 0.5;
+        return -2.2;
+      }
+      return 0;
+    }
+
+    const BUILDING_SPECS = [
+      { id: 1,  name: "Qirollik Qasri",      zone: "Asosiy Qirollik", x: 0,    z: -28, costY: 30, costT: 25, kind: "castle",   level: 1 },
+      { id: 2,  name: "Katta Ombor",         zone: "Asosiy Qirollik", x: 32,   z: -14, costY: 25, costT: 20, kind: "storage",  level: 0 },
+      { id: 3,  name: "Qirollik Kazarmasi",  zone: "Asosiy Qirollik", x: -32,  z: -14, costY: 25, costT: 25, kind: "barracks", level: 0 },
+      { id: 4,  name: "Turar-Joy Uyi I",     zone: "Asosiy Qirollik", x: 26,   z: 20,  costY: 20, costT: 15, kind: "house",    level: 0 },
+      { id: 5,  name: "Turar-Joy Uyi II",    zone: "Asosiy Qirollik", x: -26,  z: 20,  costY: 20, costT: 15, kind: "house",    level: 0 },
+      { id: 6,  name: "Yo‘l & Avto Zavodi",  zone: "Asosiy Qirollik", x: 50,   z: 6,   costY: 35, costT: 35, kind: "road_fac", level: 0 },
+      { id: 7,  name: "O‘rmon Shahri",       zone: "O‘rmon Grafligi", x: -820, z: -700, costY: 30, costT: 20, kind: "graf",     level: 1 },
+      { id: 8,  name: "Yog‘och Korxonasi",   zone: "O‘rmon Grafligi", x: -780, z: -670, costY: 25, costT: 20, kind: "wood",     level: 0 },
+      { id: 9,  name: "Go‘sht Zavodi",       zone: "O‘rmon Grafligi", x: -860, z: -670, costY: 25, costT: 20, kind: "meat",     level: 0 },
+      { id: 10, name: "Tog‘ Shahri",         zone: "Tog‘ Grafligi",   x: 820,  z: -700, costY: 30, costT: 30, kind: "graf",     level: 1 },
+      { id: 11, name: "Ruda Korxonasi",      zone: "Tog‘ Grafligi",   x: 780,  z: -670, costY: 25, costT: 30, kind: "ore",      level: 0 },
+      { id: 12, name: "Boylik Zavodi",       zone: "Tog‘ Grafligi",   x: 860,  z: -670, costY: 30, costT: 30, kind: "wealth",   level: 0 },
+      { id: 13, name: "Cho‘l Shahri",        zone: "Cho‘l Grafligi",  x: 820,  z: 700,  costY: 30, costT: 25, kind: "graf",     level: 1 },
+      { id: 14, name: "Tuya Majmuasi",       zone: "Cho‘l Grafligi",  x: 780,  z: 730,  costY: 25, costT: 20, kind: "camel",    level: 0 },
+      { id: 15, name: "Yoqilg‘i Zavodi",     zone: "Cho‘l Grafligi",  x: 860,  z: 730,  costY: 30, costT: 25, kind: "fuel",     level: 0 },
+      { id: 16, name: "Dengiz Shahri",       zone: "Dengiz Grafligi", x: -900, z: 750,  costY: 35, costT: 30, kind: "graf",     level: 1 },
+      { id: 17, name: "Baliq Zavodi",        zone: "Dengiz Grafligi", x: -560, z: 520,  costY: 25, costT: 20, kind: "fish",     level: 0 },
+      { id: 18, name: "Kema & Submarina Verf",zone: "Dengiz Grafligi",x: -605, z: 540,  costY: 35, costT: 30, kind: "ship",     level: 0 }
+    ];
+
+    // =========================================================================
+    // 3. THREE.JS SAHNA, QATTIQ DEVOR/PANJARA TO'QNASHUVI VA ME'MORIY BINOLAR
+    // =========================================================================
+    const gameCanvas = document.getElementById("gameCanvas");
+    const fallback2d = document.getElementById("fallback2d");
+
     let useThree = false;
-    let scene, camera, renderer, hemiLight, dirLight, worldGroup, fxGroup, npcGroup, player;
-    let fallbackCanvas = null, fallbackCtx = null;
+    let renderer, scene, camera, dirLight, player, playerRig;
+    const wallBoxes = [];
+    const circleColliders = [];
+    const buildings = [];
+    const humanRigs = [];
+    const npcs = [];
+    const mapMarkers = { trees: [], rocks: [] };
 
-    let particleSystem = null;
-    let particleMode = null;
-    let animatedRings = [];
-    let animatedWaves = [];
-    let npcs = [];
-    let interactables = [];
-    let doorMeshes = {};
-    let colliders = [];
-
-    function createFallback2DRenderer() {
-      fallbackCanvas = document.createElement("canvas");
-      fallbackCanvas.width = window.innerWidth;
-      fallbackCanvas.height = window.innerHeight;
-      fallbackCanvas.style.display = "block";
-      fallbackCanvas.style.width = "100%";
-      fallbackCanvas.style.height = "100%";
-      container.innerHTML = "";
-      container.appendChild(fallbackCanvas);
-      fallbackCtx = fallbackCanvas.getContext("2d");
+    function addSolidWall(cx, cz, w, d) {
+      wallBoxes.push({ minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2 });
     }
 
-    function initSceneEngine() {
+    function resolveCollisions(x, z, radius = 0.8) {
+      let nx = Math.max(-WORLD_HALF + 10, Math.min(WORLD_HALF - 10, x));
+      let nz = Math.max(-WORLD_HALF + 10, Math.min(WORLD_HALF - 10, z));
+
+      for (let i = 0; i < wallBoxes.length; i++) {
+        const b = wallBoxes[i];
+        const cx = Math.max(b.minX, Math.min(nx, b.maxX));
+        const cz = Math.max(b.minZ, Math.min(nz, b.maxZ));
+        const dx = nx - cx;
+        const dz = nz - cz;
+        const distSq = dx * dx + dz * dz;
+        if (distSq < radius * radius) {
+          const dist = Math.sqrt(distSq) || 0.001;
+          const push = radius - dist;
+          nx += (dx / dist) * push;
+          nz += (dz / dist) * push;
+        }
+      }
+
+      for (let i = 0; i < circleColliders.length; i++) {
+        const c = circleColliders[i];
+        const dx = nx - c.x;
+        const dz = nz - c.z;
+        const dist = Math.hypot(dx, dz);
+        const minSep = c.radius + radius;
+        if (dist < minSep && dist > 0.0001) {
+          nx = c.x + (dx / dist) * minSep;
+          nz = c.z + (dz / dist) * minSep;
+        }
+      }
+      return { x: nx, z: nz };
+    }
+
+    function createHuman({ shirtHex, pantsHex, isKing = false, isGraf = false, isSoldier = false }) {
+      const root = new THREE.Group();
+      const coatMat = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.7 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: pantsHex, roughness: 0.8 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.65 });
+
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.05, 0.42), coatMat);
+      torso.position.y = 1.48;
+      torso.castShadow = true;
+      root.add(torso);
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.54, 0.54), skinMat);
+      head.position.y = 2.34;
+      head.castShadow = true;
+      root.add(head);
+
+      if (isKing || isGraf) {
+        const crown = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.36, 0.24, 12),
+          new THREE.MeshStandardMaterial({ color: isKing ? 0xfbbf24 : 0xe2e8f0, metalness: 0.75, roughness: 0.25 })
+        );
+        crown.position.y = 2.72;
+        root.add(crown);
+      }
+
+      if (isSoldier) {
+        const shield = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.42, 0.42, 0.1, 12),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 })
+        );
+        shield.rotation.x = Math.PI / 2;
+        shield.position.set(-0.58, 1.45, 0.2);
+        root.add(shield);
+      }
+
+      const lArm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.84, 0.26), coatMat);
+      lArm.position.set(-0.52, 1.54, 0);
+      const rArm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.84, 0.26), coatMat);
+      rArm.position.set(0.52, 1.54, 0);
+      const lLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.95, 0.3), pantsMat);
+      lLeg.position.set(-0.2, 0.48, 0);
+      const rLeg = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.95, 0.3), pantsMat);
+      rLeg.position.set(0.2, 0.48, 0);
+      root.add(lArm, rArm, lLeg, rLeg);
+
+      const rig = { root, coatMat, baseHex: shirtHex, lArm, rArm, lLeg, rLeg };
+      humanRigs.push(rig);
+      return rig;
+    }
+
+    function buildBuildingMesh(bObj) {
+      if (!useThree || !bObj.group) return;
+      while (bObj.group.children.length > 0) {
+        bObj.group.remove(bObj.group.children[0]);
+      }
+      const yBase = getTerrainHeight(bObj.x, bObj.z);
+      bObj.group.position.set(bObj.x, yBase, bObj.z);
+
+      if (bObj.level === 0) {
+        const pad = new THREE.Mesh(
+          new THREE.CylinderGeometry(4.5, 4.9, 0.35, 8),
+          new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.9 })
+        );
+        pad.position.y = 0.18;
+        bObj.group.add(pad);
+        return;
+      }
+
+      const floors = Math.min(4, bObj.level);
+      const wallBrown = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+      const domeGold = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 });
+      const winGlass = new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x0369a1 });
+
+      for (let f = 1; f <= floors; f++) {
+        const radius = 5.4 - (f - 1) * 0.45;
+        const h = 3.6;
+        const yOff = (f - 1) * h;
+
+        const floorMesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.04, h, 8), wallBrown);
+        floorMesh.position.y = yOff + h / 2;
+        floorMesh.castShadow = true;
+        floorMesh.receiveShadow = true;
+        bObj.group.add(floorMesh);
+
+        for (let w = 0; w < 6; w++) {
+          const ang = (w / 6) * Math.PI * 2;
+          const win = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.1, 0.25), winGlass);
+          win.position.set(Math.cos(ang) * (radius - 0.1), yOff + 1.9, Math.sin(ang) * (radius - 0.1));
+          win.rotation.y = -ang + Math.PI / 2;
+          bObj.group.add(win);
+        }
+
+        if (f > 1) {
+          const stair = new THREE.Mesh(new THREE.BoxGeometry(1.3, h, 2.8), wallBrown);
+          stair.position.set(radius + 0.5, yOff - h / 2 + 1.5, 0);
+          stair.rotation.z = -0.45;
+          bObj.group.add(stair);
+        }
+      }
+
+      const topY = floors * 3.6;
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(4.4 - (floors - 1) * 0.35, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        domeGold
+      );
+      dome.position.y = topY;
+      bObj.group.add(dome);
+    }
+
+    function initThree() {
+      if (!window.THREE) return false;
       try {
-        if (!window.THREE) throw new Error("THREE not loaded");
-        const testRenderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer = testRenderer;
+        renderer = new THREE.WebGLRenderer({ canvas: gameCanvas, antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        container.innerHTML = "";
-        container.appendChild(renderer.domElement);
-
-        scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x69a7d8);
-        scene.fog = new THREE.FogExp2(0x69a7d8, 0.002);
-
-        camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 1200);
-
-        hemiLight = new THREE.HemisphereLight(0xffffff, 0x3b4d3b, 0.9);
-        scene.add(hemiLight);
-
-        dirLight = new THREE.DirectionalLight(0xfff7e6, 1.25);
-        dirLight.position.set(45, 75, 35);
-        dirLight.castShadow = true;
-        dirLight.shadow.mapSize.set(1024, 1024);
-        const dCam = 95;
-        dirLight.shadow.camera.left = -dCam;
-        dirLight.shadow.camera.right = dCam;
-        dirLight.shadow.camera.top = dCam;
-        dirLight.shadow.camera.bottom = -dCam;
-        scene.add(dirLight);
-        scene.add(dirLight.target);
-
-        worldGroup = new THREE.Group();
-        fxGroup = new THREE.Group();
-        npcGroup = new THREE.Group();
-        scene.add(worldGroup, fxGroup, npcGroup);
-
-        player = createFullBodyHuman({ shirtHex: 0x1d4ed8, pantsHex: 0x1e293b, hairHex: 0x111827 });
-        player.position.set(state.playerPos.x, 0, state.playerPos.z);
-        scene.add(player);
-
-        useThree = true;
-      } catch (err) {
-        useThree = false;
-        createFallback2DRenderer();
-      }
-    }
-
-    function clearFxGroup() {
-      if (useThree && fxGroup) {
-        while (fxGroup.children.length > 0) {
-          fxGroup.remove(fxGroup.children[0]);
-        }
-      }
-      particleSystem = null;
-      particleMode = null;
-      animatedRings = [];
-      animatedWaves = [];
-    }
-
-    function spawnAmbientParticles(mode, colorHex, count = 140, spreadX = 120, spreadZ = 140, maxY = 18) {
-      if (!useThree) return;
-      particleMode = mode;
-      const positions = new Float32Array(count * 3);
-      const speeds = new Float32Array(count);
-
-      for (let i = 0; i < count; i++) {
-        positions[i * 3]     = (Math.random() - 0.5) * spreadX;
-        positions[i * 3 + 1] = 0.5 + Math.random() * maxY;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * spreadZ - 20;
-        speeds[i] = 0.6 + Math.random() * 1.4;
+      } catch (e) {
+        return false;
       }
 
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      geo.userData = { speeds, spreadX, spreadZ, maxY };
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x6fa8dc);
+      scene.fog = new THREE.FogExp2(0x6fa8dc, 0.0011);
 
-      const mat = new THREE.PointsMaterial({
-        color: colorHex,
-        size: mode === "snow" ? 0.55 : mode === "sand" ? 0.42 : 0.48,
-        transparent: true,
-        opacity: 0.85
-      });
+      camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.4, 900);
 
-      particleSystem = new THREE.Points(geo, mat);
-      fxGroup.add(particleSystem);
-    }
+      const hemi = new THREE.HemisphereLight(0xf8fafc, 0x334155, 0.9);
+      scene.add(hemi);
 
-    function updateAmbientEffects(dt, elapsed) {
-      if (!useThree) return;
-      animatedRings.forEach((ring, idx) => {
-        ring.rotation.z += dt * (idx % 2 === 0 ? 1.3 : -1.1);
-        const pulse = 1 + Math.sin(elapsed * 3 + idx) * 0.06;
-        ring.scale.set(pulse, pulse, 1);
-      });
+      dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.set(1024, 1024);
+      const d = 100;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+      scene.add(dirLight.target);
 
-      animatedWaves.forEach((w, idx) => {
-        w.position.y = 0.14 + Math.sin(elapsed * 2.2 + idx * 0.9) * 0.12;
-        const s = 1 + Math.sin(elapsed * 1.8 + idx) * 0.07;
-        w.scale.set(s, 1, s);
-      });
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 });
+      const fenceMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
 
-      if (!particleSystem) return;
-      const attr = particleSystem.geometry.attributes.position;
-      const { speeds, spreadX, maxY } = particleSystem.geometry.userData;
-      const arr = attr.array;
-
-      for (let i = 0; i < arr.length / 3; i++) {
-        const sp = speeds[i];
-        if (particleMode === "snow") {
-          arr[i * 3 + 1] -= dt * 2.6 * sp;
-          arr[i * 3]     += Math.sin(elapsed * 1.5 + i) * dt * 0.9;
-          if (arr[i * 3 + 1] < 0.2) arr[i * 3 + 1] = maxY;
-        } else if (particleMode === "sand") {
-          arr[i * 3]     += dt * 4.5 * sp;
-          arr[i * 3 + 1] += Math.sin(elapsed * 2.5 + i) * dt * 0.5;
-          if (arr[i * 3] > spreadX / 2) arr[i * 3] = -spreadX / 2;
-        } else if (particleMode === "leaves") {
-          arr[i * 3 + 1] -= dt * 1.3 * sp;
-          arr[i * 3]     += Math.cos(elapsed * 1.8 + i) * dt * 0.8;
-          if (arr[i * 3 + 1] < 0.3) arr[i * 3 + 1] = maxY;
-        } else if (particleMode === "bubbles" || particleMode === "cave") {
-          arr[i * 3 + 1] += dt * 1.5 * sp;
-          arr[i * 3]     += Math.sin(elapsed * 2.0 + i) * dt * 0.6;
-          if (arr[i * 3 + 1] > maxY) arr[i * 3 + 1] = 0.4;
-        }
-      }
-      attr.needsUpdate = true;
-    }
-
-    function createFullBodyHuman({ shirtHex = 0x1d4ed8, pantsHex = 0x1e293b, hairHex = 0x231f20, skinHex = 0xe8b896, carryType = null }) {
-      const root = new THREE.Group();
-
-      const skinMat  = new THREE.MeshStandardMaterial({ color: skinHex, roughness: 0.65 });
-      const hairMat  = new THREE.MeshStandardMaterial({ color: hairHex, roughness: 0.7 });
-      const shirtMat = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.6 });
-      const pantsMat = new THREE.MeshStandardMaterial({ color: pantsHex, roughness: 0.7 });
-      const bootMat  = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.8 });
-
-      const legGeo = new THREE.BoxGeometry(0.22, 0.95, 0.24);
-      const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.15, 0.95, 0);
-      const leftLeg = new THREE.Mesh(legGeo, pantsMat);
-      leftLeg.position.y = -0.475;
-      leftLeg.castShadow = true;
-      const leftBoot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.34), bootMat);
-      leftBoot.position.set(0, -0.9, 0.05);
-      leftLegPivot.add(leftLeg, leftBoot);
-
-      const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.15, 0.95, 0);
-      const rightLeg = new THREE.Mesh(legGeo, pantsMat);
-      rightLeg.position.y = -0.475;
-      rightLeg.castShadow = true;
-      const rightBoot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.34), bootMat);
-      rightBoot.position.set(0, -0.9, 0.05);
-      rightLegPivot.add(rightLeg, rightBoot);
-
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.85, 0.28), shirtMat);
-      torso.position.set(0, 0.95 + 0.425, 0);
-      torso.castShadow = true;
-
-      const armGeo = new THREE.BoxGeometry(0.17, 0.78, 0.18);
-      const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-0.37, 1.74, 0);
-      const leftArm = new THREE.Mesh(armGeo, shirtMat);
-      leftArm.position.y = -0.34;
-      const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 10), skinMat);
-      leftHand.position.y = -0.74;
-      leftArmPivot.add(leftArm, leftHand);
-
-      const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(0.37, 1.74, 0);
-      const rightArm = new THREE.Mesh(armGeo, shirtMat);
-      rightArm.position.y = -0.34;
-      const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 10), skinMat);
-      rightHand.position.y = -0.74;
-      rightArmPivot.add(rightArm, rightHand);
-
-      const headGroup = new THREE.Group();
-      headGroup.position.set(0, 1.82, 0);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), skinMat);
-      head.position.y = 0.24;
-      head.castShadow = true;
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.255, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-      hair.position.set(0, 0.26, -0.02);
-      headGroup.add(head, hair);
-
-      let cargoMesh = null;
-      if (carryType === "sack") {
-        cargoMesh = new THREE.Mesh(
-          new THREE.DodecahedronGeometry(0.32, 1),
-          new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 })
+      REGIONS.forEach(reg => {
+        const gMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(reg.halfW * 2, reg.halfD * 2, 44, 44),
+          new THREE.MeshStandardMaterial({ color: reg.groundHex, roughness: 0.9 })
         );
-        cargoMesh.scale.set(1.15, 0.85, 0.95);
-        cargoMesh.position.set(0, 1.28, 0.42);
-        cargoMesh.castShadow = true;
-      } else if (carryType === "crate") {
-        cargoMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(0.58, 0.36, 0.42),
-          new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.75 })
-        );
-        cargoMesh.position.set(0, 1.28, 0.42);
-        cargoMesh.castShadow = true;
-      }
-      if (cargoMesh) {
-        root.add(cargoMesh);
-        leftArmPivot.rotation.x = -0.95;
-        rightArmPivot.rotation.x = -0.95;
-      }
+        gMesh.rotation.x = -Math.PI / 2;
+        gMesh.position.set(reg.cx, 0, reg.cz);
+        gMesh.receiveShadow = true;
 
-      root.add(leftLegPivot, rightLegPivot, torso, leftArmPivot, rightArmPivot, headGroup);
-      root.userData = {
-        leftLegPivot, rightLegPivot, leftArmPivot, rightArmPivot,
-        carrying: Boolean(cargoMesh),
-        walkPhase: Math.random() * Math.PI * 2
-      };
-      return root;
-    }
-
-    function getNpcRoleConfig(role) {
-      if (role === "mill") {
-        return {
-          shirtHex: 0x15803d, pantsHex: 0x365314, hairHex: 0x451a03, carryType: "sack",
-          waypoints: [new THREE.Vector3(22, 0, -8), new THREE.Vector3(-22, 0, 10), new THREE.Vector3(0, 0, -14)]
-        };
-      }
-      if (role === "sex") {
-        return {
-          shirtHex: 0x0369a1, pantsHex: 0x1e3a8a, hairHex: 0x1f2937, carryType: "crate",
-          waypoints: [new THREE.Vector3(-22, 0, 10), new THREE.Vector3(68, 0, 4), new THREE.Vector3(114, 0, 0)]
-        };
-      }
-      if (role === "builder") {
-        return {
-          shirtHex: 0xb45309, pantsHex: 0x334155, hairHex: 0x0f172a, carryType: null,
-          waypoints: [new THREE.Vector3(-34, 0, -28), new THREE.Vector3(34, 0, -28), new THREE.Vector3(34, 0, 28), new THREE.Vector3(-34, 0, 28)]
-        };
-      }
-      return {
-        shirtHex: 0x64748b, pantsHex: 0x1e293b, hairHex: 0x3f2e21, carryType: null,
-        waypoints: [new THREE.Vector3(-14, 0, 6), new THREE.Vector3(14, 0, 6), new THREE.Vector3(0, 0, -10)]
-      };
-    }
-
-    function rebuild3DNpcs() {
-      npcs = [];
-      if (!useThree || !npcGroup) return;
-      while (npcGroup.children.length > 0) {
-        npcGroup.remove(npcGroup.children[0]);
-      }
-
-      if (state.insideBuilding) {
-        const b = state.insideBuilding;
-        const lvl = state.buildingLevels[b.id] || 1;
-        const roomCount = Math.min(4, 1 + Math.floor((lvl + 1) / 2));
-        const totalW = 14 * roomCount;
-
-        const indoorWorkers = [
-          { role: "mill",    x: Math.min(totalW / 2 - 4.5, 10) - 1.8, z: -2.6, rotY: 0.4 },
-          { role: "sex",     x: Math.min(totalW / 2 - 4.5, 10) - 1.8, z: 2.2,  rotY: 1.2 },
-          { role: "builder", x: -1.8,                                 z: -2.2, rotY: -0.4 }
-        ];
-
-        indoorWorkers.forEach((iw, idx) => {
-          const cfg = getNpcRoleConfig(iw.role);
-          const mesh = createFullBodyHuman({ ...cfg, carryType: idx === 1 ? "crate" : null });
-          mesh.position.set(iw.x, 0, iw.z);
-          mesh.rotation.y = iw.rotY;
-          npcGroup.add(mesh);
-
-          npcs.push({
-            mesh, role: iw.role,
-            waypoints: [new THREE.Vector3(iw.x, 0, iw.z), new THREE.Vector3(iw.x + 2.2, 0, iw.z + 1.5)],
-            wpIndex: 0, waitTimer: 1.2 + idx * 0.7, speed: 2.1
-          });
-        });
-        return;
-      }
-
-      if (state.currentWorld !== "main") return;
-
-      const visibleCount = Math.min(state.population, 28);
-      const roles = [];
-      for (let i = 0; i < state.workers.mill; i++) roles.push("mill");
-      for (let i = 0; i < state.workers.sex; i++) roles.push("sex");
-      for (let i = 0; i < state.workers.builder; i++) roles.push("builder");
-      while (roles.length < visibleCount) roles.push("citizen");
-
-      for (let i = 0; i < visibleCount; i++) {
-        const role = roles[i];
-        const cfg = getNpcRoleConfig(role);
-        const mesh = createFullBodyHuman(cfg);
-        const wpStart = cfg.waypoints[i % cfg.waypoints.length].clone();
-        wpStart.x += (Math.random() - 0.5) * 8;
-        wpStart.z += (Math.random() - 0.5) * 8;
-        mesh.position.copy(wpStart);
-        npcGroup.add(mesh);
-
-        const shiftedWaypoints = cfg.waypoints.map(v =>
-          new THREE.Vector3(v.x + (Math.random() - 0.5) * 6, 0, v.z + (Math.random() - 0.5) * 6)
-        );
-
-        npcs.push({
-          mesh, role, waypoints: shiftedWaypoints,
-          wpIndex: (i + 1) % shiftedWaypoints.length,
-          waitTimer: Math.random() * 1.4,
-          speed: 3.3 + Math.random() * 1.6
-        });
-      }
-    }
-
-    function update3DNpcs(dt) {
-      if (!useThree || npcs.length === 0) return;
-
-      npcs.forEach(npc => {
-        if (npc.waitTimer > 0) {
-          npc.waitTimer -= dt;
-          npc.mesh.userData.leftLegPivot.rotation.x *= 0.82;
-          npc.mesh.userData.rightLegPivot.rotation.x *= 0.82;
-          if (!npc.mesh.userData.carrying) {
-            npc.mesh.userData.leftArmPivot.rotation.x *= 0.82;
-            npc.mesh.userData.rightArmPivot.rotation.x *= 0.82;
-          }
-          return;
+        const pos = gMesh.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const wx = reg.cx + pos.getX(i);
+          const wz = reg.cz - pos.getY(i);
+          pos.setZ(i, getTerrainHeight(wx, wz));
         }
+        gMesh.geometry.computeVertexNormals();
+        scene.add(gMesh);
 
-        const target = npc.waypoints[npc.wpIndex];
-        const dx = target.x - npc.mesh.position.x;
-        const dz = target.z - npc.mesh.position.z;
-        const dist = Math.hypot(dx, dz);
+        const w = reg.halfW * 2;
+        const dW = reg.halfD * 2;
+        const t = 4.5;
 
-        if (dist < 1.1) {
-          npc.wpIndex = (npc.wpIndex + 1) % npc.waypoints.length;
-          npc.waitTimer = 0.7 + Math.random() * 1.6;
-          return;
-        }
+        const nW = new THREE.Mesh(new THREE.BoxGeometry(w, 6, t), wallMat);
+        nW.position.set(reg.cx, 3, reg.cz - reg.halfD);
+        scene.add(nW);
+        addSolidWall(reg.cx, reg.cz - reg.halfD, w, t);
 
-        const vx = dx / dist;
-        const vz = dz / dist;
-        npc.mesh.position.x += vx * npc.speed * dt;
-        npc.mesh.position.z += vz * npc.speed * dt;
-        npc.mesh.rotation.y = Math.atan2(vx, vz);
+        const sW = new THREE.Mesh(new THREE.BoxGeometry(w, 6, t), wallMat);
+        sW.position.set(reg.cx, 3, reg.cz + reg.halfD);
+        scene.add(sW);
+        addSolidWall(reg.cx, reg.cz + reg.halfD, w, t);
 
-        npc.mesh.userData.walkPhase += dt * 9.5;
-        const swing = Math.sin(npc.mesh.userData.walkPhase) * 0.6;
-        npc.mesh.userData.leftLegPivot.rotation.x = swing;
-        npc.mesh.userData.rightLegPivot.rotation.x = -swing;
+        const wW = new THREE.Mesh(new THREE.BoxGeometry(t, 6, dW), wallMat);
+        wW.position.set(reg.cx - reg.halfW, 3, reg.cz);
+        scene.add(wW);
+        addSolidWall(reg.cx - reg.halfW, reg.cz, t, dW);
 
-        if (!npc.mesh.userData.carrying) {
-          npc.mesh.userData.leftArmPivot.rotation.x = -swing * 0.7;
-          npc.mesh.userData.rightArmPivot.rotation.x = swing * 0.7;
-        }
-      });
-    }
-
-    function makeTextSprite(text, bgColor = "rgba(15,23,42,0.85)", fgColor = "#ffffff") {
-      const c = document.createElement("canvas");
-      c.width = 512;
-      c.height = 128;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = bgColor;
-      ctx.beginPath();
-      ctx.roundRect(16, 20, 480, 88, 24);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      ctx.font = "bold 42px sans-serif";
-      ctx.fillStyle = fgColor;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(text, 256, 65);
-
-      const tex = new THREE.CanvasTexture(c);
-      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
-      const sprite = new THREE.Sprite(mat);
-      sprite.scale.set(7.5, 1.9, 1);
-      return sprite;
-    }
-
-    function clearWorldGroup() {
-      if (useThree && worldGroup) {
-        while (worldGroup.children.length > 0) {
-          worldGroup.remove(worldGroup.children[0]);
-        }
-      }
-      clearFxGroup();
-      interactables = [];
-      doorMeshes = {};
-      colliders = [];
-    }
-
-    function buildRealisticExterior(b) {
-      const lvl = state.buildingLevels[b.id] || 1;
-      const scaleH = 1 + (lvl - 1) * 0.22;
-      const width  = (b.kind === "castle" || b.kind === "royal" || b.kind === "palace") ? 18 :
-                     (b.kind === "storage" || b.kind === "mill") ? 13 : 10.5;
-      const depth  = (b.kind === "castle" || b.kind === "royal" || b.kind === "palace") ? 16 :
-                     (b.kind === "storage" || b.kind === "mill") ? 12 : 9.5;
-      const height = 6.2 * scaleH;
-
-      colliders.push({ x: b.x, z: b.z, radius: Math.max(width, depth) * 0.45 });
-      interactables.push({
-        id: b.id,
-        type: "door",
-        building: b,
-        x: b.x,
-        z: b.z + depth / 2 + 1.4,
-        label: `Eshik: ${getBuildingDisplayName(b)}`
+        const eW = new THREE.Mesh(new THREE.BoxGeometry(t, 6, dW), wallMat);
+        eW.position.set(reg.cx + reg.halfW, 3, reg.cz);
+        scene.add(eW);
+        addSolidWall(reg.cx + reg.halfW, reg.cz, t, dW);
       });
 
-      if (!useThree) return;
+      function addFence(x1, z1, x2, z2) {
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        const mx = (x1 + x2) / 2;
+        const mz = (z1 + z2) / 2;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, len), fenceMat);
+        m.position.set(mx, 1.1, mz);
+        m.rotation.y = Math.atan2(x2 - x1, z2 - z1);
+        m.castShadow = true;
+        scene.add(m);
+        if (Math.abs(x2 - x1) > Math.abs(z2 - z1)) addSolidWall(mx, mz, len, 1.4);
+        else addSolidWall(mx, mz, 1.4, len);
+      }
+      addFence(-44, -44, 44, -44);
+      addFence(-44, -44, -44, 40);
+      addFence(44, -44, 44, 40);
+      addFence(-44, 40, -10, 40);
+      addFence(10, 40, 44, 40);
 
-      const g = new THREE.Group();
-      g.position.set(b.x, 0, b.z);
-
-      const plinth = new THREE.Mesh(
-        new THREE.BoxGeometry(width + 1.2, 0.7, depth + 1.2),
-        new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 })
+      const sea = new THREE.Mesh(
+        new THREE.PlaneGeometry(760, 760),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2, metalness: 0.35, transparent: true, opacity: 0.82 })
       );
-      plinth.position.y = 0.35;
-      plinth.receiveShadow = true;
-      g.add(plinth);
+      sea.rotation.x = -Math.PI / 2;
+      sea.position.set(-820, -0.35, 700);
+      scene.add(sea);
 
-      const wallMat = new THREE.MeshStandardMaterial({
-        color: b.kind === "mill" ? 0xd6d3d1 :
-               b.kind === "castle" || b.kind === "royal" ? 0x94a3b8 :
-               b.kind === "storage" ? 0x78350f : 0xe2e8f0,
-        roughness: 0.75
+      BUILDING_SPECS.forEach(spec => {
+        const group = new THREE.Group();
+        scene.add(group);
+        const bObj = { ...spec, maxLevel: 4, group };
+        buildBuildingMesh(bObj);
+        buildings.push(bObj);
+        circleColliders.push({ x: spec.x, z: spec.z, radius: 5.2 });
       });
 
-      const backWall = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.6), wallMat);
-      backWall.position.set(0, 0.7 + height / 2, -depth / 2 + 0.3);
-      backWall.castShadow = true;
-      backWall.receiveShadow = true;
+      // Daraxtlar va toshlar
+      mapMarkers.trees.length = 0;
+      mapMarkers.rocks.length = 0;
 
-      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, height, depth), wallMat);
-      leftWall.position.set(-width / 2 + 0.3, 0.7 + height / 2, 0);
-      leftWall.castShadow = true;
-
-      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.6, height, depth), wallMat);
-      rightWall.position.set(width / 2 - 0.3, 0.7 + height / 2, 0);
-      rightWall.castShadow = true;
-
-      const doorW = 2.6, doorH = 3.4;
-      const sideW = (width - doorW) / 2;
-      const frontLeft = new THREE.Mesh(new THREE.BoxGeometry(sideW, height, 0.6), wallMat);
-      frontLeft.position.set(-doorW / 2 - sideW / 2, 0.7 + height / 2, depth / 2 - 0.3);
-      frontLeft.castShadow = true;
-
-      const frontRight = new THREE.Mesh(new THREE.BoxGeometry(sideW, height, 0.6), wallMat);
-      frontRight.position.set(doorW / 2 + sideW / 2, 0.7 + height / 2, depth / 2 - 0.3);
-      frontRight.castShadow = true;
-
-      const topLintelH = Math.max(0.8, height - doorH);
-      const frontTop = new THREE.Mesh(new THREE.BoxGeometry(doorW, topLintelH, 0.6), wallMat);
-      frontTop.position.set(0, 0.7 + doorH + topLintelH / 2, depth / 2 - 0.3);
-      frontTop.castShadow = true;
-
-      g.add(backWall, leftWall, rightWall, frontLeft, frontRight, frontTop);
-
-      const roofMat = new THREE.MeshStandardMaterial({
-        color: b.kind === "castle" || b.kind === "royal" ? 0x1e3a8a : 0x991b1b,
-        roughness: 0.65
-      });
-      const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(Math.max(width, depth) * 0.78, 3.6 + lvl * 0.35, 4),
-        roofMat
-      );
-      roof.position.set(0, 0.7 + height + 1.8 + lvl * 0.17, 0);
-      roof.rotation.y = Math.PI / 4;
-      roof.castShadow = true;
-      g.add(roof);
-
-      if (b.kind === "mill") {
-        const blades = new THREE.Group();
-        blades.position.set(0, 0.7 + height * 0.68, depth / 2 + 0.55);
-        const bladeMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 });
-        for (let i = 0; i < 4; i++) {
-          const bMesh = new THREE.Mesh(new THREE.BoxGeometry(0.42, 4.4, 0.14), bladeMat);
-          bMesh.rotation.z = (i * Math.PI) / 2;
-          blades.add(bMesh);
-        }
-        blades.userData.isMillBlades = true;
-        g.add(blades);
+      for (let i = 0; i < 40; i++) {
+        const tx = -820 + (Math.random() - 0.5) * 620;
+        const tz = -700 + (Math.random() - 0.5) * 620;
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.55, 3.5, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+        trunk.position.y = 1.75;
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(2.4, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+        crown.position.y = 5.0;
+        tree.add(trunk, crown);
+        tree.position.set(tx, 0, tz);
+        scene.add(tree);
+        circleColliders.push({ x: tx, z: tz, radius: 1.0 });
+        mapMarkers.trees.push({ x: tx, z: tz });
+      }
+      for (let i = 0; i < 32; i++) {
+        const rx = 820 + (Math.random() - 0.5) * 600;
+        const rz = -700 + (Math.random() - 0.5) * 600;
+        const ry = getTerrainHeight(rx, rz);
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 0), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+        rock.position.set(rx, ry + 1.1, rz);
+        scene.add(rock);
+        circleColliders.push({ x: rx, z: rz, radius: 1.5 });
+        mapMarkers.rocks.push({ x: rx, z: rz });
+      }
+      for (let i = 0; i < 32; i++) {
+        const rx = 820 + (Math.random() - 0.5) * 600;
+        const rz = -700 + (Math.random() - 0.5) * 600;
+        const ry = getTerrainHeight(rx, rz);
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 0), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+        rock.position.set(rx, ry + 1.1, rz);
+        scene.add(rock);
+        circleColliders.push({ x: rx, z: rz, radius: 1.5 });
       }
 
-      const hinge = new THREE.Group();
-      hinge.position.set(-doorW / 2, 0.7, depth / 2);
-      const doorPanel = new THREE.Mesh(
-        new THREE.BoxGeometry(doorW, doorH, 0.22),
-        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.7 })
-      );
-      doorPanel.position.set(doorW / 2, doorH / 2, 0);
-      doorPanel.castShadow = true;
-      hinge.add(doorPanel);
-      g.add(hinge);
-      doorMeshes[b.id] = hinge;
+      playerRig = createHuman({ shirtHex: 0x991b1b, pantsHex: 0x1e293b, isKing: true });
+      player = playerRig.root;
+      player.position.set(0, 0, 10);
+      scene.add(player);
 
-      const label = makeTextSprite(getBuildingDisplayName(b));
-      label.position.set(0, 0.7 + height + 4.4 + lvl * 0.17, 0);
-      g.add(label);
-
-      worldGroup.add(g);
-    }
-
-    function enterBuildingInterior(b) {
-      state.insideBuilding = b;
-      clearWorldGroup();
-
-      const lvl = state.buildingLevels[b.id] || 1;
-      const roomCount = Math.min(4, 1 + Math.floor((lvl + 1) / 2));
-      const roomW = 14;
-      const totalW = roomCount * roomW;
-      const roomD = 14;
-
-      interactables.push({
-        type: "exit_building",
-        x: 0,
-        z: roomD / 2 - 2.2,
-        label: "Tashqariga chiqish"
+      [
+        { name: "O‘rmon Grafi", x: -812, z: -686, hex: 0x166534, isGraf: true },
+        { name: "Tog‘ Grafi",   x: 812,  z: -686, hex: 0x475569, isGraf: true },
+        { name: "Cho‘l Grafi",  x: 812,  z: 714,  hex: 0xb45309, isGraf: true },
+        { name: "Dengiz Grafi", x: -892, z: 764,  hex: 0x0369a1, isGraf: true }
+      ].forEach(g => {
+        const rig = createHuman({ shirtHex: g.hex, pantsHex: 0x1e293b, isGraf: true });
+        rig.root.position.set(g.x, getTerrainHeight(g.x, g.z), g.z);
+        scene.add(rig.root);
+        npcs.push({ rig, isGraf: true, name: g.name });
       });
 
-      setPlayerCoords(0, roomD / 2 - 4.2);
-
-      if (useThree) {
-        const floor = new THREE.Mesh(
-          new THREE.BoxGeometry(totalW, 0.4, roomD),
-          new THREE.MeshStandardMaterial({ color: 0xd6b88c, roughness: 0.75 })
-        );
-        floor.position.y = -0.2;
-        floor.receiveShadow = true;
-        worldGroup.add(floor);
-
-        const wallMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
-        const backW = new THREE.Mesh(new THREE.BoxGeometry(totalW, 5.5, 0.5), wallMat);
-        backW.position.set(0, 2.75, -roomD / 2);
-        const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.5, roomD), wallMat);
-        leftW.position.set(-totalW / 2, 2.75, 0);
-        const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.5, roomD), wallMat);
-        rightW.position.set(totalW / 2, 2.75, 0);
-        worldGroup.add(backW, leftW, rightW);
-
-        for (let r = 1; r < roomCount; r++) {
-          const divX = -totalW / 2 + r * roomW;
-          const partLeft = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.5, 4.8), wallMat);
-          partLeft.position.set(divX, 2.75, -roomD / 2 + 2.4);
-          const partRight = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.5, 4.8), wallMat);
-          partRight.position.set(divX, 2.75, roomD / 2 - 2.4);
-          worldGroup.add(partLeft, partRight);
-        }
-
-        const exitPad = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.7, 1.7, 0.25, 24),
-          new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x15803d })
-        );
-        exitPad.position.set(0, 0.15, roomD / 2 - 2.2);
-        worldGroup.add(exitPad);
-
-        const exitLbl = makeTextSprite("Chiqish Eshigi");
-        exitLbl.position.set(0, 2.4, roomD / 2 - 2.2);
-        worldGroup.add(exitLbl);
+      for (let s = 0; s < 10; s++) {
+        const ang = (s / 10) * Math.PI * 2;
+        const sx = Math.cos(ang) * 20;
+        const sz = Math.sin(ang) * 20;
+        const rig = createHuman({ shirtHex: 0x1d4ed8, pantsHex: 0x0f172a, isSoldier: true });
+        rig.root.position.set(sx, 0, sz);
+        scene.add(rig.root);
+        npcs.push({ rig, isSoldier: true });
       }
 
-      rebuild3DNpcs();
-      updateHud();
-      showToast(`${getBuildingDisplayName(b)} ichiga kirdingiz`);
+      return true;
     }
 
-    function buildOuterBoundaryFence() {
-      if (!useThree) return;
-      const fenceGroup = new THREE.Group();
-      const postMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 });
-      const railMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 });
-      const steps = 64;
-      for (let i = 0; i < steps; i++) {
-        const a1 = (i / steps) * Math.PI * 2;
-        const a2 = ((i + 1) / steps) * Math.PI * 2;
-        const x1 = Math.cos(a1) * WORLD_BOUNDARY;
-        const z1 = Math.sin(a1) * WORLD_BOUNDARY;
-        const x2 = Math.cos(a2) * WORLD_BOUNDARY;
-        const z2 = Math.sin(a2) * WORLD_BOUNDARY;
-
-        const post = new THREE.Mesh(new THREE.BoxGeometry(1.2, 4.2, 1.2), postMat);
-        post.position.set(x1, 2.1, z1);
-        post.castShadow = true;
-        fenceGroup.add(post);
-
-        const segLen = Math.hypot(x2 - x1, z2 - z1);
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.7, 0.5), railMat);
-        rail.position.set((x1 + x2) / 2, 3.0, (z1 + z2) / 2);
-        rail.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
-        fenceGroup.add(rail);
-      }
-      worldGroup.add(fenceGroup);
+    useThree = initThree();
+    if (!useThree) {
+      gameCanvas.style.display = "none";
+      fallback2d.style.display = "block";
+      BUILDING_SPECS.forEach(spec => buildings.push({ ...spec, maxLevel: 4, group: null }));
     }
 
-    function createTree(x, z, scale = 1) {
-      colliders.push({ x, z, radius: 1.1 * scale });
-      if (!useThree) return;
-      const g = new THREE.Group();
-      g.position.set(x, 0, z);
-      const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32 * scale, 0.45 * scale, 2.6 * scale, 8),
-        new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 })
-      );
-      trunk.position.y = 1.3 * scale;
-      trunk.castShadow = true;
-
-      const foliage = new THREE.Mesh(
-        new THREE.ConeGeometry(1.9 * scale, 4.6 * scale, 8),
-        new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.8 })
-      );
-      foliage.position.y = 4.2 * scale;
-      foliage.castShadow = true;
-
-      g.add(trunk, foliage);
-      worldGroup.add(g);
+    const fallbackPos = { x: 0, z: 10 };
+    function getPos() {
+      return useThree && player ? { x: player.position.x, z: player.position.z } : { x: fallbackPos.x, z: fallbackPos.z };
     }
-
-    function createRock(x, z, scale = 1, oreColor = null) {
-      colliders.push({ x, z, radius: 1.4 * scale });
-      if (!useThree) return;
-      const rock = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(1.6 * scale, 0),
-        new THREE.MeshStandardMaterial({
-          color: oreColor || 0x6b7280,
-          roughness: 0.85,
-          metalness: oreColor ? 0.45 : 0.05
-        })
-      );
-      rock.position.set(x, 1.0 * scale, z);
-      rock.rotation.set(Math.random(), Math.random(), Math.random());
-      rock.castShadow = true;
-      worldGroup.add(rock);
-    }
-
-    function buildMainWorld() {
-      state.currentWorld = "main";
-      state.insideBuilding = null;
-      clearWorldGroup();
-
-      if (useThree) {
-        scene.background = new THREE.Color(0x69a7d8);
-        scene.fog = new THREE.FogExp2(0x69a7d8, 0.002);
-
-        const ground = new THREE.Mesh(
-          new THREE.CircleGeometry(WORLD_BOUNDARY + 25, 64),
-          new THREE.MeshStandardMaterial({ color: 0x4e8c45, roughness: 0.9 })
-        );
-        ground.rotation.x = -Math.PI / 2;
-        ground.receiveShadow = true;
-        worldGroup.add(ground);
-      }
-
-      buildOuterBoundaryFence();
-      spawnAmbientParticles("leaves", 0x86efac, 90, 160, 160, 14);
-
-      const tierObj = TIERS[state.civTier - 1];
-      const activeBuildings = ALL_20_BUILDINGS.slice(0, tierObj.buildingsCount);
-      activeBuildings.forEach(b => buildRealisticExterior(b));
-
-      const portals = [
-        { id: "p_ormon",  label: "O'rmon Olamiga O'tish",  target: "ormon",  x: -36, z: 36, color: 0x16a34a },
-        { id: "p_tog",    label: "Tog' Olamiga O'tish",    target: "tog",    x: 36,  z: 36, color: 0x475569 },
-        { id: "p_chol",   label: "Cho'l Olamiga O'tish",   target: "chol",   x: 36,  z: -36,color: 0xd97706 },
-        { id: "p_dengiz", label: "Dengiz Olamiga O'tish", target: "dengiz", x: -36, z: -36,color: 0x0284c7 }
-      ];
-
-      portals.forEach(p => {
-        interactables.push({
-          type: "portal",
-          targetWorld: p.target,
-          x: p.x,
-          z: p.z + 2.2,
-          label: p.label
-        });
-
-        if (useThree) {
-          const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(2.3, 0.28, 12, 32),
-            new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: 0.4 })
-          );
-          ring.position.set(p.x, 2.5, p.z);
-          worldGroup.add(ring);
-          animatedRings.push(ring);
-
-          const lbl = makeTextSprite(p.label);
-          lbl.position.set(p.x, 5.6, p.z);
-          worldGroup.add(lbl);
-        }
-      });
-
-      const treeSpots = [
-        [-95, -80, 1.3], [-105, -20, 1.4], [-98, 45, 1.2], [-88, 95, 1.35],
-        [95, -85, 1.25], [105, 15, 1.3], [92, 88, 1.2], [0, 108, 1.35]
-      ];
-      treeSpots.forEach(([tx, tz, sc]) => createTree(tx, tz, sc));
-
-      rebuild3DNpcs();
-      updateHud();
-    }
-
-    function buildResourceWorld(worldKey) {
-      state.currentWorld = worldKey;
-      state.insideBuilding = null;
-      clearWorldGroup();
-
-      const configs = {
-        ormon: {
-          sky: 0x4c8c64, groundColor: 0x2d6a3e, fogColor: 0x4c8c64,
-          title: "O'rmon Olami (Yog'och & Hayvon go'shti)",
-          resA: "yogoch", resB: "gosht", sexKey: "ormon", sexLabel: "O'rmon Sexi"
-        },
-        tog: {
-          sky: 0x6b7c8c, groundColor: 0x57534e, fogColor: 0x6b7c8c,
-          title: "Tog' Olami (Tosh & Temir)",
-          resA: "tosh", resB: "temir", sexKey: "tog", sexLabel: "Tog' Sexi"
-        },
-        chol: {
-          sky: 0xd4a96a, groundColor: 0xdfa954, fogColor: 0xd4a96a,
-          title: "Cho'l Olami (Tuya & Oltin)",
-          resA: "tuya", resB: "oltin", sexKey: "chol", sexLabel: "Cho'l Sexi"
-        },
-        dengiz: {
-          sky: 0x3b82b6, groundColor: 0x0c4a6e, fogColor: 0x3b82b6,
-          title: "Dengiz Olami (Suv & Baliq)",
-          resA: "suv", resB: "baliq", sexKey: "dengiz", sexLabel: "Dengiz Sexi"
-        }
-      };
-
-      const cfg = configs[worldKey];
-      if (useThree) {
-        scene.background = new THREE.Color(cfg.sky);
-        scene.fog = new THREE.FogExp2(cfg.fogColor, 0.0022);
-
-        const ground = new THREE.Mesh(
-          new THREE.CircleGeometry(WORLD_BOUNDARY + 25, 64),
-          new THREE.MeshStandardMaterial({ color: cfg.groundColor, roughness: 0.9 })
-        );
-        ground.rotation.x = -Math.PI / 2;
-        ground.receiveShadow = true;
-        worldGroup.add(ground);
-      }
-
-      buildOuterBoundaryFence();
-
-      if (worldKey === "ormon") {
-        spawnAmbientParticles("leaves", 0x4ade80, 140, 160, 160, 16);
-        for (let i = 0; i < 24; i++) {
-          const ang = (i / 24) * Math.PI * 2;
-          const rad = 26 + (i % 4) * 22;
-          createTree(Math.cos(ang) * rad, Math.sin(ang) * rad, 1.1 + (i % 3) * 0.25);
-        }
-      } else if (worldKey === "tog") {
-        spawnAmbientParticles("snow", 0xf1f5f9, 160, 160, 160, 20);
-        for (let i = 0; i < 22; i++) {
-          const ang = (i / 22) * Math.PI * 2;
-          const rad = 25 + (i % 4) * 22;
-          createRock(Math.cos(ang) * rad, Math.sin(ang) * rad, 1.2 + (i % 3) * 0.35, i % 2 === 0 ? 0x9ca3af : 0xd97706);
-        }
-      } else if (worldKey === "chol") {
-        spawnAmbientParticles("sand", 0xfde68a, 150, 170, 160, 12);
-        for (let i = 0; i < 16; i++) {
-          const ang = (i / 16) * Math.PI * 2;
-          const rad = 28 + (i % 3) * 24;
-          createRock(Math.cos(ang) * rad, Math.sin(ang) * rad, 1.1, 0xfbbf24);
-        }
-      } else if (worldKey === "dengiz") {
-        spawnAmbientParticles("bubbles", 0xbae6fd, 130, 160, 160, 12);
-        if (useThree) {
-          for (let i = 0; i < 14; i++) {
-            const waveRing = new THREE.Mesh(
-              new THREE.RingGeometry(2.0 + (i % 3) * 1.4, 2.4 + (i % 3) * 1.4, 28),
-              new THREE.MeshStandardMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
-            );
-            waveRing.rotation.x = -Math.PI / 2;
-            waveRing.position.set(((i * 29) % 140) - 70, 0.14, ((i * 37) % 140) - 70);
-            worldGroup.add(waveRing);
-            animatedWaves.push(waveRing);
-          }
-        }
-      }
-
-      interactables.push({ type: "portal", targetWorld: "main", x: 0, z: 18.2, label: "Asosiy Olamga Qaytish" });
-
-      const sexObj = state.sexes[cfg.sexKey];
-      const sexPos = { x: 0, z: -18 };
-      colliders.push({ x: sexPos.x, z: sexPos.z, radius: 5.5 });
-      interactables.push({
-        type: "sex",
-        sexKey: cfg.sexKey,
-        sexLabel: cfg.sexLabel,
-        x: sexPos.x,
-        z: sexPos.z + 6.8,
-        label: sexObj.built ? `${cfg.sexLabel} Boshqaruvi` : `${cfg.sexLabel} Qurish`
-      });
-
-      const nodeA = { x: -24, z: -4 };
-      interactables.push({ type: "gather", resKey: cfg.resA, x: nodeA.x, z: nodeA.z + 2.8, label: `${RESOURCE_META[cfg.resA].label} Yig'ish` });
-
-      const nodeB = { x: 24, z: -4 };
-      interactables.push({ type: "gather", resKey: cfg.resB, x: nodeB.x, z: nodeB.z + 2.8, label: `${RESOURCE_META[cfg.resB].label} Yig'ish` });
-
-      if (useThree) {
-        const retRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.3, 0.28, 12, 32),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 })
-        );
-        retRing.position.set(0, 2.5, 16);
-        worldGroup.add(retRing);
-        animatedRings.push(retRing);
-
-        const retLbl = makeTextSprite("Asosiy Olamga Qaytish");
-        retLbl.position.set(0, 5.6, 16);
-        worldGroup.add(retLbl);
-
-        const sexGroup = new THREE.Group();
-        sexGroup.position.set(sexPos.x, 0, sexPos.z);
-
-        const sexBuilding = new THREE.Mesh(
-          new THREE.BoxGeometry(12, sexObj.built ? 7.5 : 3.2, 10),
-          new THREE.MeshStandardMaterial({
-            color: sexObj.built ? 0x0284c7 : 0x78716c,
-            roughness: 0.7
-          })
-        );
-        sexBuilding.position.y = (sexObj.built ? 7.5 : 3.2) / 2;
-        sexBuilding.castShadow = true;
-        sexGroup.add(sexBuilding);
-
-        const sexLbl = makeTextSprite(sexObj.built ? `${cfg.sexLabel} (Lv.${sexObj.level})` : `${cfg.sexLabel} (Qurilmagan)`);
-        sexLbl.position.set(0, (sexObj.built ? 7.5 : 3.2) + 2.6, 0);
-        sexGroup.add(sexLbl);
-
-        worldGroup.add(sexGroup);
-
-        const meshA = new THREE.Mesh(
-          new THREE.CylinderGeometry(2.2, 2.5, 2.2, 12),
-          new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.7 })
-        );
-        meshA.position.set(nodeA.x, 1.1, nodeA.z);
-        meshA.castShadow = true;
-        worldGroup.add(meshA);
-        const lblA = makeTextSprite(`${RESOURCE_META[cfg.resA].label} Yig'ish`);
-        lblA.position.set(nodeA.x, 3.8, nodeA.z);
-        worldGroup.add(lblA);
-
-        const meshB = new THREE.Mesh(
-          new THREE.OctahedronGeometry(2.2, 0),
-          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.6 })
-        );
-        meshB.position.set(nodeB.x, 1.6, nodeB.z);
-        meshB.castShadow = true;
-        worldGroup.add(meshB);
-        const lblB = makeTextSprite(`${RESOURCE_META[cfg.resB].label} Yig'ish`);
-        lblB.position.set(nodeB.x, 4.3, nodeB.z);
-        worldGroup.add(lblB);
-      }
-
-      rebuild3DNpcs();
-      updateHud();
-    }
-
-    function setPlayerCoords(x, z) {
-      state.playerPos.x = x;
-      state.playerPos.z = z;
+    function setPos(x, z) {
       if (useThree && player) {
-        player.position.set(x, 0, z);
-      }
-    }
-
-    function switchWorld(targetWorld) {
-      if (targetWorld === "main") {
-        buildMainWorld();
-        setPlayerCoords(0, 12);
-        showToast("Asosiy Olamga o'tildi");
+        player.position.x = x;
+        player.position.z = z;
       } else {
-        buildResourceWorld(targetWorld);
-        setPlayerCoords(0, 10);
-        showToast(`${targetWorld.toUpperCase()} olamiga o'tildi`);
+        fallbackPos.x = x;
+        fallbackPos.z = z;
       }
     }
 
-    const joyZone = document.getElementById("joy-zone");
-    const joyKnob = document.getElementById("joy-knob");
-    let joyVector = { x: 0, y: 0 };
-    let joyPointerId = null;
+    // =========================================================================
+    // 4. ASOS VA TOPSHIRIQLAR MODALLARI
+    // =========================================================================
+    function closeModals() {
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+    }
+    document.querySelectorAll("[data-close]").forEach(b => {
+      b.onclick = closeModals;
+    });
 
-    function resetJoystick() {
-      joyPointerId = null;
-      joyVector = { x: 0, y: 0 };
-      joyKnob.style.transform = "translate(0px, 0px)";
+    function openManualBuild() {
+      const wrap = document.getElementById("buildBody");
+      wrap.innerHTML = "";
+      buildings.forEach(b => {
+        const cY = b.costY + b.level * 15;
+        const cT = b.costT + b.level * 12;
+        const can = state.resources.yogoch >= cY && state.resources.tosh >= cT && b.level < b.maxLevel;
+        const div = document.createElement("div");
+        div.className = "info-tile";
+        div.innerHTML = `
+          <div style="font-weight:700; color:#fde68a;">${b.name}</div>
+          <div>${b.zone}</div>
+          <div>Qavat: <strong>${b.level === 0 ? "Qurilmagan" : `${b.level}/4`}</strong></div>
+          <div>Narx: <strong>${cY} Yog‘och, ${cT} Tosh</strong></div>
+          <button class="action-btn gold" style="margin-top:6px; width:100%;" ${!can ? "disabled" : ""}>
+            ${b.level >= 4 ? "Maksimal (4 qavat)" : b.level === 0 ? "Qo‘lda Qurish" : `${b.level + 1}-qavat Qo‘shish`}
+          </button>
+        `;
+        div.querySelector("button").onclick = () => {
+          if (!can) return;
+          state.resources.yogoch -= cY;
+          state.resources.tosh -= cT;
+          b.level += 1;
+          state.population += 4;
+          state.score += 60;
+          state.royalRespect = Math.min(100, state.royalRespect + 3);
+          buildBuildingMesh(b);
+          advanceTasks("build", 1);
+          syncTopTaskButton();
+          renderAsosModal();
+          openManualBuild();
+          showToast(`🏗️ ${b.name} ${b.level}-qavat holatida qurildi!`);
+        };
+        wrap.appendChild(div);
+      });
+      closeModals();
+      document.getElementById("buildModal").classList.add("open");
     }
 
-    joyZone.addEventListener("pointerdown", e => {
-      joyPointerId = e.pointerId;
-      joyZone.setPointerCapture(e.pointerId);
-      updateJoystick(e);
-    });
-    joyZone.addEventListener("pointermove", e => {
-      if (e.pointerId !== joyPointerId) return;
-      updateJoystick(e);
-    });
-    joyZone.addEventListener("pointerup", e => {
-      if (e.pointerId === joyPointerId) resetJoystick();
-    });
-    joyZone.addEventListener("pointercancel", resetJoystick);
+    function renderAsosModal() {
+      const r = state.resources;
+      const season = SEASONS[state.seasonIdx];
+      document.getElementById("asosBody").innerHTML = `
+        <div class="info-grid">
+          <div class="info-tile"><div>🏛️ Katta Ombor</div><strong>${getWarehouseTotal()}</strong></div>
+          <div class="info-tile"><div>🪵 Yog‘och</div><strong>${r.yogoch}</strong></div>
+          <div class="info-tile"><div>🥩 Hayvon go‘shti</div><strong>${r.gosht}</strong></div>
+          <div class="info-tile"><div>🪨 Tosh</div><strong>${r.tosh}</strong></div>
+          <div class="info-tile"><div>⚙️ Temir</div><strong>${r.temir}</strong></div>
+          <div class="info-tile"><div>🐪 Tuya</div><strong>${r.tuya}</strong></div>
+          <div class="info-tile"><div>⛽ Yoqilg‘i</div><strong>${r.yoqilgi}</strong></div>
+          <div class="info-tile"><div>🪙 Boylik</div><strong>${r.oltin}</strong></div>
+          <div class="info-tile"><div>🐟 Baliq</div><strong>${r.baliq}</strong></div>
+          <div class="info-tile"><div>👑 Toj &amp; Hurmat</div><strong>${Math.floor(state.royalRespect)}/100</strong></div>
+          <div class="info-tile"><div>👥 Aholi</div><strong>${state.population}</strong></div>
+          <div class="info-tile"><div>📍 Hudud</div><strong>${state.currentZone}</strong></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="action-btn gold" id="mBtnBuild">🏗️ Uylar &amp; Binolar (Qo‘lda)</button>
+          <button class="action-btn" id="mBtnSeason">🌤️ Fasl / Kiyim: ${season.label}</button>
+          <button class="action-btn" id="mBtnGrafs">📯 4 Grafni Qirolga Chaqirish</button>
+          <button class="action-btn" id="mBtnArmy">⚔️ Qo‘shin Buyrug‘i (${state.army.order})</button>
+        </div>
+      `;
+      setClick("mBtnBuild", openManualBuild);
+      setClick("mBtnSeason", () => {
+        state.seasonIdx = (state.seasonIdx + 1) % SEASONS.length;
+        const s = SEASONS[state.seasonIdx];
+        humanRigs.forEach(h => h.coatMat.color.setHex(state.seasonIdx === 0 ? h.baseHex : s.coatHex));
+        renderAsosModal();
+        showToast(`🌤️ Ob-havo: ${s.label}`);
+      });
+      setClick("mBtnGrafs", () => {
+        const p = getPos();
+        npcs.filter(n => n.isGraf).forEach((g, idx) => {
+          const safe = resolveCollisions(p.x - 8 + idx * 5, p.z - 6, 0.85);
+          g.rig.root.position.set(safe.x, getTerrainHeight(safe.x, safe.z), safe.z);
+        });
+        state.royalRespect = Math.min(100, state.royalRespect + 4);
+        renderAsosModal();
+        showToast("📯 Barcha 4 Graf 100% bo‘ysungan holda Qirol oldiga keldi!");
+      });
+      setClick("mBtnArmy", () => {
+        state.army.order = state.army.order === "Qo‘riqlash" ? "Qirolga ergashish" : "Qo‘riqlash";
+        renderAsosModal();
+        showToast(`⚔️ Qo‘shin buyrug‘i: ${state.army.order}`);
+      });
+    }
 
-    function updateJoystick(e) {
+    function renderTasksModal() {
+      const wrap = document.getElementById("tasksBody");
+      wrap.innerHTML = `<div style="font-size:12px; color:#cbd5e1; margin-bottom:10px;">Kunlik sikl: <strong>#${state.dailyCycle}</strong> — bajarilganda avtomatik yangilanadi.</div>`;
+      state.tasks.forEach(t => {
+        const pct = Math.min(100, Math.round((t.progress / t.target) * 100));
+        const row = document.createElement("div");
+        row.className = "task-card";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;">${t.title}</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">${t.desc}</div>
+            <div style="font-size:11.5px; color:#fbbf24; margin-top:3px;">Jarayon: <strong>${t.progress}/${t.target}</strong> (${pct}%) • +${t.rewardScore} ball, +${t.rewardRespect} Hurmat</div>
+          </div>
+          <span class="action-btn">${pct}%</span>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    setClick("btnAsos", () => {
+      renderAsosModal();
+      closeModals();
+      document.getElementById("asosModal").classList.add("open");
+    });
+
+    setClick("btnTopshiriqlar", () => {
+      renderTasksModal();
+      closeModals();
+      document.getElementById("tasksModal").classList.add("open");
+    });
+
+    // =========================================================================
+    // 5. BOSHQARUV, YIG'ISH, SAKRASH VA NARSA KO'RSATUVCHI TUGMA
+    // =========================================================================
+    let joyVec = { x: 0, y: 0 };
+    const joyZone = document.getElementById("joyZone");
+    const joyKnob = document.getElementById("joyKnob");
+    let joyDragging = false;
+
+    function updateJoy(cx, cy) {
       const rect = joyZone.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      const mx = rect.left + rect.width / 2;
+      const my = rect.top + rect.height / 2;
       const maxR = rect.width * 0.36;
-      let dx = e.clientX - cx;
-      let dy = e.clientY - cy;
+      let dx = cx - mx;
+      let dy = cy - my;
       const dist = Math.hypot(dx, dy);
       if (dist > maxR) {
         dx = (dx / dist) * maxR;
         dy = (dy / dist) * maxR;
       }
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-      joyVector.x = dx / maxR;
-      joyVector.y = dy / maxR;
+      joyVec = { x: dx / maxR, y: dy / maxR };
     }
 
-    const dpadState = { up: false, down: false, left: false, right: false, turnL: false, turnR: false };
-    function bindHoldButton(id, keyName) {
-      const el = document.getElementById(id);
-      const setVal = v => { dpadState[keyName] = v; };
-      el.addEventListener("pointerdown", e => { e.preventDefault(); setVal(true); });
-      el.addEventListener("pointerup", () => setVal(false));
-      el.addEventListener("pointerleave", () => setVal(false));
-      el.addEventListener("pointercancel", () => setVal(false));
-    }
-    bindHoldButton("btn-up", "up");
-    bindHoldButton("btn-down", "down");
-    bindHoldButton("btn-left", "left");
-    bindHoldButton("btn-right", "right");
-    bindHoldButton("btn-turn-l", "turnL");
-    bindHoldButton("btn-turn-r", "turnR");
+    joyZone.addEventListener("pointerdown", e => {
+      joyDragging = true;
+      updateJoy(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointermove", e => {
+      if (joyDragging) updateJoy(e.clientX, e.clientY);
+    });
+    window.addEventListener("pointerup", () => {
+      joyDragging = false;
+      joyKnob.style.transform = "translate(0px, 0px)";
+      joyVec = { x: 0, y: 0 };
+    });
 
-    const keysDown = {};
-    window.addEventListener("keydown", e => { keysDown[e.code] = true; });
-    window.addEventListener("keyup", e => { keysDown[e.code] = false; });
+    const keys = {};
+    window.addEventListener("keydown", e => { keys[e.code] = true; });
+    window.addEventListener("keyup", e => { keys[e.code] = false; });
 
-    let camYaw = 0;
-    const camDist = 15;
-    const camHeight = 9.5;
-    let playerWalkPhase = 0;
+    document.querySelectorAll(".arrow-btn[data-key]").forEach(btn => {
+      const k = btn.getAttribute("data-key");
+      btn.addEventListener("pointerdown", e => { e.preventDefault(); keys[k] = true; });
+      btn.addEventListener("pointerup", () => { keys[k] = false; });
+      btn.addEventListener("pointerleave", () => { keys[k] = false; });
+      btn.addEventListener("pointercancel", () => { keys[k] = false; });
+    });
 
-    function getNearbyInteractables() {
-      const px = state.playerPos.x;
-      const pz = state.playerPos.z;
-      return interactables
-        .map(it => ({ ...it, dist: Math.hypot(px - it.x, pz - it.z) }))
-        .filter(it => it.dist <= 6.2)
-        .sort((a, b) => a.dist - b.dist);
-    }
-
-    function triggerPrimaryInteract() {
-      const near = getNearbyInteractables();
-      if (near.length > 0) {
-        handleInteractable(near[0]);
+    setClick("btnDoorAction", () => {
+      const p = getPos();
+      const near = buildings.find(b => b.level > 0 && Math.hypot(p.x - b.x, p.z - b.z) < 9.5);
+      if (!near) {
+        showToast("🚪 Yaqinda qurilgan bino eshigi topilmadi.");
+        return;
+      }
+      if (state.insideBuilding) {
+        state.insideBuilding = null;
+        state.currentFloor = 1;
+        showToast(`🚪 ${near.name} binosidan tashqariga chiqdingiz.`);
       } else {
-        showToast("Yaqin atrofda interaktiv obyekt yo'q");
+        state.insideBuilding = near;
+        state.currentFloor = 1;
+        showToast(`🟫 ${near.name} jigarrang ichki xonasiga kirdingiz (${near.level} qavat, zina va derazalar).`);
       }
-    }
-    document.getElementById("btn-interact").addEventListener("click", triggerPrimaryInteract);
+    });
 
-    function toggleDoorState(b) {
-      const currentOpen = Boolean(state.doorsOpen[b.id]);
-      state.doorsOpen[b.id] = !currentOpen;
-      const hinge = doorMeshes[b.id];
-      if (useThree && hinge) {
-        hinge.rotation.y = state.doorsOpen[b.id] ? -Math.PI * 0.62 : 0;
+    let velY = 0;
+    let grounded = true;
+
+    setClick("btnJump", () => {
+      if (grounded) {
+        velY = 11.5;
+        grounded = false;
       }
-      showToast(state.doorsOpen[b.id] ? `${getBuildingDisplayName(b)} eshigi ochildi` : `${getBuildingDisplayName(b)} eshigi yopildi`);
-      refreshActionButtons();
+    });
+
+    function getTargetItemInfo() {
+      const z = state.currentZone;
+      if (z === "O‘rmon Grafligi") return { icon: "🪵", name: "Yog‘och", resA: "yogoch", resB: "gosht" };
+      if (z === "Tog‘ Grafligi")   return { icon: "🪨", name: "Tosh",    resA: "tosh",   resB: "temir" };
+      if (z === "Cho‘l Grafligi")  return { icon: "🐪", name: "Tuya",    resA: "tuya",   resB: "yoqilgi" };
+      if (z === "Dengiz Grafligi") return { icon: "🐟", name: "Baliq",   resA: "baliq",  resB: "oltin" };
+      return { icon: "🪵", name: "Yog‘och", resA: "yogoch", resB: "tosh" };
     }
 
-    function handleInteractable(item) {
-      if (item.type === "portal") {
-        switchWorld(item.targetWorld);
-      } else if (item.type === "door") {
-        const b = item.building;
-        if (!state.doorsOpen[b.id]) {
-          toggleDoorState(b);
-        } else {
-          enterBuildingInterior(b);
-        }
-      } else if (item.type === "exit_building") {
-        buildMainWorld();
-        setPlayerCoords(0, 12);
-        showToast("Tashqariga chiqdingiz");
-      } else if (item.type === "gather") {
-        const amount = 8 + state.civTier * 2;
-        state.warehouse[item.resKey] = (state.warehouse[item.resKey] || 0) + amount;
-        state.food = Math.min(999, state.food + 4);
-        updateHud();
-        showToast(`+${amount} ${RESOURCE_META[item.resKey].label} Katta Omborga qo'shildi`);
-      } else if (item.type === "sex") {
-        openSexModal(item.sexKey, item.sexLabel);
+    setClick("btnItemIndicator", () => {
+      const info = getTargetItemInfo();
+      showToast(`🎯 Yig‘ilayotgan narsa: ${info.icon} ${info.name}`);
+    });
+
+    setClick("btnCollect", () => {
+      const info = getTargetItemInfo();
+      state.resources[info.resA] += 6;
+      state.resources[info.resB] += 4;
+      state.score += 15;
+      state.royalRespect = Math.min(100, state.royalRespect + 1);
+
+      if (info.resA === "yogoch" || info.resB === "yogoch") advanceTasks("yogoch", 6);
+      if (info.resA === "tosh" || info.resB === "tosh") advanceTasks("tosh", 4);
+      if (["gosht", "baliq", "tuya", "oltin"].includes(info.resA) || ["gosht", "baliq", "tuya", "oltin"].includes(info.resB)) {
+        advanceTasks("trade", 4);
       }
-    }
 
-    const actionZone = document.getElementById("action-zone");
-    function refreshActionButtons() {
-      const near = getNearbyInteractables();
-      actionZone.innerHTML = "";
+      syncTopTaskButton();
+      showToast(`${info.icon} +6 ${info.resA} va +4 ${info.resB} Katta Ombor’ga yig‘ildi!`);
+    });
 
-      near.slice(0, 3).forEach(item => {
-        const btn = document.createElement("button");
-        btn.className = "action-btn " + (
-          item.type === "portal" ? "purple" :
-          item.type === "door" ? "amber" :
-          item.type === "sex" ? "blue" : ""
-        );
-
-        if (item.type === "door") {
-          const isOpen = Boolean(state.doorsOpen[item.building.id]);
-          btn.textContent = isOpen ? `Ichkariga Kirish` : `Eshikni Ochish`;
-          btn.addEventListener("click", () => handleInteractable(item));
-          actionZone.appendChild(btn);
-
-          if (isOpen) {
-            const closeBtn = document.createElement("button");
-            closeBtn.className = "action-btn amber";
-            closeBtn.textContent = `Eshikni Yopish`;
-            closeBtn.addEventListener("click", () => toggleDoorState(item.building));
-            actionZone.appendChild(closeBtn);
-          }
-        } else {
-          btn.textContent = item.label;
-          btn.addEventListener("click", () => handleInteractable(item));
-          actionZone.appendChild(btn);
-        }
-      });
-    }
-
-    const miniCanvas = document.getElementById("mini-map-canvas");
+    // =========================================================================
+    // 6. MINI XARITA VA ASOSIY TSIKL
+    // =========================================================================
+    const miniCanvas = document.getElementById("miniMapCanvas");
     const miniCtx = miniCanvas.getContext("2d");
 
-    function drawMiniMap() {
+    function drawMiniMap(p) {
       const w = miniCanvas.width;
       const h = miniCanvas.height;
       miniCtx.clearRect(0, 0, w, h);
-
-      miniCtx.fillStyle = "#0f172a";
+      miniCtx.fillStyle = "#0b1320";
       miniCtx.fillRect(0, 0, w, h);
 
       const cx = w / 2;
       const cy = h / 2;
-      const scale = (Math.min(w, h) * 0.43) / WORLD_BOUNDARY;
+      const sc = (Math.min(w, h) * 0.45) / WORLD_HALF;
 
-      miniCtx.strokeStyle = "#f59e0b";
-      miniCtx.lineWidth = 2;
-      miniCtx.beginPath();
-      miniCtx.arc(cx, cy, WORLD_BOUNDARY * scale, 0, Math.PI * 2);
-      miniCtx.stroke();
+      REGIONS.forEach(reg => {
+        miniCtx.fillStyle = "#" + reg.groundHex.toString(16).padStart(6, "0") + "99";
+        miniCtx.fillRect(
+          cx + (reg.cx - reg.halfW) * sc,
+          cy + (reg.cz - reg.halfD) * sc,
+          reg.halfW * 2 * sc,
+          reg.halfD * 2 * sc
+        );
+      });
 
-      const worldDots = [
-        { x: -36, z: 36,  color: "#22c55e" },
-        { x: 36,  z: 36,  color: "#94a3b8" },
-        { x: 36,  z: -36, color: "#f59e0b" },
-        { x: -36, z: -36, color: "#38bdf8" }
-      ];
-      worldDots.forEach(d => {
-        miniCtx.fillStyle = d.color;
+      // Yog'och (daraxtlar) — yashil nuqtalar
+      miniCtx.fillStyle = "#22c55e";
+      mapMarkers.trees.forEach(t => {
         miniCtx.beginPath();
-        miniCtx.arc(cx + d.x * scale, cy + d.z * scale, 3.5, 0, Math.PI * 2);
+        miniCtx.arc(cx + t.x * sc, cy + t.z * sc, 1.5, 0, Math.PI * 2);
         miniCtx.fill();
       });
 
-      if (state.currentWorld === "main" && !state.insideBuilding) {
-        const activeB = ALL_20_BUILDINGS.slice(0, TIERS[state.civTier - 1].buildingsCount);
-        miniCtx.fillStyle = "#fde68a";
-        activeB.forEach(b => {
-          miniCtx.fillRect(cx + b.x * scale - 1.5, cy + b.z * scale - 1.5, 3, 3);
-        });
-      }
+      // Tosh va rudalar — kumush/kulrang nuqtalar
+      miniCtx.fillStyle = "#cbd5e1";
+      mapMarkers.rocks.forEach(r => {
+        miniCtx.beginPath();
+        miniCtx.arc(cx + r.x * sc, cy + r.z * sc, 1.5, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
 
-      const px = Math.max(-WORLD_BOUNDARY, Math.min(WORLD_BOUNDARY, state.playerPos.x));
-      const pz = Math.max(-WORLD_BOUNDARY, Math.min(WORLD_BOUNDARY, state.playerPos.z));
+      // Graflar — binafsha/ko'k nuqtalar
+      npcs.filter(n => n.isGraf).forEach(g => {
+        miniCtx.fillStyle = "#38bdf8";
+        miniCtx.beginPath();
+        miniCtx.arc(cx + g.rig.root.position.x * sc, cy + g.rig.root.position.z * sc, 2.4, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+
+      // Qo'shin — ko'k nuqtalar
+      npcs.filter(n => n.isSoldier).forEach(s => {
+        miniCtx.fillStyle = "#60a5fa";
+        miniCtx.beginPath();
+        miniCtx.arc(cx + s.rig.root.position.x * sc, cy + s.rig.root.position.z * sc, 1.6, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+
+      // Binolar — oltin nuqtalar
+      buildings.forEach(b => {
+        miniCtx.fillStyle = b.level > 0 ? "#fbbf24" : "#64748b";
+        miniCtx.beginPath();
+        miniCtx.arc(cx + b.x * sc, cy + b.z * sc, 2.2, 0, Math.PI * 2);
+        miniCtx.fill();
+      });
+
+      // Shoh (o'yinchi) — qizil nuqta
       miniCtx.fillStyle = "#ef4444";
       miniCtx.beginPath();
-      miniCtx.arc(cx + px * scale, cy + pz * scale, 4.2, 0, Math.PI * 2);
+      miniCtx.arc(cx + p.x * sc, cy + p.z * sc, 3.6, 0, Math.PI * 2);
       miniCtx.fill();
     }
 
-    function renderFallback2D() {
-      if (!fallbackCtx) return;
-      const w = fallbackCanvas.width;
-      const h = fallbackCanvas.height;
-      fallbackCtx.fillStyle = "#162633";
-      fallbackCtx.fillRect(0, 0, w, h);
-
-      const cx = w / 2;
-      const cy = h / 2;
-      const sc = Math.min(w, h) * 0.42 / WORLD_BOUNDARY;
-
-      fallbackCtx.strokeStyle = "#f59e0b";
-      fallbackCtx.lineWidth = 3;
-      fallbackCtx.beginPath();
-      fallbackCtx.arc(cx, cy, WORLD_BOUNDARY * sc, 0, Math.PI * 2);
-      fallbackCtx.stroke();
-
-      if (state.currentWorld === "main" && !state.insideBuilding) {
-        const activeB = ALL_20_BUILDINGS.slice(0, TIERS[state.civTier - 1].buildingsCount);
-        activeB.forEach(b => {
-          const bx = cx + b.x * sc;
-          const bz = cy + b.z * sc;
-          fallbackCtx.fillStyle = "#eab308";
-          fallbackCtx.fillRect(bx - 7, bz - 7, 14, 14);
-          fallbackCtx.fillStyle = "#f8fafc";
-          fallbackCtx.font = "11px sans-serif";
-          fallbackCtx.fillText(getBuildingDisplayName(b), bx - 24, bz - 10);
-        });
-      }
-
-      interactables.forEach(it => {
-        const ix = cx + it.x * sc;
-        const iz = cy + it.z * sc;
-        fallbackCtx.fillStyle = it.type === "portal" ? "#a855f7" : "#22c55e";
-        fallbackCtx.beginPath();
-        fallbackCtx.arc(ix, iz, 6, 0, Math.PI * 2);
-        fallbackCtx.fill();
-      });
-
-      const px = cx + state.playerPos.x * sc;
-      const pz = cy + state.playerPos.z * sc;
-      fallbackCtx.fillStyle = "#ef4444";
-      fallbackCtx.beginPath();
-      fallbackCtx.arc(px, pz, 8, 0, Math.PI * 2);
-      fallbackCtx.fill();
-    }
-
-    const modalBackdrop = document.getElementById("modal-backdrop");
-    const modalTitle = document.getElementById("modal-title");
-    const modalBody = document.getElementById("modal-body");
-
-    function openModal(title, html) {
-      modalTitle.textContent = title;
-      modalBody.innerHTML = html;
-      modalBackdrop.style.display = "flex";
-    }
-    function closeModal() {
-      modalBackdrop.style.display = "none";
-    }
-    document.getElementById("modal-close").addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
-
-    function openSexModal(sexKey, sexLabel) {
-      const s = state.sexes[sexKey];
-      const buildCost = { yogoch: 35, tosh: 25 };
-      const upCost = { yogoch: 30 * s.level, tosh: 25 * s.level, oltin: 15 * s.level };
-
-      const canBuild = state.warehouse.yogoch >= buildCost.yogoch && state.warehouse.tosh >= buildCost.tosh;
-      const canUp = state.warehouse.yogoch >= upCost.yogoch &&
-                    state.warehouse.tosh >= upCost.tosh &&
-                    state.warehouse.oltin >= upCost.oltin;
-
-      const html = `
-        <div class="stat-box">
-          <div><b>Holati:</b> ${s.built ? `Qurilgan (Lv.${s.level})` : "Qurilmagan"}</div>
-          <div><b>Ishlab chiqaradi:</b> ${RESOURCE_META[s.resA].label} va ${RESOURCE_META[s.resB].label} → <b>Katta Ombor</b></div>
-          <div><b>Ishchilar:</b> ${s.workers} nafar</div>
-          <div class="row-flex">
-            <button class="mini-btn" id="sex-w-minus">-</button>
-            <span>Ishchi soni: <b>${s.workers}</b></span>
-            <button class="mini-btn" id="sex-w-plus">+</button>
-          </div>
-        </div>
-        <div style="margin-top:12px;" class="grid-2">
-          ${!s.built ? `
-            <div class="stat-box">
-              <div><b>Sexni Qurish</b></div>
-              <div class="hud-sub">Kerak: ${buildCost.yogoch} Yog'och, ${buildCost.tosh} Tosh</div>
-              <div class="row-flex">
-                <button class="mini-btn" id="btn-build-sex" ${canBuild ? "" : "disabled"}>Qurish</button>
-              </div>
-            </div>
-          ` : `
-            <div class="stat-box">
-              <div><b>Sexni Oshirish (Lv.${s.level + 1})</b></div>
-              <div class="hud-sub">Kerak: ${upCost.yogoch} Yog'och, ${upCost.tosh} Tosh, ${upCost.oltin} Oltin</div>
-              <div class="row-flex">
-                <button class="mini-btn" id="btn-up-sex" ${canUp ? "" : "disabled"}>Daraja Oshirish</button>
-              </div>
-            </div>
-          `}
-        </div>
-      `;
-
-      openModal(sexLabel, html);
-
-      document.getElementById("sex-w-minus").addEventListener("click", () => {
-        if (s.workers > 0) { s.workers--; recalculateRates(); updateHud(); openSexModal(sexKey, sexLabel); }
-      });
-      document.getElementById("sex-w-plus").addEventListener("click", () => {
-        if (s.workers < 12) { s.workers++; recalculateRates(); updateHud(); openSexModal(sexKey, sexLabel); }
-      });
-
-      const bBtn = document.getElementById("btn-build-sex");
-      if (bBtn) {
-        bBtn.addEventListener("click", () => {
-          if (!canBuild) return;
-          state.warehouse.yogoch -= buildCost.yogoch;
-          state.warehouse.tosh -= buildCost.tosh;
-          s.built = true;
-          recalculateRates();
-          updateHud();
-          buildResourceWorld(state.currentWorld);
-          setPlayerCoords(0, 4);
-          showToast(`${sexLabel} qurildi!`);
-          openSexModal(sexKey, sexLabel);
-        });
-      }
-
-      const uBtn = document.getElementById("btn-up-sex");
-      if (uBtn) {
-        uBtn.addEventListener("click", () => {
-          if (!canUp) return;
-          state.warehouse.yogoch -= upCost.yogoch;
-          state.warehouse.tosh -= upCost.tosh;
-          state.warehouse.oltin -= upCost.oltin;
-          s.level++;
-          recalculateRates();
-          updateHud();
-          buildResourceWorld(state.currentWorld);
-          setPlayerCoords(0, 4);
-          showToast(`${sexLabel} Lv.${s.level} darajaga ko'tarildi!`);
-          openSexModal(sexKey, sexLabel);
-        });
-      }
-    }
-
-    function openWarehouseModal() {
-      const rows = Object.keys(RESOURCE_META).map(k => {
-        const meta = RESOURCE_META[k];
-        const amt = state.warehouse[k] || 0;
-        const rate = (state.ratesPerSec[k] || 0).toFixed(1);
-        return `
-          <div class="stat-box">
-            <div><b>${meta.label}</b> <span class="hud-sub">(${meta.world})</span></div>
-            <div style="font-size:16px; font-weight:700; color:#7dd3fc; margin-top:4px;">${Math.floor(amt)}</div>
-            <div class="hud-sub">+${rate} / soniya</div>
-          </div>
-        `;
-      }).join("");
-
-      openModal("Katta Ombor (Barcha 4 Olam Resurslari)", `
-        <div class="stat-box" style="margin-bottom:12px;">
-          <div><b>Aholi va Ishchilar:</b> ${state.population} aholi | Tegirmon: ${state.workers.mill} | Sexlar: ${state.workers.sex} | Quruvchi: ${state.workers.builder}</div>
-          <div class="row-flex">
-            <button class="mini-btn" id="btn-add-pop">+5 Yangi Aholi (30 Ovqat)</button>
-            <span class="hud-sub">Ovqat: ${Math.floor(state.food)}</span>
-          </div>
-        </div>
-        <div class="grid-2">${rows}</div>
-      `);
-
-      document.getElementById("btn-add-pop").addEventListener("click", () => {
-        const cap = TIERS[state.civTier - 1].popCap;
-        if (state.food < 30 || state.population >= cap) {
-          showToast(state.population >= cap ? "Aholi sig'imi to'lgan" : "Ovqat yetarli emas");
-          return;
-        }
-        state.food -= 30;
-        state.population = Math.min(cap, state.population + 5);
-        rebuild3DNpcs();
-        updateHud();
-        openWarehouseModal();
-      });
-    }
-
-    function openUpgradeModal() {
-      const nextTier = TIERS[state.civTier];
-      let tierSection = `<div class="stat-box"><b>Maksimal Sivilizatsiya Bosqichidasiz (5/5 Qirollik)</b></div>`;
-
-      if (nextTier) {
-        const costText = Object.entries(nextTier.cost)
-          .map(([k, v]) => `${RESOURCE_META[k].label}: ${v}`)
-          .join(", ");
-        const affordable = Object.entries(nextTier.cost).every(([k, v]) => (state.warehouse[k] || 0) >= v);
-
-        tierSection = `
-          <div class="stat-box" style="margin-bottom:12px; border-color:#f59e0b;">
-            <div><b>Bosqichni Oshirish → ${nextTier.name} (${nextTier.level}/5)</b></div>
-            <div class="hud-sub">Ochiladi: ${nextTier.buildingsCount} ta bino, ${nextTier.popCap} aholi sig'imi</div>
-            <div class="hud-sub" style="margin-top:4px;">Talab: ${costText}</div>
-            <div class="row-flex">
-              <button class="mini-btn" style="background:#d97706;" id="btn-upgrade-tier" ${affordable ? "" : "disabled"}>
-                ${nextTier.name} Bosqichiga O'tish
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      const tierObj = TIERS[state.civTier - 1];
-      const activeB = ALL_20_BUILDINGS.slice(0, tierObj.buildingsCount);
-      const bCards = activeB.map(b => {
-        const lvl = state.buildingLevels[b.id] || 1;
-        const upCostW = 25 * lvl;
-        const upCostS = 20 * lvl;
-        const canBUp = lvl < 5 && state.warehouse.yogoch >= upCostW && state.warehouse.tosh >= upCostS;
-        return `
-          <div class="stat-box">
-            <div><b>${getBuildingDisplayName(b)}</b></div>
-            <div class="hud-sub">Koordinata: (${b.x}, ${b.z})</div>
-            <div class="row-flex">
-              <button class="mini-btn b-up-btn" data-bid="${b.id}" ${canBUp ? "" : "disabled"}>
-                ${lvl >= 5 ? "Maks (Lv.5)" : `Oshirish (${upCostW}Y, ${upCostS}T)`}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      openModal(`Bino Qurish va Bosqich (${state.civTier}/5)`, `${tierSection}<div class="grid-2">${bCards}</div>`);
-
-      const tBtn = document.getElementById("btn-upgrade-tier");
-      if (tBtn && nextTier) {
-        tBtn.addEventListener("click", () => {
-          Object.entries(nextTier.cost).forEach(([k, v]) => { state.warehouse[k] -= v; });
-          state.civTier = nextTier.level;
-          state.population = Math.min(nextTier.popCap, state.population + 6);
-          if (state.currentWorld === "main" && !state.insideBuilding) {
-            buildMainWorld();
-          }
-          updateHud();
-          showToast(`Tabriklaymiz! Bosqich: ${nextTier.name} (${nextTier.level}/5)`);
-          openUpgradeModal();
-        });
-      }
-
-      document.querySelectorAll(".b-up-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const bid = btn.getAttribute("data-bid");
-          const lvl = state.buildingLevels[bid] || 1;
-          const upCostW = 25 * lvl;
-          const upCostS = 20 * lvl;
-          if (lvl >= 5 || state.warehouse.yogoch < upCostW || state.warehouse.tosh < upCostS) return;
-          state.warehouse.yogoch -= upCostW;
-          state.warehouse.tosh -= upCostS;
-          state.buildingLevels[bid] = lvl + 1;
-          if (state.currentWorld === "main" && !state.insideBuilding) {
-            buildMainWorld();
-          }
-          updateHud();
-          showToast(`Bino Lv.${lvl + 1} darajaga ko'tarildi`);
-          openUpgradeModal();
-        });
-      });
-    }
-
-    function openWorldMenuModal() {
-      openModal("Olamlar va Sivilizatsiya Menyusi", `
-        <div class="grid-2">
-          <div class="stat-box">
-            <b>Asosiy Olam</b>
-            <div class="hud-sub">20 ta bino, 5 bosqich, aholi va 4 olam portallari</div>
-            <div class="row-flex"><button class="mini-btn" id="go-main">O'tish</button></div>
-          </div>
-          <div class="stat-box">
-            <b>O'rmon Olami</b>
-            <div class="hud-sub">Yog'och, Hayvon go'shti va O'rmon sexi</div>
-            <div class="row-flex"><button class="mini-btn" id="go-ormon">O'tish</button></div>
-          </div>
-          <div class="stat-box">
-            <b>Tog' Olami</b>
-            <div class="hud-sub">Tosh, Temir va Tog' sexi</div>
-            <div class="row-flex"><button class="mini-btn" id="go-tog">O'tish</button></div>
-          </div>
-          <div class="stat-box">
-            <b>Cho'l Olami</b>
-            <div class="hud-sub">Tuya, Oltin va Cho'l sexi</div>
-            <div class="row-flex"><button class="mini-btn" id="go-chol">O'tish</button></div>
-          </div>
-          <div class="stat-box">
-            <b>Dengiz Olami</b>
-            <div class="hud-sub">Suv, Baliq va Dengiz sexi</div>
-            <div class="row-flex"><button class="mini-btn" id="go-dengiz">O'tish</button></div>
-          </div>
-        </div>
-      `);
-
-      document.getElementById("go-main").addEventListener("click", () => { closeModal(); switchWorld("main"); });
-      document.getElementById("go-ormon").addEventListener("click", () => { closeModal(); switchWorld("ormon"); });
-      document.getElementById("go-tog").addEventListener("click", () => { closeModal(); switchWorld("tog"); });
-      document.getElementById("go-chol").addEventListener("click", () => { closeModal(); switchWorld("chol"); });
-      document.getElementById("go-dengiz").addEventListener("click", () => { closeModal(); switchWorld("dengiz"); });
-    }
-
-    document.getElementById("btn-open-upgrade").addEventListener("click", openUpgradeModal);
-    document.getElementById("btn-open-warehouse").addEventListener("click", openWarehouseModal);
-    document.getElementById("btn-open-map").addEventListener("click", openWorldMenuModal);
-
-    function recalculateRates() {
-      Object.keys(state.ratesPerSec).forEach(k => { state.ratesPerSec[k] = 0; });
-      Object.values(state.sexes).forEach(s => {
-        if (!s.built) return;
-        const mult = (0.6 + s.level * 0.45) * (0.5 + s.workers * 0.35);
-        state.ratesPerSec[s.resA] = (state.ratesPerSec[s.resA] || 0) + mult;
-        state.ratesPerSec[s.resB] = (state.ratesPerSec[s.resB] || 0) + mult * 0.75;
-      });
-      const millBonus = state.workers.mill * 0.6;
-      state.ratesPerSec.gosht += millBonus * 0.5;
-      state.ratesPerSec.baliq += millBonus * 0.5;
-    }
-
-    function updateHud() {
-      const worldNames = {
-        main: "Asosiy Olam",
-        ormon: "O'rmon Olami",
-        tog: "Tog' Olami",
-        chol: "Cho'l Olami",
-        dengiz: "Dengiz Olami"
-      };
-      const tierObj = TIERS[state.civTier - 1];
-      const wName = state.insideBuilding
-        ? `${getBuildingDisplayName(state.insideBuilding)} (Ichki Xona)`
-        : worldNames[state.currentWorld];
-
-      document.getElementById("world-label").textContent = `${wName} — ${tierObj.name} (${state.civTier}/5)`;
-      document.getElementById("world-sub").textContent =
-        `Binolar: ${tierObj.buildingsCount}/20 | Aholi: ${state.population} | Ovqat: ${Math.floor(state.food)} | (${Math.round(state.playerPos.x)}, ${Math.round(state.playerPos.z)})`;
-
-      const w = state.warehouse;
-      const totalRes = Object.values(w).reduce((acc, v) => acc + Math.floor(v), 0);
-      document.getElementById("warehouse-summary").textContent = `Katta Ombor: ${totalRes}`;
-      document.getElementById("warehouse-chips").textContent =
-        `Yog'och:${Math.floor(w.yogoch)} • Go'sht:${Math.floor(w.gosht)} • Tosh:${Math.floor(w.tosh)} • Temir:${Math.floor(w.temir)} • Tuya:${Math.floor(w.tuya)} • Oltin:${Math.floor(w.oltin)} • Suv:${Math.floor(w.suv)} • Baliq:${Math.floor(w.baliq)}`;
-    }
-
     let lastTime = performance.now();
-    let hudTimer = 0;
 
-    function animate(now) {
-      requestAnimationFrame(animate);
+    function loop(now) {
+      requestAnimationFrame(loop);
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-      const elapsed = now / 1000;
 
-      Object.keys(state.ratesPerSec).forEach(k => {
-        const r = state.ratesPerSec[k] || 0;
-        if (r > 0) state.warehouse[k] = (state.warehouse[k] || 0) + r * dt;
-      });
-      state.food = Math.max(0, state.food - state.population * 0.03 * dt);
+      let mx = joyVec.x;
+      let mz = joyVec.y;
+      if (keys["KeyW"] || keys["ArrowUp"]) mz -= 1;
+      if (keys["KeyS"] || keys["ArrowDown"]) mz += 1;
+      if (keys["KeyA"] || keys["ArrowLeft"]) mx -= 1;
+      if (keys["KeyD"] || keys["ArrowRight"]) mx += 1;
 
-      if (dpadState.turnL) camYaw -= 1.8 * dt;
-      if (dpadState.turnR) camYaw += 1.8 * dt;
+      const cur = getPos();
+      let nextX = cur.x;
+      let nextZ = cur.z;
+      const mag = Math.hypot(mx, mz);
 
-      let moveX = joyVector.x;
-      let moveZ = joyVector.y;
-      if (dpadState.left)  moveX -= 1;
-      if (dpadState.right) moveX += 1;
-      if (dpadState.up)    moveZ -= 1;
-      if (dpadState.down)  moveZ += 1;
+      if (mag > 0.05) {
+        const speed = 22;
+        const safe = resolveCollisions(
+          nextX + (mx / mag) * speed * dt,
+          nextZ + (mz / mag) * speed * dt,
+          0.85
+        );
+        nextX = safe.x;
+        nextZ = safe.z;
+        setPos(nextX, nextZ);
 
-      if (keysDown["KeyA"] || keysDown["ArrowLeft"])  moveX -= 1;
-      if (keysDown["KeyD"] || keysDown["ArrowRight"]) moveX += 1;
-      if (keysDown["KeyW"] || keysDown["ArrowUp"])    moveZ -= 1;
-      if (keysDown["KeyS"] || keysDown["ArrowDown"])  moveZ += 1;
-
-      const len = Math.hypot(moveX, moveZ);
-      let isMoving = false;
-      if (len > 0.05) {
-        isMoving = true;
-        const nx = moveX / Math.max(1, len);
-        const nz = moveZ / Math.max(1, len);
-
-        const sinY = Math.sin(camYaw);
-        const cosY = Math.cos(camYaw);
-        const worldVx = nx * cosY + nz * sinY;
-        const worldVz = -nx * sinY + nz * cosY;
-
-        const speed = 13.5;
-        let candX = state.playerPos.x + worldVx * speed * dt;
-        let candZ = state.playerPos.z + worldVz * speed * dt;
-
-        const distFromCenter = Math.hypot(candX, candZ);
-        const maxR = WORLD_BOUNDARY - 2.2;
-        if (distFromCenter > maxR) {
-          candX = (candX / distFromCenter) * maxR;
-          candZ = (candZ / distFromCenter) * maxR;
+        if (useThree && player) {
+          player.rotation.y = Math.atan2(mx, mz);
+          const sw = Math.sin(now * 0.012) * 0.65;
+          playerRig.lLeg.rotation.x = sw;
+          playerRig.rLeg.rotation.x = -sw;
+          playerRig.lArm.rotation.x = -sw * 0.7;
+          playerRig.rArm.rotation.x = sw * 0.7;
         }
-
-        for (const c of colliders) {
-          const dx = candX - c.x;
-          const dz = candZ - c.z;
-          const dist = Math.hypot(dx, dz);
-          const minDist = c.radius + 0.85;
-          if (dist < minDist && dist > 0.001) {
-            candX = c.x + (dx / dist) * minDist;
-            candZ = c.z + (dz / dist) * minDist;
-          }
-        }
-
-        state.playerPos.x = candX;
-        state.playerPos.z = candZ;
-        state.playerPos.rotY = Math.atan2(worldVx, worldVz);
+      } else if (useThree && playerRig) {
+        playerRig.lLeg.rotation.x = 0;
+        playerRig.rLeg.rotation.x = 0;
+        playerRig.lArm.rotation.x = 0;
+        playerRig.rArm.rotation.x = 0;
       }
 
-      if (useThree && player) {
-        player.position.set(state.playerPos.x, 0, state.playerPos.z);
-        player.rotation.y = state.playerPos.rotY;
+      const zNow = detectZone(nextX, nextZ);
+      if (zNow !== state.currentZone) {
+        state.currentZone = zNow;
+        showToast(`📍 ${zNow}`);
+      }
 
-        if (isMoving) {
-          playerWalkPhase += dt * 11.5;
-          const swing = Math.sin(playerWalkPhase) * 0.68;
-          player.userData.leftLegPivot.rotation.x = swing;
-          player.userData.rightLegPivot.rotation.x = -swing;
-          player.userData.leftArmPivot.rotation.x = -swing * 0.65;
-          player.userData.rightArmPivot.rotation.x = swing * 0.65;
-        } else {
-          player.userData.leftLegPivot.rotation.x *= 0.78;
-          player.userData.rightLegPivot.rotation.x *= 0.78;
-          player.userData.leftArmPivot.rotation.x *= 0.78;
-          player.userData.rightArmPivot.rotation.x *= 0.78;
+      const info = getTargetItemInfo();
+      document.getElementById("itemIcon").textContent = info.icon;
+      document.getElementById("itemLabel").textContent = info.name;
+
+      if (useThree && player) {
+        const gy = getTerrainHeight(nextX, nextZ);
+        velY -= 28 * dt;
+        player.position.y += velY * dt;
+        if (player.position.y <= gy) {
+          player.position.y = gy;
+          velY = 0;
+          grounded = true;
         }
 
-        update3DNpcs(dt);
-        updateAmbientEffects(dt, elapsed);
-
-        worldGroup.traverse(obj => {
-          if (obj.userData && obj.userData.isMillBlades) {
-            obj.rotation.z += dt * 1.4;
+        npcs.forEach((n, idx) => {
+          if (n.isSoldier && state.army.order === "Qirolga ergashish") {
+            const ang = (idx / 10) * Math.PI * 2;
+            const tx = nextX + Math.cos(ang) * 5.5;
+            const tz = nextZ + Math.sin(ang) * 5.5;
+            const safeN = resolveCollisions(
+              n.rig.root.position.x + (tx - n.rig.root.position.x) * 2.5 * dt,
+              n.rig.root.position.z + (tz - n.rig.root.position.z) * 2.5 * dt,
+              0.8
+            );
+            n.rig.root.position.set(safeN.x, getTerrainHeight(safeN.x, safeN.z), safeN.z);
           }
         });
 
-        const targetLook = new THREE.Vector3(player.position.x, player.position.y + 1.6, player.position.z);
-        camera.position.set(
-          targetLook.x + Math.sin(camYaw) * camDist,
-          targetLook.y + camHeight,
-          targetLook.z + Math.cos(camYaw) * camDist
-        );
-        camera.lookAt(targetLook);
+        camera.position.set(nextX, player.position.y + 18, nextZ + 24);
+        camera.lookAt(nextX, player.position.y + 2, nextZ);
 
-        dirLight.position.set(player.position.x + 35, 65, player.position.z + 25);
-        dirLight.target.position.copy(player.position);
+        dirLight.position.set(nextX + 45, player.position.y + 80, nextZ + 35);
+        dirLight.target.position.set(nextX, player.position.y, nextZ);
 
         renderer.render(scene, camera);
       } else {
-        renderFallback2D();
+        fallback2d.width = window.innerWidth;
+        fallback2d.height = window.innerHeight;
+        const fctx = fallback2d.getContext("2d");
+        fctx.fillStyle = "#0f172a";
+        fctx.fillRect(0, 0, fallback2d.width, fallback2d.height);
+        fctx.fillStyle = "#fde68a";
+        fctx.font = "bold 16px sans-serif";
+        fctx.fillText(`Saltanat 3D — ${state.currentZone} (${Math.round(nextX)}, ${Math.round(nextZ)})`, 20, 90);
       }
 
-      refreshActionButtons();
-      drawMiniMap();
-
-      hudTimer += dt;
-      if (hudTimer >= 0.25) {
-        hudTimer = 0;
-        updateHud();
-      }
+      drawMiniMap({ x: nextX, z: nextZ });
     }
+
+    // Zavodlar ishlab chiqarishi
+    setInterval(() => {
+      let produced = false;
+      buildings.forEach(b => {
+        if (b.level <= 0) return;
+        if (b.kind === "wood")   { state.resources.yogoch += 4 * b.level; produced = true; }
+        if (b.kind === "meat")   { state.resources.gosht  += 3 * b.level; produced = true; }
+        if (b.kind === "ore")    { state.resources.tosh   += 4 * b.level; state.resources.temir += 2 * b.level; produced = true; }
+        if (b.kind === "wealth") { state.resources.oltin  += 3 * b.level; produced = true; }
+        if (b.kind === "camel")  { state.resources.tuya   += 2 * b.level; produced = true; }
+        if (b.kind === "fuel")   { state.resources.yoqilgi+= 3 * b.level; produced = true; }
+        if (b.kind === "fish")   { state.resources.baliq  += 4 * b.level; produced = true; }
+      });
+      if (produced) {
+        state.royalRespect = Math.min(100, state.royalRespect + 1);
+      }
+    }, 8000);
 
     window.addEventListener("resize", () => {
       if (useThree && camera && renderer) {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
-      } else if (fallbackCanvas) {
-        fallbackCanvas.width = window.innerWidth;
-        fallbackCanvas.height = window.innerHeight;
       }
     });
 
-    initSceneEngine();
-    recalculateRates();
-    buildMainWorld();
-    requestAnimationFrame(animate);
+    syncTopTaskButton();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
