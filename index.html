@@ -957,10 +957,10 @@
     ];
 
     const QUEST_TEMPLATES = [
-      { id: "q_gather", title: "Q bilan Yog'och Kesish / Tosh Maydalash", desc: "`Q` tugmasi yoki yig'ish tugmasi bilan 6 marotaba resurs oling.", target: 6, statKey: "gatherActions", rewardWood: 45, rewardStone: 35, rewardGold: 30, rewardBlueprints: 1 },
-      { id: "q_build", title: "Binolarni Birma-Bir Qurish", desc: "Binolarga 5 qurilish qadami qo'shing yoki yangilang.", target: 5, statKey: "buildSteps", rewardWood: 50, rewardStone: 40, rewardGold: 45, rewardBlueprints: 1 },
-      { id: "q_combat", title: "Dushmanlarni Yengib Aholi/Qo'shin Olish", desc: "3 ta dushman Viking yoki dushman kemasini yenging.", target: 3, statKey: "kills", rewardWood: 40, rewardStone: 30, rewardGold: 65, rewardBlueprints: 1 },
-      { id: "q_rescue_tame", title: "Qutqaruv yoki Hayvon Bo'ysundirish", desc: "2 ta qayiq aholisini qutqaring yoki 1 ta hayvonni bo'ysundiring.", target: 2, statKey: "rescueOrTame", rewardWood: 55, rewardStone: 45, rewardGold: 55, rewardBlueprints: 2 }
+      { id: "q_chop_wood", title: "Q bilan Yog'och Kesish", desc: "`Q` tugmasi bilan yog'och kesib topshiriq qoldig'ini kamaytiring.", target: 5, statKey: "woodChops", rewardWood: 45, rewardStone: 25, rewardGold: 30, rewardBlueprints: 1 },
+      { id: "q_mine_stone", title: "Q bilan Tosh Maydalash", desc: "`Q` tugmasi bilan tosh yoki ma'dan maydalab vazifani yakunlang.", target: 5, statKey: "stoneMines", rewardWood: 25, rewardStone: 45, rewardGold: 35, rewardBlueprints: 1 },
+      { id: "q_build", title: "Binolarni Birma-Bir Qurish", desc: "Binolarga qurilish qadami qo'shing yoki darajasini oshiring.", target: 4, statKey: "buildSteps", rewardWood: 50, rewardStone: 40, rewardGold: 45, rewardBlueprints: 1 },
+      { id: "q_combat_rescue", title: "Jang, Qutqaruv yoki Bo'ysundirish", desc: "Dushman yenging, qayiq aholisini qutqaring yoki hayvon bo'ysundiring.", target: 3, statKey: "combatOrRescue", rewardWood: 45, rewardStone: 35, rewardGold: 60, rewardBlueprints: 1 }
     ];
 
     function generateQuestSet(cycleNum) {
@@ -1008,9 +1008,10 @@
         kills: 0,
         questCycle: 1,
         questStats: {
-          gatherActions: 0,
+          woodChops: 0,
+          stoneMines: 0,
           buildSteps: 0,
-          rescueOrTame: 0
+          combatOrRescue: 0
         },
         quests: generateQuestSet(1),
         playerFoot: {
@@ -1143,58 +1144,64 @@
       const matPants = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
       const matBoot = new THREE.MeshStandardMaterial({ color: bootColor, roughness: 0.85 });
 
-      // Broad muscular shoulders & chest
-      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.62, 1.35, 0.95), matTunic);
-      chest.position.y = 1.72;
+      // Broad muscular shoulders & chest elevated cleanly above hips
+      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.66, 1.32, 0.96), matTunic);
+      chest.position.y = 2.08;
       grp.add(chest);
 
-      const beltWaist = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.52, 0.78), matPants);
-      beltWaist.position.y = 0.95;
+      const beltWaist = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.44, 0.82), matPants);
+      beltWaist.position.y = 1.32;
       grp.add(beltWaist);
 
       // Head & Viking helmet
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 8, 8), matSkin);
-      head.position.y = 2.68;
+      head.position.y = 3.04;
       grp.add(head);
 
       const helmet = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.52, 8), matHelmet);
-      helmet.position.y = 3.06;
+      helmet.position.y = 3.42;
       grp.add(helmet);
 
       // Muscular arms (pivoted at shoulders)
       const leftArm = new THREE.Group();
-      leftArm.position.set(-1.0, 2.2, 0);
-      const lArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.15, 0.46), matSkin);
+      leftArm.position.set(-1.04, 2.54, 0);
+      const lArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.12, 0.46), matSkin);
       lArmMesh.position.y = -0.45;
       leftArm.add(lArmMesh);
       grp.add(leftArm);
 
       const rightArm = new THREE.Group();
-      rightArm.position.set(1.0, 2.2, 0);
-      const rArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.15, 0.46), matSkin);
+      rightArm.position.set(1.04, 2.54, 0);
+      const rArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.12, 0.46), matSkin);
       rArmMesh.position.y = -0.45;
       rightArm.add(rArmMesh);
       grp.add(rightArm);
 
-      // Articulated left leg (thigh + boot)
+      // Clearly separated left leg (hip -> thigh -> shin/boot resting at y = 0)
       const leftLeg = new THREE.Group();
-      leftLeg.position.set(-0.36, 0.78, 0);
-      const lThigh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.52), matPants);
-      lThigh.position.y = -0.24;
+      leftLeg.position.set(-0.44, 1.16, 0);
+      const lThigh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.54, 0.48), matPants);
+      lThigh.position.y = -0.25;
       leftLeg.add(lThigh);
-      const lBoot = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.46, 0.62), matBoot);
-      lBoot.position.set(0, -0.62, 0.06);
+      const lShin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.42, 0.44), matSkin);
+      lShin.position.set(0, -0.66, 0.02);
+      leftLeg.add(lShin);
+      const lBoot = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.26, 0.68), matBoot);
+      lBoot.position.set(0, -1.03, 0.11);
       leftLeg.add(lBoot);
       grp.add(leftLeg);
 
-      // Articulated right leg (thigh + boot)
+      // Clearly separated right leg (hip -> thigh -> shin/boot resting at y = 0)
       const rightLeg = new THREE.Group();
-      rightLeg.position.set(0.36, 0.78, 0);
-      const rThigh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.52), matPants);
-      rThigh.position.y = -0.24;
+      rightLeg.position.set(0.44, 1.16, 0);
+      const rThigh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.54, 0.48), matPants);
+      rThigh.position.y = -0.25;
       rightLeg.add(rThigh);
-      const rBoot = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.46, 0.62), matBoot);
-      rBoot.position.set(0, -0.62, 0.06);
+      const rShin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.42, 0.44), matSkin);
+      rShin.position.set(0, -0.66, 0.02);
+      rightLeg.add(rShin);
+      const rBoot = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.26, 0.68), matBoot);
+      rBoot.position.set(0, -1.03, 0.11);
       rightLeg.add(rBoot);
       grp.add(rightLeg);
 
@@ -1206,9 +1213,16 @@
     function animateHumanoidLimbs(mesh, phase, moving) {
       if (!mesh || !mesh.userData) return;
       const { leftArm, rightArm, leftLeg, rightLeg } = mesh.userData;
-      const swing = moving ? Math.sin(phase * 8.5) * 0.72 : 0;
-      if (leftLeg) leftLeg.rotation.x = swing;
-      if (rightLeg) rightLeg.rotation.x = -swing;
+      const swing = moving ? Math.sin(phase * 9.5) * 0.78 : 0;
+      const lift = moving ? Math.max(0, Math.cos(phase * 9.5)) * 0.14 : 0;
+      if (leftLeg) {
+        leftLeg.rotation.x = swing;
+        leftLeg.position.y = 1.16 + lift * Math.max(0, Math.sin(phase * 9.5));
+      }
+      if (rightLeg) {
+        rightLeg.rotation.x = -swing;
+        rightLeg.position.y = 1.16 + lift * Math.max(0, -Math.sin(phase * 9.5));
+      }
       if (leftArm) leftArm.rotation.x = -swing * 0.85;
       if (rightArm) rightArm.rotation.x = swing * 0.85;
     }
@@ -2073,75 +2087,201 @@
 
     function createArchitecturalBuildingMesh(bDef, lvl, buildPct = 100) {
       const grp = new THREE.Group();
-      const stageFactor = Math.max(0.2, Math.min(1, buildPct / 100));
-      const hScale = (1 + (lvl - 1) * 0.12) * stageFactor;
-      const w = bDef.baseW * (0.65 + 0.35 * stageFactor);
+      const stageFactor = Math.max(0.25, Math.min(1, buildPct / 100));
+      const hScale = (1 + (lvl - 1) * 0.1) * stageFactor;
+      const w = bDef.baseW * (0.7 + 0.3 * stageFactor);
       const h = bDef.baseH * hScale;
 
       const wallMat = new THREE.MeshStandardMaterial({ color: bDef.color, roughness: 0.72, flatShading: true });
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.88, flatShading: true });
       const roofMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, flatShading: true });
       const trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.35, roughness: 0.45 });
       const timberMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
+      const glowMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xd97706, emissiveIntensity: 0.55, roughness: 0.3 });
 
-      // Stone foundation plinth always present
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(w * 1.08, 0.7, w * 1.02), timberMat);
-      plinth.position.y = 0.35;
+      // Stepped stone foundation & porch steps
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(w * 1.12, 0.75, w * 1.06), stoneMat);
+      plinth.position.y = 0.38;
       grp.add(plinth);
 
-      if (buildPct < 55) {
-        // Under-construction timber scaffold frame
-        for (const sx of [-w * 0.42, w * 0.42]) {
-          for (const sz of [-w * 0.38, w * 0.38]) {
-            const post = new THREE.Mesh(new THREE.BoxGeometry(0.45, Math.max(2.2, h), 0.45), timberMat);
-            post.position.set(sx, Math.max(1.1, h * 0.5), sz);
+      if (buildPct < 45) {
+        // Stage 1: Foundation + corner timber posts
+        for (const sx of [-w * 0.45, w * 0.45]) {
+          for (const sz of [-w * 0.42, w * 0.42]) {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, Math.max(2.6, h * 0.85), 6), timberMat);
+            post.position.set(sx, Math.max(1.3, h * 0.42) + 0.5, sz);
             grp.add(post);
           }
         }
         return grp;
       }
 
-      if (bDef.key === "hall" || bDef.key === "council") {
-        const mainBody = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.85), wallMat);
-        mainBody.position.y = h * 0.5 + 0.4;
+      if (bDef.key === "hall") {
+        // Ulugh Qal'a: stepped keep, arched gatehouse, twin watch-turrets, pitched/conical roofs & banner
+        const mainBody = new THREE.Mesh(new THREE.BoxGeometry(w * 0.82, h * 0.78, w * 0.72), wallMat);
+        mainBody.position.set(0, h * 0.39 + 0.6, -w * 0.08);
         grp.add(mainBody);
 
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.78, h * 0.52, 4), roofMat);
-        roof.rotation.y = Math.PI / 4;
-        roof.position.y = h + h * 0.25 + 0.4;
-        grp.add(roof);
+        const gatehouse = new THREE.Mesh(new THREE.BoxGeometry(w * 0.44, h * 0.52, w * 0.36), stoneMat);
+        gatehouse.position.set(0, h * 0.26 + 0.6, w * 0.34);
+        grp.add(gatehouse);
 
-        const banner = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 5.0, 6), trimMat);
-        banner.position.set(0, h + h * 0.44 + 0.4, 0);
+        const mainRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.66, h * 0.45, 4), roofMat);
+        mainRoof.rotation.y = Math.PI / 4;
+        mainRoof.position.set(0, h * 0.78 + h * 0.22 + 0.6, -w * 0.08);
+        grp.add(mainRoof);
+
+        for (const side of [-1, 1]) {
+          const turret = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.16, w * 0.19, h * 0.92, 8), stoneMat);
+          turret.position.set(side * w * 0.48, h * 0.46 + 0.6, w * 0.22);
+          grp.add(turret);
+
+          const tRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.22, h * 0.36, 8), trimMat);
+          tRoof.position.set(side * w * 0.48, h * 0.92 + h * 0.18 + 0.6, w * 0.22);
+          grp.add(tRoof);
+        }
+
+        const banner = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 4.8, 6), trimMat);
+        banner.position.set(0, h * 1.24 + 0.6, -w * 0.08);
         grp.add(banner);
+      } else if (bDef.key === "council") {
+        // Council hall with colonnade pillars & gabled roof
+        const hallBody = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, h * 0.68, w * 0.74), wallMat);
+        hallBody.position.set(0, h * 0.34 + 0.6, -0.8);
+        grp.add(hallBody);
+
+        for (const px of [-w * 0.32, 0, w * 0.32]) {
+          const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, h * 0.66, 8), stoneMat);
+          pillar.position.set(px, h * 0.33 + 0.6, w * 0.36);
+          grp.add(pillar);
+        }
+
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, h * 0.42, 4), roofMat);
+        roof.rotation.y = Math.PI / 4;
+        roof.position.set(0, h * 0.68 + h * 0.2 + 0.6, -0.5);
+        grp.add(roof);
       } else if (bDef.key === "tower") {
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.48, w * 0.62, h, 8), wallMat);
-        shaft.position.y = h * 0.5 + 0.4;
+        // Tapered watchtower with cantilevered gallery & beacon brazier
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.42, w * 0.62, h * 0.82, 8), stoneMat);
+        shaft.position.y = h * 0.41 + 0.6;
         grp.add(shaft);
 
-        const cap = new THREE.Mesh(new THREE.ConeGeometry(w * 0.68, 4.2, 8), trimMat);
-        cap.position.y = h + 2.1 + 0.4;
+        const gallery = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.62, w * 0.5, 1.4, 8), timberMat);
+        gallery.position.y = h * 0.82 + 0.6;
+        grp.add(gallery);
+
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(w * 0.64, 3.8, 8), roofMat);
+        cap.position.y = h * 0.82 + 2.6 + 0.6;
         grp.add(cap);
+
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.65, 6, 6), glowMat);
+        beacon.position.y = h * 0.82 + 4.7 + 0.6;
+        grp.add(beacon);
       } else if (bDef.key === "houses" || bDef.key === "shelter") {
-        // Twin cottage dwellings with roofs
-        for (const ox of [-3.2, 3.2]) {
-          const cottage = new THREE.Mesh(new THREE.BoxGeometry(w * 0.52, h * 0.8, w * 0.52), wallMat);
-          cottage.position.set(ox, h * 0.4 + 0.4, 0);
+        // Multi-part cottages with front porch, door, lit window & yard fence posts
+        for (const ox of [-w * 0.28, w * 0.28]) {
+          const cottage = new THREE.Mesh(new THREE.BoxGeometry(w * 0.44, h * 0.66, w * 0.48), wallMat);
+          cottage.position.set(ox, h * 0.33 + 0.6, -0.6);
           grp.add(cottage);
 
-          const cRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.42, h * 0.44, 4), roofMat);
+          const porch = new THREE.Mesh(new THREE.BoxGeometry(w * 0.46, 0.45, w * 0.24), timberMat);
+          porch.position.set(ox, 0.85, w * 0.24);
+          grp.add(porch);
+
+          const win = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.2), glowMat);
+          win.position.set(ox, h * 0.42 + 0.6, w * 0.24 - 0.55);
+          grp.add(win);
+
+          const cRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.38, h * 0.38, 4), roofMat);
           cRoof.rotation.y = Math.PI / 4;
-          cRoof.position.set(ox, h * 0.8 + h * 0.2 + 0.4, 0);
+          cRoof.position.set(ox, h * 0.66 + h * 0.18 + 0.6, -0.6);
           grp.add(cRoof);
         }
+      } else if (bDef.key === "barracks" || bDef.key === "training") {
+        // Fortified barracks / training hall with buttresses, sloped roof & weapon/target racks
+        const body = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9, h * 0.7, w * 0.74), wallMat);
+        body.position.set(0, h * 0.35 + 0.6, -0.8);
+        grp.add(body);
+
+        for (const bx of [-w * 0.44, 0, w * 0.44]) {
+          const buttress = new THREE.Mesh(new THREE.BoxGeometry(0.7, h * 0.68, 0.9), stoneMat);
+          buttress.position.set(bx, h * 0.34 + 0.6, w * 0.32);
+          grp.add(buttress);
+        }
+
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, h * 0.38, 4), roofMat);
+        roof.rotation.y = Math.PI / 4;
+        roof.position.set(0, h * 0.7 + h * 0.18 + 0.6, -0.8);
+        grp.add(roof);
+
+        const dummy = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 2.6, 6), timberMat);
+        dummy.position.set(w * 0.26, 1.8, w * 0.44);
+        grp.add(dummy);
+      } else if (bDef.key === "weapons" || bDef.key === "lumber_mill") {
+        // Open-sided timber workshop with roof rafters, chimney/forge or stacked logs/stone
+        for (const px of [-w * 0.4, w * 0.4]) {
+          for (const pz of [-w * 0.36, w * 0.36]) {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, h * 0.72, 6), timberMat);
+            post.position.set(px, h * 0.36 + 0.6, pz);
+            grp.add(post);
+          }
+        }
+
+        const canopy = new THREE.Mesh(new THREE.ConeGeometry(w * 0.74, h * 0.38, 4), roofMat);
+        canopy.rotation.y = Math.PI / 4;
+        canopy.position.set(0, h * 0.72 + h * 0.18 + 0.6, 0);
+        grp.add(canopy);
+
+        if (bDef.key === "weapons") {
+          const chimney = new THREE.Mesh(new THREE.BoxGeometry(1.5, h * 0.95, 1.5), stoneMat);
+          chimney.position.set(-w * 0.25, h * 0.48 + 0.6, -w * 0.15);
+          grp.add(chimney);
+          const anvil = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.9, 0.8), glowMat);
+          anvil.position.set(w * 0.12, 1.1, w * 0.14);
+          grp.add(anvil);
+        } else {
+          const logStack = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 3.6, 8), timberMat);
+          logStack.rotation.z = Math.PI / 2;
+          logStack.position.set(0, 1.4, w * 0.16);
+          grp.add(logStack);
+        }
+      } else if (bDef.key === "nest" || bDef.key === "pet_clinic") {
+        // Companion shelter & fenced paddock with trough
+        const shelter = new THREE.Mesh(new THREE.BoxGeometry(w * 0.62, h * 0.58, w * 0.48), wallMat);
+        shelter.position.set(-w * 0.14, h * 0.29 + 0.6, -w * 0.12);
+        grp.add(shelter);
+
+        const sRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.52, h * 0.34, 4), roofMat);
+        sRoof.rotation.y = Math.PI / 4;
+        sRoof.position.set(-w * 0.14, h * 0.58 + h * 0.16 + 0.6, -w * 0.12);
+        grp.add(sRoof);
+
+        const paddockRail = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.35, w * 0.42), timberMat);
+        paddockRail.position.set(w * 0.06, 1.1, w * 0.25);
+        grp.add(paddockRail);
       } else {
-        const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.88), wallMat);
-        box.position.y = h * 0.5 + 0.4;
+        // Storage & Shipyard dockhouse with cargo crates and gabled roof
+        const box = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, h * 0.72, w * 0.78), wallMat);
+        box.position.set(0, h * 0.36 + 0.6, -0.5);
         grp.add(box);
 
         const pitched = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, h * 0.4, 4), roofMat);
         pitched.rotation.y = Math.PI / 4;
-        pitched.position.y = h + h * 0.19 + 0.4;
+        pitched.position.set(0, h * 0.72 + h * 0.19 + 0.6, -0.5);
         grp.add(pitched);
+
+        const crateProp = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 1.7), timberMat);
+        crateProp.position.set(w * 0.34, 1.4, w * 0.34);
+        grp.add(crateProp);
+      }
+
+      if (buildPct < 100) {
+        // Stage 2: Scaffold beams around partially finished construction
+        for (const sx of [-w * 0.48, w * 0.48]) {
+          const scaffoldPost = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, h * 1.05, 5), timberMat);
+          scaffoldPost.position.set(sx, h * 0.52 + 0.5, w * 0.42);
+          grp.add(scaffoldPost);
+        }
       }
 
       return grp;
@@ -2535,6 +2675,14 @@
       checkAutoRefreshQuestsIfAllDone();
     }
 
+    function getQuestRemainingSummary() {
+      const active = state.quests.filter(q => !q.claimed);
+      if (active.length === 0) return "Barcha topshiriqlar bajarildi!";
+      const first = active[0];
+      const rem = Math.max(0, first.target - first.progress);
+      return `${first.title}: qoldi ${rem} (${first.progress}/${first.target})`;
+    }
+
     function checkAutoRefreshQuestsIfAllDone() {
       if (!Array.isArray(state.quests) || state.quests.length === 0) return;
       const allClaimed = state.quests.every(q => q.claimed);
@@ -2681,100 +2829,99 @@
           dirZ * spd,
           true,
           dmg
-        );
-        sfx.shoot();
+    function spawnProjectile(x, y, z, vx, vyOrVz, fromPlayerOrVz, dmgOrFromPlayer, maybeDmg) {
+      let vz = 0;
+      let fromPlayer = true;
+      let dmg = 20;
+      if (typeof maybeDmg === "number") {
+        vz = vyOrVz;
+        fromPlayer = Boolean(fromPlayerOrVz);
+        dmg = maybeDmg;
       } else {
-        const stg = getShipStageObj();
-        let dirX = Math.sin(state.ship.yaw);
-        let dirZ = Math.cos(state.ship.yaw);
-        if (targetX !== null && targetZ !== null) {
-          const dx = targetX - state.ship.x;
-          const dz = targetZ - state.ship.z;
-          const len = Math.hypot(dx, dz) || 1;
-          dirX = dx / len;
-          dirZ = dz / len;
-        }
-        const dmg = Math.round((stg.cannonDmg + state.weapons.cannon * 9 + (state.cabinUpgrades.armory || 1) * 8 + petBonus) * leader.atkMult);
-        const spd = 88;
-        spawnProjectile(
-          state.ship.x + dirX * 6.0,
-          2.8,
-          state.ship.z + dirZ * 6.0,
-          dirX * spd,
-          dirZ * spd,
-          true,
-          dmg
-        );
-        sfx.shoot();
+        vz = vyOrVz;
+        fromPlayer = Boolean(fromPlayerOrVz);
+        dmg = typeof dmgOrFromPlayer === "number" ? dmgOrFromPlayer : 20;
       }
+
+      while (projectiles.length >= MAX_PROJECTILES) {
+        const old = projectiles.shift();
+        if (useWebGL && old && old.mesh) worldGroup.remove(old.mesh);
+      }
+
+      let mesh = null;
+      if (useWebGL) {
+        mesh = new THREE.Mesh(SHARED_GEO.proj, fromPlayer ? SHARED_MAT.projPlayer : SHARED_MAT.projEnemy);
+        mesh.position.set(x, y, z);
+        worldGroup.add(mesh);
+      }
+
+      projectiles.push({
+        x,
+        y,
+        z,
+        vx,
+        vz,
+        fromPlayer,
+        dmg,
+        life: 1.8,
+        mesh
+      });
     }
 
-    function performTameAction() {
-      if (!state.started) return;
-      if (!state.onFoot) {
-        showToast("🐾 Uy Hayvonini bo'ysundirish uchun avval orol qirg'og'iga tushing!");
-        return;
-      }
-      const px = state.playerFoot.x;
-      const pz = state.playerFoot.z;
-      let nearest = null;
-      let bestDist = 48;
-      for (const wa of wildAmikins) {
-        const d = Math.hypot(px - wa.x, pz - wa.z);
-        if (d < bestDist) {
-          bestDist = d;
-          nearest = wa;
+    function spawnBurstParticles(x, y, z, hexColor, count = 6) {
+      const mat = getParticleMat(hexColor);
+      for (let i = 0; i < count; i++) {
+        while (particles.length >= MAX_PARTICLES) {
+          const old = particles.shift();
+          if (useWebGL && old && old.mesh) worldGroup.remove(old.mesh);
         }
+        const ang = (i / count) * Math.PI * 2 + Math.random() * 0.5;
+        const spd = 8 + Math.random() * 14;
+        let mesh = null;
+        if (useWebGL) {
+          mesh = new THREE.Mesh(SHARED_GEO.particle, mat);
+          mesh.position.set(x, y, z);
+          worldGroup.add(mesh);
+        }
+        particles.push({
+          x,
+          y,
+          z,
+          vx: Math.cos(ang) * spd,
+          vy: 6 + Math.random() * 9,
+          vz: Math.sin(ang) * spd,
+          life: 0.55 + Math.random() * 0.25,
+          mesh
+        });
       }
-      if (!nearest) {
-        showToast("🔍 Yaqin atrofda yovvoyi Uy Hayvoni topilmadi.");
-        return;
-      }
-
-      const ratio = nearest.hp / nearest.maxHp;
-      if (ratio > 0.4) {
-        sfx.tameTry();
-        showToast(`⚠️ ${AMIKIN_CATALOG[nearest.catalogId].name} hali kuchli (${Math.round(ratio * 100)}% HP)! Avval OTISH bilan 40% yoki undan kam HP ga tushiring.`);
-        return;
-      }
-
-      sfx.tameSuccess();
-      spawnBurstParticles(nearest.x, 4.2, nearest.z, 0x38bdf8, 10);
-      const spec = AMIKIN_CATALOG[nearest.catalogId];
-      state.ownedAmikins.push({
-        catalogId: nearest.catalogId,
-        level: 1,
-        xp: 0,
-        hp: spec.baseHp,
-        maxHp: spec.baseHp
-      });
-      state.activeAmikin = state.ownedAmikins.length - 1;
-      rebuildActiveAmikinMesh();
-      recordQuestProgress("rescueOrTame", 1);
-
-      if (useWebGL && nearest.mesh) worldGroup.remove(nearest.mesh);
-      const idx = wildAmikins.indexOf(nearest);
-      if (idx >= 0) wildAmikins.splice(idx, 1);
-
-      saveProgress();
-      updateHUD();
-      showToast(`🎉 ${spec.name} qo'lga o'rgatildi va sodiq Uy Hayvoningizga aylandi!`);
     }
 
     function findNearbyBaseBuilding() {
-      if (!state.onFoot || !baseIsland) return null;
+      if (!state.onFoot) return null;
       const px = state.playerFoot.x;
       const pz = state.playerFoot.z;
       let best = null;
-      let bestD = 30;
+      let bestScore = Infinity;
+
+      const targetIsland = baseIsland || isPointOnIsland(px, pz);
+      if (!targetIsland) return null;
+
       for (const key of Object.keys(BUILDING_DEFS)) {
         const bd = BUILDING_DEFS[key];
-        const bx = baseIsland.x + bd.x;
-        const bz = baseIsland.z + bd.z;
-        const d = Math.hypot(px - bx, pz - bz);
-        if (d < bestD) {
-          bestD = d;
-          best = bd;
+        const bx = targetIsland.x + bd.x;
+        const bz = targetIsland.z + bd.z;
+        const centerDist = Math.hypot(px - bx, pz - bz);
+
+        // Account for building footprint radius and entrance threshold so approaching any house/building triggers reliably
+        const footprintRadius = Math.max(bd.baseW || 10, bd.baseH || 10) * 0.65;
+        const edgeDist = Math.max(0, centerDist - footprintRadius);
+        const interactRadius = footprintRadius + 30;
+
+        if (centerDist <= interactRadius + 24 || edgeDist <= 34) {
+          if (edgeDist < bestScore) {
+            bestScore = edgeDist;
+            best = bd;
+          }
         }
       }
       return best;
@@ -2785,6 +2932,7 @@
       if (state.onFoot) {
         const bDef = findNearbyBaseBuilding();
         if (bDef) {
+          nearbyBuildingDef = bDef;
           openBuildingMenu(bDef.key);
           return;
         }
@@ -2847,6 +2995,8 @@
       let crystalMined = 0;
       let goldLooted = 0;
       let actionsCount = 0;
+      let woodChopHits = 0;
+      let stoneMineHits = 0;
 
       if (!state.onFoot) {
         rescueNearbySurvivorBoats(85);
@@ -2857,7 +3007,7 @@
         const pz = state.playerFoot.z;
         for (const rn of resourceNodes) {
           if (rn.cooldown > 0) continue;
-          if (Math.hypot(px - rn.x, pz - rn.z) <= 38) {
+          if (Math.hypot(px - rn.x, pz - rn.z) <= 40) {
             rn.cooldown = 8;
             if (useWebGL && rn.mesh) rn.mesh.visible = false;
             actionsCount += 1;
@@ -2865,16 +3015,19 @@
               const amt = Math.round((26 + state.weapons.sword * 3) * mult);
               state.resources.wood += amt;
               woodCut += amt;
+              woodChopHits += 1;
               spawnBurstParticles(rn.x, 5.2, rn.z, 0x22c55e, 6);
             } else if (rn.kind === "crystal") {
               const amt = Math.max(7, Math.round(10 * mult));
               state.resources.crystal += amt;
               crystalMined += amt;
+              stoneMineHits += 1;
               spawnBurstParticles(rn.x, 4.2, rn.z, 0x38bdf8, 6);
             } else {
               const amt = Math.round((24 + state.weapons.bow * 3) * mult);
               state.resources.stone += amt;
               stoneMined += amt;
+              stoneMineHits += 1;
               spawnBurstParticles(rn.x, 4.0, rn.z, 0x94a3b8, 6);
             }
           }
@@ -2896,6 +3049,8 @@
             woodCut += wAmt;
             stoneMined += sAmt;
             goldLooted += gAmt;
+            woodChopHits += 1;
+            stoneMineHits += 1;
             actionsCount += 1;
             spawnSeaCrate();
           }
@@ -2904,7 +3059,8 @@
 
       if (actionsCount > 0) {
         sfx.gather();
-        recordQuestProgress("gatherActions", actionsCount);
+        if (woodChopHits > 0) recordQuestProgress("woodChops", woodChopHits);
+        if (stoneMineHits > 0) recordQuestProgress("stoneMines", stoneMineHits);
         refreshBaseBuildingsAndPopulation();
         saveProgress();
         updateHUD();
@@ -2913,7 +3069,8 @@
         if (stoneMined > 0) parts.push(`+${stoneMined}🪨 maydalandi`);
         if (crystalMined > 0) parts.push(`+${crystalMined}💎`);
         if (goldLooted > 0) parts.push(`+${goldLooted}🪙`);
-        showToast(`🪓 ${parts.join(", ")}!`);
+        const remNote = getQuestRemainingSummary();
+        showToast(`🪓 ${parts.join(", ")} • ${remNote}`);
       } else if (state.onFoot) {
         showToast("🔍 Daraxt yoki tosh yoniga yaqin boring va Q bosing!");
       }
@@ -3065,7 +3222,90 @@
     document.getElementById("btn-act-shipup").addEventListener("click", () => upgradeShipStageAction());
 
     document.getElementById("proximity-sensor").addEventListener("click", () => {
-      if (nearbyBuildingDef) openBuildingMenu(nearbyBuildingDef.key);
+      if (!state.started) return;
+      const bDef = nearbyBuildingDef || findNearbyBaseBuilding();
+      if (bDef) {
+        openBuildingMenu(bDef.key);
+      } else {
+        handleInteractKeyOrSensor();
+      }
+    });
+
+    function isInteractKeyEvent(e) {
+      const code = e.code || "";
+      const key = (e.key || "").toLowerCase();
+      return code === "KeyE" || code === "KeyG" || key === "e" || key === "е";
+    }
+
+    function isLeftKeyEvent(e) {
+      const code = e.code || "";
+      const key = (e.key || "").toLowerCase();
+      return code === "KeyA" || code === "ArrowLeft" || key === "a" || key === "а" || key === "arrowleft";
+    }
+
+    function isRightKeyEvent(e) {
+      const code = e.code || "";
+      const key = (e.key || "").toLowerCase();
+      return code === "KeyD" || code === "ArrowRight" || key === "d" || key === "в" || key === "arrowright";
+    }
+
+    window.addEventListener("keydown", e => {
+      const code = e.code || "";
+      const key = (e.key || "").toLowerCase();
+      input.keys[code] = true;
+      if (key) input.keys[key] = true;
+
+      if (!state.started) return;
+
+      if (isInteractKeyEvent(e)) {
+        e.preventDefault();
+        // If another modal is open, close it first so E reliably opens nearby building or triggers interaction
+        if (!buildingModal.classList.contains("hidden")) {
+          buildingModal.classList.add("hidden");
+          return;
+        }
+        if (!manageModal.classList.contains("hidden")) manageModal.classList.add("hidden");
+        if (!questsModal.classList.contains("hidden")) questsModal.classList.add("hidden");
+        if (!amikinModal.classList.contains("hidden")) amikinModal.classList.add("hidden");
+        if (!worldMapModal.classList.contains("hidden")) worldMapModal.classList.add("hidden");
+        if (!cabinModal.classList.contains("hidden")) {
+          state.inCabin = null;
+          cabinModal.classList.add("hidden");
+        }
+        handleInteractKeyOrSensor();
+        return;
+      }
+
+      if (code === "Space") {
+        e.preventDefault();
+        performShootAction();
+      } else if (code === "KeyF" || key === "f" || key === "а") {
+        // Keep F for taming
+      }
+      if (code === "KeyF" || key === "f") {
+        performTameAction();
+      } else if (code === "KeyQ" || key === "q" || key === "й") {
+        gatherNearbyResources();
+      } else if (code === "KeyC" || key === "c" || key === "с") {
+        enterCabinRoom("captain");
+      } else if (code === "KeyK" || key === "k" || key === "л") {
+        upgradeShipStageAction();
+      } else if (code === "Digit1" || code === "Digit2" || code === "Digit3") {
+        if (state.ownedAmikins.length > 0) {
+          state.activeAmikin = (state.activeAmikin + 1) % state.ownedAmikins.length;
+          rebuildActiveAmikinMesh();
+          updateHUD();
+          const pet = state.ownedAmikins[state.activeAmikin];
+          showToast(`🐾 Faol Uy Hayvoni: ${AMIKIN_CATALOG[pet.catalogId].name} (Lv.${pet.level})`);
+        }
+      }
+    });
+
+    window.addEventListener("keyup", e => {
+      const code = e.code || "";
+      const key = (e.key || "").toLowerCase();
+      input.keys[code] = false;
+      if (key) input.keys[key] = false;
     });
 
     window.addEventListener("keydown", e => {
@@ -3266,20 +3506,21 @@
       grid.innerHTML = "";
 
       for (const q of state.quests) {
+        const remaining = Math.max(0, q.target - q.progress);
         const pct = Math.min(100, Math.round((q.progress / q.target) * 100));
-        const canClaim = !q.claimed && q.progress >= q.target;
+        const canClaim = !q.claimed && remaining === 0;
         const card = document.createElement("div");
         card.className = "stat-box";
         card.innerHTML = `
           <div style="font-weight:700; font-size:12px; color:#fbbf24;">${q.title}</div>
           <div style="font-size:10.5px; color:#cbd5e1; margin:3px 0;">${q.desc}</div>
-          <div style="font-size:10.5px; color:#94a3b8;">Jarayon: ${q.progress}/${q.target}</div>
+          <div style="font-size:11px; font-weight:600; color:#a7f3d0;">Qoldi: ${remaining} ta (${q.progress}/${q.target})</div>
           <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
           <div style="font-size:10px; color:#fde68a; margin-top:6px;">
             Mukofot: +${q.rewardBlueprints}📐 chizma, +${q.rewardWood}🪵 +${q.rewardStone}🪨 +${q.rewardGold}🪙
           </div>
           <button class="btn-pill" type="button" style="margin-top:6px;" ${canClaim ? "" : "disabled"}>
-            ${q.claimed ? "✅ Olingan" : canClaim ? "🎁 Mukofotni Olish" : "⏳ Jarayonda"}
+            ${q.claimed ? "✅ Olingan" : canClaim ? "🎁 Mukofotni Olish" : `⏳ Qoldi: ${remaining}`}
           </button>
         `;
         const btn = card.querySelector("button");
@@ -3901,7 +4142,7 @@
 
       const autoEl = document.getElementById("hud-auto-status");
       if (autoEl) {
-        autoEl.textContent = `${getSettlementStageLabel()} • Qo'shin Otryadi: ${state.troopCount} • Chizmalar: ${state.blueprints}📐`;
+        autoEl.textContent = `${getSettlementStageLabel()} • Qo'shin: ${state.troopCount} • ${getQuestRemainingSummary()}`;
       }
 
       const sensorEl = document.getElementById("proximity-sensor");
@@ -3979,23 +4220,18 @@
           updateHUD();
         }
 
-        state.timers.troopGrowth -= dt * workMult;
-        if (state.timers.troopGrowth <= 0) {
-          state.timers.troopGrowth = 5.2;
-          const troopGain = 1 + Math.floor((state.baseBuildings.barracks || 1) / 3);
-          state.troopCount += troopGain;
-          refreshBaseBuildingsAndPopulation();
-          updateHUD();
-        }
-      }
-
-      // Read combined movement & rotation inputs (A = left, D = right, W = forward, S = backward)
+      // Read combined movement & rotation inputs (A / ArrowLeft = viewer left, D / ArrowRight = viewer right)
       let mx = input.moveX;
       let my = input.moveY;
-      if (input.keys["KeyA"] || input.keys["ArrowLeft"] || input.dpad.left) mx -= 1;
-      if (input.keys["KeyD"] || input.keys["ArrowRight"] || input.dpad.right) mx += 1;
-      if (input.keys["KeyW"] || input.keys["ArrowUp"] || input.dpad.up) my -= 1;
-      if (input.keys["KeyS"] || input.keys["ArrowDown"] || input.dpad.down) my += 1;
+      const leftPressed = Boolean(input.keys["KeyA"] || input.keys["ArrowLeft"] || input.keys["a"] || input.keys["а"] || input.dpad.left);
+      const rightPressed = Boolean(input.keys["KeyD"] || input.keys["ArrowRight"] || input.keys["d"] || input.keys["в"] || input.dpad.right);
+      const upPressed = Boolean(input.keys["KeyW"] || input.keys["ArrowUp"] || input.keys["w"] || input.keys["ц"] || input.dpad.up);
+      const downPressed = Boolean(input.keys["KeyS"] || input.keys["ArrowDown"] || input.keys["s"] || input.keys["ы"] || input.dpad.down);
+
+      if (leftPressed) mx -= 1;
+      if (rightPressed) mx += 1;
+      if (upPressed) my -= 1;
+      if (downPressed) my += 1;
 
       let rot = 0;
       if (input.keys["KeyZ"] || input.dpad.rotL) rot += 1;
@@ -4015,15 +4251,19 @@
           const walkSpeed = 29 + state.weapons.sword * 0.9;
           if (mLen > 0.05) {
             isPlayerMoving = true;
+            // Camera sits behind player along (-sin(yaw), +cos(yaw)) looking toward (+sin(yaw), +cos(yaw)).
+            // Viewer's forward on ground XZ is (sin(yaw), cos(yaw)), and viewer's right is (cos(yaw), -sin(yaw)).
             const camYaw = state.camera.yaw;
             const forwardX = Math.sin(camYaw);
             const forwardZ = Math.cos(camYaw);
             const rightX = Math.cos(camYaw);
             const rightZ = -Math.sin(camYaw);
 
-            // mx < 0 (A) moves along -rightX/-rightZ (left); mx > 0 (D) moves along +rightX/+rightZ (right)
-            const moveXWorld = rightX * mx - forwardX * my;
-            const moveZWorld = rightZ * mx - forwardZ * my;
+            const forwardInput = -my; // W / ArrowUp => +1 forward
+            const rightInput = mx;    // D / ArrowRight => +1 viewer right; A / ArrowLeft => -1 viewer left
+
+            const moveXWorld = rightX * rightInput + forwardX * forwardInput;
+            const moveZWorld = rightZ * rightInput + forwardZ * forwardInput;
             const nextX = state.playerFoot.x + moveXWorld * walkSpeed * dt;
             const nextZ = state.playerFoot.z + moveZWorld * walkSpeed * dt;
 
@@ -4038,7 +4278,8 @@
           const leader = getActiveLeaderObj();
           const maxSpd = stg.speed * leader.speedMult;
 
-          // A (mx < 0) turns ship left (+yaw); D (mx > 0) turns ship right (-yaw)
+          // Ship bow points along (+sin(yaw), +cos(yaw)); viewer right is (+cos(yaw), -sin(yaw)).
+          // Rotating ship toward viewer's right decreases yaw (-), and toward viewer's left increases yaw (+).
           if (Math.abs(mx) > 0.05) {
             state.ship.yaw -= mx * stg.turnRate * dt;
           }
@@ -4336,7 +4577,7 @@
                   const capTroop = 1;
                   state.population += capPop;
                   state.troopCount += capTroop;
-                  recordQuestProgress("kills", 1);
+                  recordQuestProgress("combatOrRescue", 1);
                   refreshBaseBuildingsAndPopulation();
                   grantXp(40);
                   saveProgress();
@@ -4366,7 +4607,7 @@
                   const capTroop = 2;
                   state.population += capPop;
                   state.troopCount += capTroop;
-                  recordQuestProgress("kills", 1);
+                  recordQuestProgress("combatOrRescue", 1);
                   refreshBaseBuildingsAndPopulation();
                   grantXp(55);
                   spawnEnemyShip();
@@ -4394,7 +4635,7 @@
               state.resources.crystal += 25;
               state.population += 6;
               state.troopCount += 4;
-              recordQuestProgress("kills", 1);
+              recordQuestProgress("combatOrRescue", 1);
               refreshBaseBuildingsAndPopulation();
               grantXp(130);
               saveProgress();
@@ -4538,6 +4779,7 @@
       uiAccum += dt;
       if (uiAccum >= 0.25) {
         uiAccum = 0;
+        updateHUD();
         drawMinimap();
         if (!worldMapModal.classList.contains("hidden")) {
           drawFullWorldMap();
