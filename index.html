@@ -192,20 +192,38 @@
 
     #minimap-wrap {
       pointer-events: auto;
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
-      background: rgba(4, 15, 28, 0.9);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      background: rgba(4, 15, 28, 0.92);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
       position: relative;
+      cursor: pointer;
     }
 
     #minimap-canvas {
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    #proximity-sensor {
+      pointer-events: auto;
+      align-self: center;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #fbbf24;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef08a;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
     }
 
     #boss-banner {
@@ -253,10 +271,10 @@
     #joystick-zone {
       pointer-events: auto;
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.55);
       border: 1.5px solid rgba(148, 163, 184, 0.35);
       touch-action: none;
       flex-shrink: 0;
@@ -266,10 +284,10 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 38px;
-      height: 38px;
-      margin-left: -19px;
-      margin-top: -19px;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      margin-top: -18px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #fde68a, #d97706);
       border: 2px solid rgba(255, 255, 255, 0.65);
@@ -282,66 +300,75 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 5px;
+      gap: 6px;
     }
 
+    /* Compact circular SVG icon buttons at bottom-right */
     #action-grid {
       display: grid;
-      grid-template-columns: repeat(3, auto);
-      gap: 4px;
+      grid-template-columns: repeat(3, 38px);
+      gap: 6px;
     }
 
-    .action-btn {
-      background: rgba(15, 23, 42, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.35);
+    .circle-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.96), rgba(9, 16, 30, 0.92));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
       color: #f8fafc;
-      border-radius: 9px;
-      padding: 5px 7px;
-      font-size: 9.5px;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
-      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 0;
     }
 
-    .action-btn:active {
-      transform: scale(0.93);
+    .circle-icon-btn:hover {
+      border-color: #fbbf24;
+      box-shadow: 0 8px 18px rgba(251, 191, 36, 0.25);
     }
 
-    .action-btn.fire {
-      border-color: rgba(248, 113, 113, 0.65);
-      background: rgba(127, 29, 29, 0.62);
+    .circle-icon-btn:active {
+      transform: scale(0.9);
     }
 
-    .action-btn.tame {
-      border-color: rgba(56, 189, 248, 0.65);
-      background: rgba(12, 74, 110, 0.65);
+    .circle-icon-btn.fire {
+      border-color: rgba(248, 113, 113, 0.75);
+      background: radial-gradient(circle at 30% 25%, rgba(153, 27, 27, 0.92), rgba(69, 10, 10, 0.92));
     }
 
-    .action-btn.gather {
-      border-color: rgba(74, 222, 128, 0.65);
-      background: rgba(20, 83, 45, 0.62);
+    .circle-icon-btn.tame {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: radial-gradient(circle at 30% 25%, rgba(3, 105, 161, 0.92), rgba(12, 74, 110, 0.92));
     }
 
-    .action-btn.embark {
-      border-color: rgba(251, 191, 36, 0.75);
-      background: rgba(120, 53, 15, 0.65);
+    .circle-icon-btn.gather {
+      border-color: rgba(74, 222, 128, 0.75);
+      background: radial-gradient(circle at 30% 25%, rgba(21, 128, 61, 0.92), rgba(20, 83, 45, 0.92));
     }
 
-    .action-btn.cabin {
-      border-color: rgba(192, 132, 252, 0.7);
-      background: rgba(88, 28, 135, 0.65);
+    .circle-icon-btn.embark {
+      border-color: rgba(251, 191, 36, 0.85);
+      background: radial-gradient(circle at 30% 25%, rgba(180, 83, 9, 0.92), rgba(120, 53, 15, 0.92));
     }
 
-    .action-btn.base {
-      border-color: rgba(45, 212, 191, 0.7);
-      background: rgba(19, 78, 74, 0.65);
+    .circle-icon-btn.cabin {
+      border-color: rgba(192, 132, 252, 0.8);
+      background: radial-gradient(circle at 30% 25%, rgba(126, 34, 206, 0.92), rgba(59, 7, 100, 0.92));
+    }
+
+    .circle-icon-btn.shipup {
+      border-color: rgba(45, 212, 191, 0.8);
+      background: radial-gradient(circle at 30% 25%, rgba(15, 118, 110, 0.92), rgba(19, 78, 74, 0.92));
     }
 
     #dpad-zone {
       display: grid;
-      grid-template-columns: repeat(3, 28px);
-      grid-template-rows: repeat(2, 26px);
+      grid-template-columns: repeat(3, 26px);
+      grid-template-rows: repeat(2, 24px);
       gap: 3px;
     }
 
@@ -369,7 +396,7 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(2, 6, 14, 0.78);
+      background: rgba(2, 6, 14, 0.8);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -382,7 +409,7 @@
     }
 
     .modal-card {
-      width: min(680px, 96vw);
+      width: min(720px, 96vw);
       max-height: 88vh;
       overflow-y: auto;
       background: linear-gradient(165deg, rgba(15, 23, 42, 0.97), rgba(7, 13, 25, 0.98));
@@ -411,7 +438,7 @@
 
     .item-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -432,8 +459,8 @@
 
       <div id="hud-layer">
         <div id="top-bar">
-          <!-- Player, Ship/Foot Mode & Resources -->
-          <div class="hud-card" style="min-width: 205px; max-width: 340px;">
+          <!-- Player, Ship/Foot Mode, Population & Resources -->
+          <div class="hud-card" style="min-width: 215px; max-width: 360px;">
             <div class="hud-title">
               <span id="hud-mode-badge">🚶 O'ZBEKISTON BAZA (PIYODA)</span>
               <span style="color:#94a3b8;">•</span>
@@ -447,33 +474,40 @@
               <div class="bar-fill-xp" id="xp-bar-fill"></div>
             </div>
             <div class="res-strip">
-              <span class="res-chip">🪵 <span id="res-wood">150</span></span>
-              <span class="res-chip">🪨 <span id="res-stone">120</span></span>
-              <span class="res-chip">🪙 <span id="res-gold">190</span></span>
-              <span class="res-chip">💎 <span id="res-crystal">40</span></span>
+              <span class="res-chip">🪵 <span id="res-wood">220</span></span>
+              <span class="res-chip">🪨 <span id="res-stone">180</span></span>
+              <span class="res-chip">🪙 <span id="res-gold">260</span></span>
+              <span class="res-chip">💎 <span id="res-crystal">60</span></span>
+              <span class="res-chip">👥 <span id="res-pop">12</span></span>
               <span class="res-chip">⚔️ <span id="res-kills">0</span></span>
             </div>
             <div class="hud-sub" id="hud-auto-status" style="margin-top:4px; color:#a7f3d0;">
-              🏗️ Avto-Qurilish: Yoqilgan • Manzilgoh: Qishloq • Qo'shin: 3
+              🏗️ Avto-Qurilish: Tezlashtirilgan • Manzilgoh: Qishloq • Qo'shin: 4
             </div>
           </div>
 
-          <!-- Top Action Buttons & Mini-Map -->
+          <!-- Top Action Buttons & 1-Tap Mini-Map -->
           <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px;">
               <button class="btn-pill" id="btn-frame-toggle" type="button">🖥️ FULL</button>
-              <button class="btn-pill" id="btn-cabin-room" type="button">🚪 Kayuta</button>
+              <button class="btn-pill" id="btn-cabin-room" type="button">🚪 Kayuta (C)</button>
               <button class="btn-pill" id="btn-amikin-bag" type="button">🐾 Hayvonlar (<span id="amikin-count">1</span>)</button>
               <button class="btn-pill" id="btn-manage" type="button">🏰 Baza/Kema</button>
               <button class="btn-pill" id="btn-sound" type="button">🔊</button>
               <button class="btn-pill" id="btn-save-now" type="button">💾</button>
               <button class="btn-pill" id="btn-reset-save" type="button" title="Qayta boshlash">↺</button>
             </div>
-            <div id="minimap-wrap">
-              <canvas id="minimap-canvas" width="82" height="82"></canvas>
+            <div id="minimap-wrap" title="1 marta bosib To'liq Dunyo Xaritasini oching">
+              <canvas id="minimap-canvas" width="84" height="84"></canvas>
             </div>
           </div>
         </div>
+
+        <!-- Proximity Sensor Prompt for Buildings (E or Tap) -->
+        <button id="proximity-sensor" type="button">
+          <span>🏛️</span>
+          <span id="proximity-label">Bino Menyusi [E]</span>
+        </button>
 
         <!-- Boss HP Banner -->
         <div id="boss-banner">
@@ -487,20 +521,63 @@
 
         <div id="toast-msg"></div>
 
-        <!-- Bottom Controls: Joystick + Action Grid + D-Pad -->
+        <!-- Bottom Controls: Joystick + Compact Circular SVG Icon Buttons + D-Pad -->
         <div id="bottom-hud">
           <div id="joystick-zone" aria-label="Harakat Joystigi">
             <div id="joystick-knob"></div>
           </div>
 
           <div id="right-controls">
-            <div id="action-grid">
-              <button class="action-btn fire" id="btn-act-fire" type="button">🔥 OTISH</button>
-              <button class="action-btn tame" id="btn-act-tame" type="button">🕸️ BO'YSUNDIRISH</button>
-              <button class="action-btn gather" id="btn-act-gather" type="button">🪵 YIG'ISH</button>
-              <button class="action-btn embark" id="btn-act-embark" type="button">⛵ KEMAGA CHIQISH</button>
-              <button class="action-btn cabin" id="btn-act-cabin" type="button">🚪 KAYUTA</button>
-              <button class="action-btn base" id="btn-act-base" type="button">🏗️ AVTO-QURILISH</button>
+            <div id="action-grid" aria-label="Tezkor Doira Buyruqlar">
+              <!-- 1. Shoot / Attack -->
+              <button class="circle-icon-btn fire" id="btn-act-fire" type="button" title="Otish / Zarba (Space)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c2.5 3.5 5 6 5 10a5 5 0 1 1-10 0c0-2.5 1.5-4.5 3-6-.5 2 .5 3 2 2.5 0-2-.5-4.5 0-6.5z"/>
+                </svg>
+              </button>
+
+              <!-- 2. Tame Weakened Companion (<= 40% HP) -->
+              <button class="circle-icon-btn tame" id="btn-act-tame" type="button" title="Bo'ysundirish <=40% HP (F)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M5 12h14"/>
+                  <path d="M12 5v14"/>
+                </svg>
+              </button>
+
+              <!-- 3. Gather Resources / Rescue Boat -->
+              <button class="circle-icon-btn gather" id="btn-act-gather" type="button" title="Yig'ish / Qutqarish (R)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4.5l5 5"/>
+                  <path d="M3 21l9-9"/>
+                  <path d="M12 7l5 5"/>
+                </svg>
+              </button>
+
+              <!-- 4. Embark / Disembark Ship -->
+              <button class="circle-icon-btn embark" id="btn-act-embark" type="button" title="Kemaga Chiqish / Tushish (E/G)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 17l4 4h12l4-4H2z"/>
+                  <path d="M12 3v14"/>
+                  <path d="M12 4l7 8h-7"/>
+                </svg>
+              </button>
+
+              <!-- 5. Enter 3D Cabin Rooms -->
+              <button class="circle-icon-btn cabin" id="btn-act-cabin" type="button" title="Kema Kayutasi (C)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2"/>
+                  <circle cx="16" cy="12" r="1.3"/>
+                </svg>
+              </button>
+
+              <!-- 6. Upgrade Ship Stage (1..4) -->
+              <button class="circle-icon-btn shipup" id="btn-act-shipup" type="button" title="Kema Bosqichini Oshirish (K)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"/>
+                  <path d="M6 11l6-6 6 6"/>
+                </svg>
+              </button>
             </div>
 
             <div id="dpad-zone" aria-label="D-Pad">
@@ -519,22 +596,52 @@
 
   <!-- Start Screen Modal -->
   <div class="modal-backdrop" id="start-screen">
-    <div class="modal-card" style="max-width:490px; text-align:center;">
+    <div class="modal-card" style="max-width:520px; text-align:center;">
       <div style="font-size:32px; margin-bottom:4px;">🛡️🐾⛵</div>
       <h1 class="font-viking" style="margin:0 0 8px; font-size:21px; color:#fbbf24;">
         AMIKIN: VIKINGLAR DENGIZI 3D
       </h1>
       <p style="margin:0 0 10px; font-size:11.5px; color:#cbd5e1; line-height:1.45;">
-        <b>O'zbekiston siluetidagi Baza Oroli</b>da piyoda boshlang; resurs yig'ilgan sari barcha baza binolari, qurollar va qo'shinlar <b>avtomatik qurilib</b> manzilgohni <b>Qishloq &rarr; Shaharcha &rarr; Shahar</b>ga o'stiradi. Sohildan kemaga chiqib <b>Yaponiya, Italiya, Islandiya va Buyuk Britaniya</b> resurs orollariga suzing, kemada yoki piyoda resurs yig'ing, <b>aqlli dushman Vikinglar</b> bilan jang qiling va zaiflashgan (<b>&le;40% HP</b>) <b>Uy Hayvonlari</b>ni bo'ysundiring!
+        <b>O'zbekiston siluetidagi Baza Oroli</b>da keng yelkoli Viking sardor sifatida piyoda boshlang; barcha baza binolari, qurollar, <b>Aholi</b> va <b>Qo'shinlar</b> tezlashgan sur'atda rivojlanib, manzilgohni <b>Qishloq &rarr; Shaharcha &rarr; Shahar</b>ga o'stiradi. Sohildan kemaga chiqib <b>10 ta davlat silueti orollari</b> (Turkiya, Yaponiya, Italiya, Islandiya, Buyuk Britaniya, Qozog'iston, Braziliya, Avstraliya, Norvegiya) bo'ylab suzing, adashgan qayiqlardagi aholini qutqaring, dushmanlardan aholi/qo'shin oling va <b>&le;40% HP</b> gacha zaiflashtirilgan <b>Uy Hayvonlari</b>ni bo'ysundiring!
       </p>
       <div class="stat-box" style="text-align:left; font-size:10.5px; color:#cbd5e1;">
-        <div><b>🖱️ Sichqoncha:</b> Chap bosish = Otish/Nishon; surish/o'ng bosish = Kamera; g'ildirak = Zoom.</div>
-        <div style="margin-top:3px;"><b>⌨️ Klaviatura:</b> <code>WASD</code>/Strelkalar = Harakat, <code>Space</code> = Otish, <code>F</code> = Bo'ysundirish (&le;40% HP), <code>E</code>/<code>G</code> = Kemaga Chiqish/Tushish, <code>R</code> = Yig'ish, <code>C</code> = Kayuta, <code>Q</code>/<code>1-3</code> = Uy Hayvoni.</div>
-        <div style="margin-top:3px;"><b>📱 Sensor:</b> Chap joystik + o'ng D-pad va tezkor tugmalar.</div>
+        <div><b>🗺️ 1-Bosish Xarita:</b> Yuqoridagi mini-xaritani 1 marta bosing — barcha 10 davlat silueti, o'yinchi va dushman kemalar ko'rinadi.</div>
+        <div style="margin-top:3px;"><b>🏛️ Binolar Menyusi:</b> Bino yoniga borib <code>E</code> bosing yoki sensor tugmani tanlang.</div>
+        <div style="margin-top:3px;"><b>⌨️ Klaviatura:</b> <code>WASD</code>/Strelka = Harakat, <code>Space</code> = Otish, <code>F</code> = Bo'ysundirish (&le;40% HP), <code>E</code>/<code>G</code> = Kema/Bino, <code>R</code> = Yig'ish/Qutqarish, <code>C</code> = Kayuta, <code>K</code> = Kema bosqichi.</div>
       </div>
       <button class="btn-pill" id="btn-start-game" type="button" style="width:100%; justify-content:center; padding:10px; font-size:13px; margin-top:10px;">
         SARGUZASHTNI BOSHLASH ⚔️
       </button>
+    </div>
+  </div>
+
+  <!-- 1-Tap Full World Map Modal -->
+  <div class="modal-backdrop hidden" id="world-map-modal">
+    <div class="modal-card" style="max-width:780px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2 class="font-viking" style="margin:0; font-size:16px; color:#fbbf24;">
+          🗺️ TO'LIQ DUNYO XARITASI (10 DAVLAT SILUETI &amp; DUSHMAN KEMALAR)
+        </h2>
+        <button class="btn-pill" id="btn-close-world-map" type="button">✕ Yopish</button>
+      </div>
+      <canvas id="full-map-canvas" width="720" height="440" style="width:100%; height:auto; max-height:66vh; margin-top:10px; border-radius:12px; border:1px solid rgba(251,191,36,0.4); background:#051629; cursor:pointer;"></canvas>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:8px; font-size:11px; color:#cbd5e1;">
+        <div>🟡 O'zbekiston Baza Oroli • 🟢 Resurs/Jang Orollari • 🔴 Dushman Viking Kemalar • 🛶 Adashgan Qayiqlar • 🔵 Siz</div>
+        <div id="full-map-summary">Dunyo radiusi: 7200 • Orollar: 10 ta</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Building Dedicated Interior Menu Modal -->
+  <div class="modal-backdrop hidden" id="building-modal">
+    <div class="modal-card" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2 class="font-viking" id="building-modal-title" style="margin:0; font-size:16px; color:#fbbf24;">
+          🏛️ BINO MENYUSI
+        </h2>
+        <button class="btn-pill" id="btn-close-building" type="button">✕ Yopish</button>
+      </div>
+      <div id="building-modal-body" style="margin-top:10px;"></div>
     </div>
   </div>
 
@@ -568,13 +675,13 @@
         <button class="btn-pill" id="btn-close-amikin" type="button">✕ Yopish</button>
       </div>
       <p style="margin:6px 0 0; font-size:11px; color:#94a3b8;">
-        Avval yovvoyi hayvonni <b>OTISH</b> bilan zaiflashtiring (<b>HP &le; 40%</b>), so'ng <b>BO'YSUNDIRISH</b> (<code>F</code>) orqali sodiq Uy Hayvoni sifatida qo'lga o'rgating.
+        Avval yovvoyi hayvonni (Tulki, Bo'ri, Burgut, Ayiq, Qoplon) <b>OTISH</b> bilan zaiflashtiring (<b>HP &le; 40%</b>), so'ng <b>BO'YSUNDIRISH</b> (<code>F</code>) orqali sodiq Uy Hayvoni sifatida qo'lga o'rgating.
       </p>
       <div id="amikin-list-content" class="item-grid"></div>
     </div>
   </div>
 
-  <!-- Sea of Conquest Style Enterable 3D Cabin Rooms Modal -->
+  <!-- Enterable 3D Ship Cabin Rooms Modal -->
   <div class="modal-backdrop hidden" id="cabin-modal">
     <div class="modal-card" style="max-width:740px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -586,9 +693,9 @@
 
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
         <button class="tab-btn cabin-tab active" data-room="captain" type="button">🧭 Kapitan Kayutasi</button>
-        <button class="tab-btn cabin-tab" data-room="armory" type="button">💣 Qurol Xonasi</button>
-        <button class="tab-btn cabin-tab" data-room="amikin" type="button">🐾 Uy Hayvoni Xonasi</button>
-        <button class="tab-btn cabin-tab" data-room="cargo" type="button">📦 Ombor Xonasi</button>
+        <button class="tab-btn cabin-tab" data-room="armory" type="button">💣 Qurol Kayutasi</button>
+        <button class="tab-btn cabin-tab" data-room="amikin" type="button">🐾 Uy Hayvonlari Kayutasi</button>
+        <button class="tab-btn cabin-tab" data-room="cargo" type="button">📦 Ombor Kayutasi</button>
       </div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-top:10px; align-items:center;">
@@ -602,109 +709,201 @@
     "use strict";
 
     // =========================================================================
-    // 1. CONSTANTS, CATALOGS & STATE INITIALIZATION
+    // 1. CONSTANTS, CATALOGS & STATE INITIALIZATION (WORLD_RADIUS = 7200)
     // =========================================================================
-    const SAVE_KEY = "amikin_vikinglar_dengizi_3d_v5";
-    const WORLD_RADIUS = 3800; // 10x scaled sea world
+    const SAVE_KEY = "amikin_vikinglar_dengizi_3d_v6";
+    const WORLD_RADIUS = 7200;
     const MAX_PROJECTILES = 36;
-    const MAX_PARTICLES = 48;
-    const MAX_SEA_CRATES = 18;
+    const MAX_PARTICLES = 44;
+    const MAX_SEA_CRATES = 22;
+    const MAX_SURVIVOR_BOATS = 12;
 
     const AMIKIN_CATALOG = {
       ignis_fox: {
         id: "ignis_fox",
-        name: "Olovdum Tulki",
+        name: "Ignis Tulki",
         element: "Olov",
         color: "#f97316",
         skill: "Oloviy Uchqun",
-        baseAtk: 18,
-        baseHp: 110
+        baseAtk: 20,
+        baseHp: 115
       },
       glacius_wolf: {
         id: "glacius_wolf",
-        name: "Sovuqpanja Bo'ri",
+        name: "Glacius Bo'ri",
         element: "Muz",
         color: "#38bdf8",
         skill: "Muzli Zarba",
-        baseAtk: 21,
-        baseHp: 135
+        baseAtk: 23,
+        baseHp: 140
       },
       voltaris_eagle: {
         id: "voltaris_eagle",
-        name: "Chaqmoqpanja Burgut",
+        name: "Voltaris Burgut",
         element: "Chaqmoq",
         color: "#facc15",
         skill: "Chaqmoq Shiddati",
-        baseAtk: 24,
-        baseHp: 105
+        baseAtk: 26,
+        baseHp: 110
       },
       terra_bear: {
         id: "terra_bear",
-        name: "Tog'qalqon Ayiq",
+        name: "Terra Ayiq",
         element: "Yer",
         color: "#a16207",
         skill: "Qoya Qalqoni",
-        baseAtk: 23,
-        baseHp: 165
+        baseAtk: 25,
+        baseHp: 175
+      },
+      tempest_panther: {
+        id: "tempest_panther",
+        name: "Tempest Qoplon",
+        element: "Bo'ron",
+        color: "#a855f7",
+        skill: "Shiddatli Sakrash",
+        baseAtk: 27,
+        baseHp: 130
+      }
+    };
+
+    const BUILDING_DEFS = {
+      hall: {
+        key: "hall",
+        name: "Bosh Qal'a",
+        icon: "🏰",
+        x: 0,
+        z: -24,
+        color: 0xb45309,
+        baseW: 16,
+        baseH: 13,
+        desc: "Manzilgoh markazi (Qishloq -> Shaharcha -> Shahar), tezlashgan ish va umumiy boshqaruv."
+      },
+      nest: {
+        key: "nest",
+        name: "Uy Hayvonlari Uyasi",
+        icon: "🐾",
+        x: -44,
+        z: 32,
+        color: 0x059669,
+        baseW: 11,
+        baseH: 8.5,
+        desc: "Qo'lga o'rgatilgan Tulki, Bo'ri, Burgut, Ayiq va Qoplon hamrohlarini boshqarish va davolash."
+      },
+      storage: {
+        key: "storage",
+        name: "Omborxona",
+        icon: "📦",
+        x: 44,
+        z: 32,
+        color: 0x7c3aed,
+        baseW: 11.5,
+        baseH: 9,
+        desc: "Yog'och, tosh, ma'dan, oltin va o'ljalar ombori, sig'im va yig'im tezligi."
+      },
+      weapons: {
+        key: "weapons",
+        name: "Qurol Ustaxonasi",
+        icon: "⚔️",
+        x: -42,
+        z: -12,
+        color: 0xdc2626,
+        baseW: 11,
+        baseH: 9.5,
+        desc: "Piyoda qurollar, qalqon va kema to'plarini yasash hamda zarba kuchini oshirish."
+      },
+      barracks: {
+        key: "barracks",
+        name: "Qo'shin Kazarmasi",
+        icon: "🛡️",
+        x: 42,
+        z: -12,
+        color: 0x2563eb,
+        baseW: 12,
+        baseH: 9.5,
+        desc: "Avtomatik ko'payadigan va yollanadigan Viking qo'shinlari hamda jangovar kuch."
+      },
+      tower: {
+        key: "tower",
+        name: "Himoya Minorasi",
+        icon: "🗼",
+        x: 0,
+        z: -62,
+        color: 0x475569,
+        baseW: 7.5,
+        baseH: 17,
+        desc: "Baza mudofaasi, tezlashgan resurs/ish oqimi va qo'riqchi kuchi."
+      },
+      houses: {
+        key: "houses",
+        name: "Aholi Uylari",
+        icon: "🏡",
+        x: -78,
+        z: 10,
+        color: 0xd97706,
+        baseW: 10.5,
+        baseH: 7.5,
+        desc: "Aholi sonining avtomatik o'sishi, qayiqlardan qutqarilgan aholi va tezlashgan ish sur'ati."
       }
     };
 
     const VIKING_LEADERS = [
-      { id: "ragnar", name: "Ragnar Temirpanja", role: "Sardor", bonus: "+15% Kema Tezligi", atkMult: 1.1, speedMult: 1.15, unlocked: true, costGold: 0 },
-      { id: "astrid", name: "Astrid Qalqondor", role: "Jangchi", bonus: "+22% Zarba & +20% Qo'shin", atkMult: 1.22, speedMult: 1.05, unlocked: false, costGold: 160 },
-      { id: "bjorn", name: "Bjorn Oltinsoch", role: "Dengizchi", bonus: "+25% Resurs & O'lja", atkMult: 1.15, speedMult: 1.12, unlocked: false, costGold: 260 }
+      { id: "ragnar", name: "Ragnar Temirpanja", role: "Sardor", bonus: "+20% Kema Tezligi & +20% Ish", atkMult: 1.15, speedMult: 1.2, workMult: 1.2, unlocked: true, costGold: 0 },
+      { id: "astrid", name: "Astrid Qalqondor", role: "Jangchi", bonus: "+28% Zarba & +25% Qo'shin", atkMult: 1.28, speedMult: 1.12, workMult: 1.25, unlocked: false, costGold: 160 },
+      { id: "bjorn", name: "Bjorn Oltinsoch", role: "Dengizchi", bonus: "+35% Resurs & Tez Qutqaruv", atkMult: 1.2, speedMult: 1.22, workMult: 1.35, unlocked: false, costGold: 260 }
     ];
 
     const SHIP_STAGES = [
-      { stage: 1, name: "1-Bosqich: Oddiy Qayiq", speed: 56, turnRate: 2.2, maxHp: 160, cannonDmg: 22, hullColor: 0x8b5a2b, sailColor: 0xe2e8f0, cost: { wood: 0, stone: 0, gold: 0 } },
-      { stage: 2, name: "2-Bosqich: Mustahkam Drakkar", speed: 68, turnRate: 2.35, maxHp: 260, cannonDmg: 36, hullColor: 0x6d431d, sailColor: 0xfef08a, cost: { wood: 110, stone: 75, gold: 95 } },
-      { stage: 3, name: "3-Bosqich: Sardor Kemasi", speed: 80, turnRate: 2.5, maxHp: 400, cannonDmg: 54, hullColor: 0x4a2c11, sailColor: 0xfca5a5, cost: { wood: 210, stone: 150, gold: 190 } },
-      { stage: 4, name: "4-Bosqich: Ulkan Armada Flagmani", speed: 94, turnRate: 2.65, maxHp: 600, cannonDmg: 78, hullColor: 0x2e1a08, sailColor: 0xfbbf24, cost: { wood: 340, stone: 250, gold: 320 } }
+      { stage: 1, name: "1-Bosqich: Oddiy Qayiq", speed: 68, turnRate: 2.35, maxHp: 180, cannonDmg: 26, hullColor: 0x8b5a2b, sailColor: 0xe2e8f0, cost: { wood: 0, stone: 0, gold: 0 } },
+      { stage: 2, name: "2-Bosqich: Mustahkam Drakkar", speed: 84, turnRate: 2.5, maxHp: 290, cannonDmg: 42, hullColor: 0x6d431d, sailColor: 0xfef08a, cost: { wood: 100, stone: 70, gold: 85 } },
+      { stage: 3, name: "3-Bosqich: Sardor Kemasi", speed: 100, turnRate: 2.65, maxHp: 440, cannonDmg: 64, hullColor: 0x4a2c11, sailColor: 0xfca5a5, cost: { wood: 190, stone: 135, gold: 170 } },
+      { stage: 4, name: "4-Bosqich: Ulkan Armada Flagmani", speed: 118, turnRate: 2.8, maxHp: 650, cannonDmg: 92, hullColor: 0x2e1a08, sailColor: 0xfbbf24, cost: { wood: 310, stone: 220, gold: 280 } }
     ];
 
     function createInitialState() {
       return {
         started: false,
-        frameMode: "full", // "full" | "9-16"
+        frameMode: "full",
         soundEnabled: true,
-        onFoot: true, // Start on foot on the Uzbekistan Base Island
+        onFoot: true,
         inCabin: null,
+        population: 14,
+        troopCount: 4,
         resources: {
-          wood: 180,
-          stone: 140,
-          gold: 210,
-          crystal: 45
+          wood: 220,
+          stone: 180,
+          gold: 260,
+          crystal: 65
         },
         kills: 0,
         playerFoot: {
           x: 0,
-          z: 48,
+          z: 75,
           yaw: Math.PI,
-          hp: 140,
-          maxHp: 140,
+          hp: 160,
+          maxHp: 160,
           xp: 0,
           level: 1
         },
         ship: {
           x: 0,
-          z: 245,
+          z: 420,
           yaw: 0,
           speed: 0,
-          hp: 160,
-          maxHp: 160,
+          hp: 180,
+          maxHp: 180,
           stage: 1
         },
         camera: {
           yaw: 0,
           pitch: 0.56,
-          distance: 58,
+          distance: 76,
           dragging: false,
           lastX: 0,
           lastY: 0
         },
         activeLeader: "ragnar",
         ownedAmikins: [
-          { catalogId: "ignis_fox", level: 1, xp: 0, hp: 110, maxHp: 110 }
+          { catalogId: "ignis_fox", level: 1, xp: 0, hp: 115, maxHp: 115 }
         ],
         activeAmikin: 0,
         baseBuildings: {
@@ -729,8 +928,13 @@
           cargo: 1
         },
         autoBuildEnabled: true,
-        baseTimers: { income: 10, autoBuild: 2.2 },
-        bossTimer: 48
+        timers: {
+          income: 5.5,
+          autoBuild: 1.2,
+          popGrowth: 4.5,
+          troopGrowth: 5.0
+        },
+        bossTimer: 45
       };
     }
 
@@ -742,7 +946,9 @@
     const lakes = [];
     const resourceNodes = [];
     const seaCrates = [];
+    const survivorBoats = [];
     const baseStructureMeshes = [];
+    const alliedCitizens = [];
     const alliedTroops = [];
     const wildAmikins = [];
     const enemyVikings = [];
@@ -750,30 +956,30 @@
     const projectiles = [];
     const particles = [];
     let bossObj = null;
+    let nearbyBuildingDef = null;
 
-    // Reusable temporary vectors to avoid per-frame allocations
     const _tmpVecA = new THREE.Vector3();
     const _tmpVecB = new THREE.Vector3();
 
-    // Shared Three.js assets for high-FPS rendering
     const SHARED_GEO = {};
     const SHARED_MAT = {};
     const PARTICLE_MAT_CACHE = {};
 
     function initSharedAssets() {
       if (typeof THREE === "undefined") return;
-      SHARED_GEO.trunk = new THREE.CylinderGeometry(0.55, 0.85, 4.4, 6);
-      SHARED_GEO.crown = new THREE.ConeGeometry(3.2, 7.2, 7);
-      SHARED_GEO.rock = new THREE.DodecahedronGeometry(2.2, 0);
-      SHARED_GEO.crystal = new THREE.OctahedronGeometry(1.7, 0);
-      SHARED_GEO.crate = new THREE.BoxGeometry(2.6, 2.0, 2.6);
-      SHARED_GEO.proj = new THREE.SphereGeometry(0.6, 6, 6);
-      SHARED_GEO.particle = new THREE.BoxGeometry(0.7, 0.7, 0.7);
+      SHARED_GEO.trunk = new THREE.CylinderGeometry(0.65, 1.0, 5.2, 6);
+      SHARED_GEO.crown = new THREE.ConeGeometry(3.8, 8.6, 7);
+      SHARED_GEO.rock = new THREE.DodecahedronGeometry(2.6, 0);
+      SHARED_GEO.crystal = new THREE.OctahedronGeometry(2.1, 0);
+      SHARED_GEO.crate = new THREE.BoxGeometry(3.2, 2.4, 3.2);
+      SHARED_GEO.proj = new THREE.SphereGeometry(0.75, 6, 6);
+      SHARED_GEO.particle = new THREE.BoxGeometry(0.85, 0.85, 0.85);
 
       SHARED_MAT.trunk = new THREE.MeshStandardMaterial({ color: 0x5c3618, roughness: 0.85 });
       SHARED_MAT.foliageWarm = new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.78, flatShading: true });
-      SHARED_MAT.foliageEmber = new THREE.MeshStandardMaterial({ color: 0x558b2f, roughness: 0.78, flatShading: true });
+      SHARED_MAT.foliageEmber = new THREE.MeshStandardMaterial({ color: 0x65a30d, roughness: 0.78, flatShading: true });
       SHARED_MAT.foliageFrost = new THREE.MeshStandardMaterial({ color: 0x2f8574, roughness: 0.78, flatShading: true });
+      SHARED_MAT.foliageGold = new THREE.MeshStandardMaterial({ color: 0xca8a04, roughness: 0.78, flatShading: true });
       SHARED_MAT.rock = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9, flatShading: true });
       SHARED_MAT.crystal = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, roughness: 0.25 });
       SHARED_MAT.crate = new THREE.MeshStandardMaterial({ color: 0xb45309, emissive: 0x451a03, emissiveIntensity: 0.25, roughness: 0.6 });
@@ -789,7 +995,180 @@
     }
 
     // =========================================================================
-    // 2. PROCEDURAL WEB AUDIO SFX ENGINE
+    // 2. MUSCULAR VIKING HUMANOID & MULTI-PART ANIMAL BUILDERS
+    // =========================================================================
+    function createMuscularVikingMesh(opts = {}) {
+      const grp = new THREE.Group();
+      const tunicColor = opts.tunicColor || 0x1d4ed8;
+      const skinColor = opts.skinColor || 0xfdba74;
+      const helmetColor = opts.helmetColor || 0x94a3b8;
+      const scale = opts.scale || 1.0;
+
+      const matTunic = new THREE.MeshStandardMaterial({ color: tunicColor, roughness: 0.65 });
+      const matSkin = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.6 });
+      const matHelmet = new THREE.MeshStandardMaterial({ color: helmetColor, metalness: 0.55, roughness: 0.35 });
+      const matPants = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+
+      // Broad muscular shoulders & chest
+      const chest = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.35, 0.92), matTunic);
+      chest.position.y = 1.65;
+      grp.add(chest);
+
+      const waist = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.55, 0.76), matPants);
+      waist.position.y = 0.85;
+      grp.add(waist);
+
+      // Head & Viking helmet
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 8, 8), matSkin);
+      head.position.y = 2.62;
+      grp.add(head);
+
+      const helmet = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.52, 8), matHelmet);
+      helmet.position.y = 3.0;
+      grp.add(helmet);
+
+      // Muscular arms (pivoted at shoulders)
+      const leftArm = new THREE.Group();
+      leftArm.position.set(-0.96, 2.15, 0);
+      const lArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.15, 0.46), matSkin);
+      lArmMesh.position.y = -0.45;
+      leftArm.add(lArmMesh);
+      grp.add(leftArm);
+
+      const rightArm = new THREE.Group();
+      rightArm.position.set(0.96, 2.15, 0);
+      const rArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.44, 1.15, 0.46), matSkin);
+      rArmMesh.position.y = -0.45;
+      rightArm.add(rArmMesh);
+      grp.add(rightArm);
+
+      // Muscular legs (pivoted at hips)
+      const leftLeg = new THREE.Group();
+      leftLeg.position.set(-0.34, 0.72, 0);
+      const lLegMesh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.52), matPants);
+      lLegMesh.position.y = -0.45;
+      leftLeg.add(lLegMesh);
+      grp.add(leftLeg);
+
+      const rightLeg = new THREE.Group();
+      rightLeg.position.set(0.34, 0.72, 0);
+      const rLegMesh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.52), matPants);
+      rLegMesh.position.y = -0.45;
+      rightLeg.add(rLegMesh);
+      grp.add(rightLeg);
+
+      grp.scale.set(scale, scale, scale);
+      grp.userData = { leftArm, rightArm, leftLeg, rightLeg };
+      return grp;
+    }
+
+    function animateHumanoidLimbs(mesh, phase, moving) {
+      if (!mesh || !mesh.userData) return;
+      const { leftArm, rightArm, leftLeg, rightLeg } = mesh.userData;
+      const swing = moving ? Math.sin(phase * 8) * 0.65 : Math.sin(phase * 2) * 0.08;
+      if (leftLeg) leftLeg.rotation.x = swing;
+      if (rightLeg) rightLeg.rotation.x = -swing;
+      if (leftArm) leftArm.rotation.x = -swing * 0.85;
+      if (rightArm) rightArm.rotation.x = swing * 0.85;
+    }
+
+    function createRealisticAnimalMesh(catalogId) {
+      const spec = AMIKIN_CATALOG[catalogId] || AMIKIN_CATALOG.ignis_fox;
+      const col = new THREE.Color(spec.color);
+      const matBody = new THREE.MeshStandardMaterial({ color: col, roughness: 0.52, flatShading: true });
+      const matAccent = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5, flatShading: true });
+      const grp = new THREE.Group();
+
+      const isBird = catalogId === "voltaris_eagle";
+      const isBear = catalogId === "terra_bear";
+
+      // Torso
+      const torso = new THREE.Mesh(
+        new THREE.BoxGeometry(isBear ? 1.75 : 1.15, isBear ? 1.35 : 0.95, isBird ? 1.5 : 2.1),
+        matBody
+      );
+      torso.position.y = isBird ? 1.5 : 1.15;
+      grp.add(torso);
+
+      // Head + snout/beak
+      const headGrp = new THREE.Group();
+      headGrp.position.set(0, isBird ? 2.0 : 1.75, isBird ? 0.85 : 1.15);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(isBear ? 1.15 : 0.85, 0.82, 0.95), matBody);
+      headGrp.add(head);
+
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.42, 0.65), matAccent);
+      snout.position.set(0, -0.1, 0.62);
+      headGrp.add(snout);
+
+      // Ears / crest
+      const earL = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.65, 4), matBody);
+      earL.position.set(-0.3, 0.62, 0.05);
+      headGrp.add(earL);
+
+      const earR = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.65, 4), matBody);
+      earR.position.set(0.3, 0.62, 0.05);
+      headGrp.add(earR);
+
+      grp.add(headGrp);
+
+      // Tail
+      const tail = new THREE.Mesh(
+        new THREE.ConeGeometry(isBird ? 0.55 : 0.36, isBird ? 1.2 : 1.5, 5),
+        matAccent
+      );
+      tail.rotation.x = -Math.PI * 0.42;
+      tail.position.set(0, isBird ? 1.4 : 1.35, -1.35);
+      grp.add(tail);
+
+      // Limbs or Wings
+      const limbA = new THREE.Group();
+      const limbB = new THREE.Group();
+      if (isBird) {
+        limbA.position.set(-0.65, 1.8, 0.1);
+        const wingL = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.95), matBody);
+        wingL.position.x = -1.05;
+        limbA.add(wingL);
+
+        limbB.position.set(0.65, 1.8, 0.1);
+        const wingR = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.95), matBody);
+        wingR.position.x = 1.05;
+        limbB.add(wingR);
+      } else {
+        limbA.position.set(0, 0.72, 0.72);
+        const frontLegs = new THREE.Mesh(new THREE.BoxGeometry(isBear ? 1.55 : 1.05, 0.75, 0.38), matBody);
+        frontLegs.position.y = -0.35;
+        limbA.add(frontLegs);
+
+        limbB.position.set(0, 0.72, -0.72);
+        const backLegs = new THREE.Mesh(new THREE.BoxGeometry(isBear ? 1.6 : 1.08, 0.75, 0.38), matBody);
+        backLegs.position.y = -0.35;
+        limbB.add(backLegs);
+      }
+      grp.add(limbA);
+      grp.add(limbB);
+
+      grp.userData = { isBird, limbA, limbB, tail, headGrp };
+      return grp;
+    }
+
+    function animateAnimalParts(mesh, phase) {
+      if (!mesh || !mesh.userData) return;
+      const { isBird, limbA, limbB, tail, headGrp } = mesh.userData;
+      if (isBird) {
+        const flap = Math.sin(phase * 9) * 0.58;
+        if (limbA) limbA.rotation.z = flap;
+        if (limbB) limbB.rotation.z = -flap;
+      } else {
+        const stride = Math.sin(phase * 7) * 0.45;
+        if (limbA) limbA.rotation.x = stride;
+        if (limbB) limbB.rotation.x = -stride;
+      }
+      if (tail) tail.rotation.z = Math.sin(phase * 5) * 0.35;
+      if (headGrp) headGrp.rotation.y = Math.sin(phase * 2.5) * 0.18;
+    }
+
+    // =========================================================================
+    // 3. PROCEDURAL WEB AUDIO SFX ENGINE
     // =========================================================================
     class SoundEngine {
       constructor() {
@@ -838,11 +1217,13 @@
     const sfx = new SoundEngine();
 
     // =========================================================================
-    // 3. LOCALSTORAGE SAVE / LOAD / RESET
+    // 4. LOCALSTORAGE SAVE / LOAD / RESET
     // =========================================================================
     function saveProgress() {
       try {
         const payload = {
+          population: state.population,
+          troopCount: state.troopCount,
           resources: state.resources,
           kills: state.kills,
           playerFoot: state.playerFoot,
@@ -864,6 +1245,8 @@
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return false;
         const p = JSON.parse(raw);
+        if (typeof p.population === "number") state.population = p.population;
+        if (typeof p.troopCount === "number") state.troopCount = p.troopCount;
         if (p.resources) Object.assign(state.resources, p.resources);
         if (typeof p.kills === "number") state.kills = p.kills;
         if (p.playerFoot) Object.assign(state.playerFoot, p.playerFoot);
@@ -891,6 +1274,8 @@
     function resetProgress() {
       try { localStorage.removeItem(SAVE_KEY); } catch (_e) {}
       const fresh = createInitialState();
+      state.population = fresh.population;
+      state.troopCount = fresh.troopCount;
       Object.assign(state.resources, fresh.resources);
       state.kills = fresh.kills;
       Object.assign(state.playerFoot, fresh.playerFoot);
@@ -910,7 +1295,7 @@
     }
 
     // =========================================================================
-    // 4. GEOMETRY HELPERS & COUNTRY-SILHOUETTE ISLANDS (10x SCALED)
+    // 5. GEOMETRY HELPERS & 10 COUNTRY-SILHOUETTE ISLANDS (WORLD_RADIUS = 7200)
     // =========================================================================
     function smoothClosedPolygon(pts, iterations = 2) {
       let cur = pts.map(p => [p[0], p[1]]);
@@ -956,8 +1341,8 @@
       let bestZ = island.z;
       let bestDist = Infinity;
       for (let i = 0; i < island.poly.length; i++) {
-        const px = island.x + island.poly[i][0] * island.scaleX * 0.92;
-        const pz = island.z + island.poly[i][1] * island.scaleZ * 0.92;
+        const px = island.x + island.poly[i][0] * island.scaleX * 0.9;
+        const pz = island.z + island.poly[i][1] * island.scaleZ * 0.9;
         const d = Math.hypot(px - x, pz - z);
         if (d < bestDist) {
           bestDist = d;
@@ -970,7 +1355,7 @@
 
     function findNearestWaterPoint(x, z, island) {
       let bestX = island.x;
-      let bestZ = island.z + island.scaleZ * 1.15;
+      let bestZ = island.z + island.scaleZ * 1.14;
       let bestDist = Infinity;
       for (let i = 0; i < island.poly.length; i++) {
         const wx = island.x + island.poly[i][0] * island.scaleX * 1.12;
@@ -997,13 +1382,18 @@
     }
 
     function getSettlementStageLabel() {
-      const totalLvl = Object.values(state.baseBuildings).reduce((a, b) => a + b, 0);
-      if (totalLvl >= 32) return "Shahar";
-      if (totalLvl >= 16) return "Shaharcha";
+      const totalLvl = Object.values(state.baseBuildings).reduce((a, b) => a + b, 0) + Math.floor(state.population / 12);
+      if (totalLvl >= 36) return "Shahar";
+      if (totalLvl >= 18) return "Shaharcha";
       return "Qishloq";
     }
 
-    // Country silhouette definitions (10x scaled dimensions)
+    function getWorkSpeedMultiplier() {
+      const leader = getActiveLeaderObj();
+      return 1.35 * (leader.workMult || 1.0) * (1 + (state.baseBuildings.houses - 1) * 0.1 + (state.baseBuildings.hall - 1) * 0.08 + Math.min(0.8, state.population * 0.01));
+    }
+
+    // 10 Country-Silhouette Islands across WORLD_RADIUS = 7200
     const ISLAND_SPECS = [
       {
         id: "uzbekistan",
@@ -1012,10 +1402,9 @@
         isBase: true,
         x: 0,
         z: 0,
-        scaleX: 245,
-        scaleZ: 155,
+        scaleX: 340,
+        scaleZ: 215,
         topColor: 0x3b873e,
-        skirtColor: 0x7a5c38,
         foliageMatKey: "foliageWarm",
         poly: smoothClosedPolygon([
           [-1.0, 0.18], [-0.72, -0.32], [-0.28, -0.58], [0.22, -0.66],
@@ -1024,16 +1413,31 @@
         ], 2)
       },
       {
+        id: "turkey",
+        name: "Turkiya",
+        country: "Turkiya",
+        isBase: false,
+        x: -1450,
+        z: -680,
+        scaleX: 330,
+        scaleZ: 170,
+        topColor: 0x459444,
+        foliageMatKey: "foliageWarm",
+        poly: smoothClosedPolygon([
+          [-0.95, -0.25], [-0.45, -0.58], [0.25, -0.62], [0.88, -0.42],
+          [0.98, 0.12], [0.55, 0.45], [-0.15, 0.52], [-0.78, 0.34]
+        ], 2)
+      },
+      {
         id: "japan",
-        name: "Yaponiya Resurs Oroli",
+        name: "Yaponiya",
         country: "Yaponiya",
         isBase: false,
-        x: 920,
-        z: -560,
-        scaleX: 165,
-        scaleZ: 225,
-        topColor: 0x459444,
-        skirtColor: 0x6d5236,
+        x: 1650,
+        z: -950,
+        scaleX: 210,
+        scaleZ: 290,
+        topColor: 0x4d9942,
         foliageMatKey: "foliageWarm",
         poly: smoothClosedPolygon([
           [0.65, -0.92], [0.38, -0.52], [0.12, -0.12], [-0.24, 0.25],
@@ -1043,15 +1447,14 @@
       },
       {
         id: "italy",
-        name: "Italiya Resurs Oroli",
+        name: "Italiya",
         country: "Italiya",
         isBase: false,
-        x: -980,
-        z: -620,
-        scaleX: 185,
-        scaleZ: 215,
-        topColor: 0x4d9942,
-        skirtColor: 0x735739,
+        x: -1750,
+        z: -1850,
+        scaleX: 230,
+        scaleZ: 280,
+        topColor: 0x4ca146,
         foliageMatKey: "foliageEmber",
         poly: smoothClosedPolygon([
           [-0.85, -0.78], [-0.32, -0.85], [0.15, -0.62], [0.35, -0.22],
@@ -1062,15 +1465,14 @@
       },
       {
         id: "iceland",
-        name: "Islandiya Resurs Oroli",
+        name: "Islandiya",
         country: "Islandiya",
         isBase: false,
-        x: -880,
-        z: 860,
-        scaleX: 210,
-        scaleZ: 150,
+        x: -1620,
+        z: 1750,
+        scaleX: 280,
+        scaleZ: 195,
         topColor: 0x5da38b,
-        skirtColor: 0x5c6672,
         foliageMatKey: "foliageFrost",
         poly: smoothClosedPolygon([
           [-0.92, -0.18], [-0.52, -0.68], [0.05, -0.78], [0.64, -0.56],
@@ -1080,26 +1482,91 @@
       },
       {
         id: "britain",
-        name: "Buyuk Britaniya Resurs Oroli",
+        name: "Buyuk Britaniya",
         country: "Buyuk Britaniya",
         isBase: false,
-        x: 960,
-        z: 840,
-        scaleX: 165,
-        scaleZ: 225,
+        x: 1780,
+        z: 1650,
+        scaleX: 215,
+        scaleZ: 295,
         topColor: 0x3f8f46,
-        skirtColor: 0x635b4c,
         foliageMatKey: "foliageWarm",
         poly: smoothClosedPolygon([
           [-0.18, -0.92], [0.18, -0.76], [0.12, -0.38], [0.46, -0.12],
           [0.36, 0.34], [0.05, 0.56], [-0.38, 0.44], [-0.44, 0.06],
           [-0.22, -0.35], [-0.38, -0.72]
         ], 2)
+      },
+      {
+        id: "kazakhstan",
+        name: "Qozog'iston",
+        country: "Qozog'iston",
+        isBase: false,
+        x: 1550,
+        z: 180,
+        scaleX: 380,
+        scaleZ: 220,
+        topColor: 0x659b41,
+        foliageMatKey: "foliageGold",
+        poly: smoothClosedPolygon([
+          [-0.96, -0.25], [-0.42, -0.68], [0.35, -0.64], [0.95, -0.22],
+          [0.88, 0.44], [0.22, 0.68], [-0.54, 0.58], [-0.94, 0.18]
+        ], 2)
+      },
+      {
+        id: "brazil",
+        name: "Braziliya",
+        country: "Braziliya",
+        isBase: false,
+        x: -3150,
+        z: 720,
+        scaleX: 310,
+        scaleZ: 330,
+        topColor: 0x2f8545,
+        foliageMatKey: "foliageWarm",
+        poly: smoothClosedPolygon([
+          [-0.35, -0.92], [0.45, -0.78], [0.92, -0.24], [0.68, 0.46],
+          [0.08, 0.92], [-0.52, 0.58], [-0.88, -0.08], [-0.68, -0.62]
+        ], 2)
+      },
+      {
+        id: "australia",
+        name: "Avstraliya",
+        country: "Avstraliya",
+        isBase: false,
+        x: 3250,
+        z: -1650,
+        scaleX: 340,
+        scaleZ: 265,
+        topColor: 0x8c6d3f,
+        foliageMatKey: "foliageGold",
+        poly: smoothClosedPolygon([
+          [-0.88, -0.36], [-0.32, -0.82], [0.38, -0.76], [0.92, -0.28],
+          [0.84, 0.42], [0.44, 0.68], [0.26, 0.45], [-0.36, 0.62],
+          [-0.84, 0.26]
+        ], 2)
+      },
+      {
+        id: "norway",
+        name: "Norvegiya",
+        country: "Norvegiya",
+        isBase: false,
+        x: 2850,
+        z: 2950,
+        scaleX: 210,
+        scaleZ: 360,
+        topColor: 0x4b8768,
+        foliageMatKey: "foliageFrost",
+        poly: smoothClosedPolygon([
+          [0.62, -0.95], [0.38, -0.52], [0.12, -0.05], [-0.24, 0.42],
+          [-0.68, 0.86], [-0.36, 0.92], [0.08, 0.48], [0.45, -0.02],
+          [0.78, -0.58]
+        ], 2)
       }
     ];
 
     // =========================================================================
-    // 5. THREE.JS SCENE & 2D FALLBACK INITIALIZATION
+    // 6. THREE.JS SCENE & 2D FALLBACK INITIALIZATION
     // =========================================================================
     const frameEl = document.getElementById("game-frame");
     const glCanvas = document.getElementById("game-canvas");
@@ -1107,6 +1574,8 @@
     const fbCtx = fbCanvas.getContext("2d");
     const minimapCanvas = document.getElementById("minimap-canvas");
     const minimapCtx = minimapCanvas.getContext("2d");
+    const fullMapCanvas = document.getElementById("full-map-canvas");
+    const fullMapCtx = fullMapCanvas.getContext("2d");
     const cabinCanvas = document.getElementById("cabin-canvas");
     const cabinCtx = cabinCanvas.getContext("2d");
 
@@ -1138,26 +1607,26 @@
 
         scene = new THREE.Scene();
         scene.background = new THREE.Color(0x0c243b);
-        scene.fog = new THREE.FogExp2(0x0c243b, 0.00055);
+        scene.fog = new THREE.FogExp2(0x0c243b, 0.00028);
 
         camera = new THREE.PerspectiveCamera(
           52,
           (frameEl.clientWidth || window.innerWidth) / Math.max(1, frameEl.clientHeight || window.innerHeight),
-          0.6,
-          2600
+          0.8,
+          3600
         );
 
         const hemi = new THREE.HemisphereLight(0xdbeafe, 0x293548, 0.95);
         scene.add(hemi);
 
         const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
-        dirLight.position.set(280, 420, 220);
+        dirLight.position.set(360, 520, 280);
         scene.add(dirLight);
 
         worldGroup = new THREE.Group();
         scene.add(worldGroup);
 
-        const waterGeo = new THREE.CircleGeometry(WORLD_RADIUS * 1.35, 48);
+        const waterGeo = new THREE.CircleGeometry(WORLD_RADIUS * 1.15, 48);
         waterGeo.rotateX(-Math.PI / 2);
         const waterMat = new THREE.MeshStandardMaterial({
           color: 0x0b3b5c,
@@ -1185,21 +1654,21 @@
       const grp = new THREE.Group();
 
       const hullMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.7 });
-      const hull = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.4, 15.5), hullMat);
-      hull.position.y = 1.1;
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.8, 17.5), hullMat);
+      hull.position.y = 1.25;
       grp.add(hull);
 
-      const bow = new THREE.Mesh(new THREE.ConeGeometry(2.9, 5.2, 4), hullMat);
+      const bow = new THREE.Mesh(new THREE.ConeGeometry(3.2, 5.8, 4), hullMat);
       bow.rotation.x = Math.PI / 2;
       bow.rotation.y = Math.PI / 4;
-      bow.position.set(0, 1.2, 9.8);
+      bow.position.set(0, 1.35, 11.2);
       grp.add(bow);
 
       const mast = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.26, 0.32, 11.5, 6),
+        new THREE.CylinderGeometry(0.3, 0.38, 13.0, 6),
         new THREE.MeshStandardMaterial({ color: 0x451a03 })
       );
-      mast.position.set(0, 6.2, 0.5);
+      mast.position.set(0, 7.0, 0.6);
       mast.name = "mast";
       grp.add(mast);
 
@@ -1208,8 +1677,8 @@
         roughness: 0.6,
         side: THREE.DoubleSide
       });
-      const sail = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 6.6), sailMat);
-      sail.position.set(0, 7.2, 0.85);
+      const sail = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 7.4), sailMat);
+      sail.position.set(0, 8.0, 0.95);
       sail.name = "sail";
       grp.add(sail);
 
@@ -1220,30 +1689,12 @@
     function createPlayerFootMesh() {
       if (!scene) return;
       if (playerFootMesh) scene.remove(playerFootMesh);
-      const grp = new THREE.Group();
-
-      const body = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.55, 0.65, 1.45, 8),
-        new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.65 })
-      );
-      body.position.y = 0.75;
-      grp.add(body);
-
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.46, 8, 8),
-        new THREE.MeshStandardMaterial({ color: 0xfdba74, roughness: 0.6 })
-      );
-      head.position.y = 1.72;
-      grp.add(head);
-
-      const helmet = new THREE.Mesh(
-        new THREE.ConeGeometry(0.54, 0.52, 8),
-        new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.5, roughness: 0.4 })
-      );
-      helmet.position.y = 2.08;
-      grp.add(helmet);
-
-      playerFootMesh = grp;
+      playerFootMesh = createMuscularVikingMesh({
+        tunicColor: 0x2563eb,
+        skinColor: 0xfdba74,
+        helmetColor: 0xfbbf24,
+        scale: 1.05
+      });
       scene.add(playerFootMesh);
     }
 
@@ -1255,27 +1706,12 @@
       }
       const pet = state.ownedAmikins[state.activeAmikin];
       if (!pet) return;
-      const spec = AMIKIN_CATALOG[pet.catalogId] || AMIKIN_CATALOG.ignis_fox;
-      const col = new THREE.Color(spec.color);
-      const grp = new THREE.Group();
-      const body = new THREE.Mesh(
-        new THREE.BoxGeometry(1.15, 0.95, 1.55),
-        new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })
-      );
-      body.position.y = 0.65;
-      grp.add(body);
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.52, 8, 8),
-        new THREE.MeshStandardMaterial({ color: col, roughness: 0.45 })
-      );
-      head.position.set(0, 1.25, 0.68);
-      grp.add(head);
-      activeAmikinMesh = grp;
+      activeAmikinMesh = createRealisticAnimalMesh(pet.catalogId);
       scene.add(activeAmikinMesh);
     }
 
     // =========================================================================
-    // 6. WORLD CONSTRUCTION: ISLANDS, LAKES, BASE BUILDINGS, TROOPS & ENEMIES
+    // 7. WORLD CONSTRUCTION: 10 ISLANDS, BUILDINGS, CITIZENS, TROOPS & BOATS
     // =========================================================================
     function clearWorldGroup() {
       if (!useWebGL || !worldGroup) return;
@@ -1311,7 +1747,9 @@
       lakes.length = 0;
       resourceNodes.length = 0;
       seaCrates.length = 0;
+      survivorBoats.length = 0;
       baseStructureMeshes.length = 0;
+      alliedCitizens.length = 0;
       alliedTroops.length = 0;
       wildAmikins.length = 0;
       enemyVikings.length = 0;
@@ -1342,14 +1780,18 @@
         if (spec.isBase) baseIsland = isl;
       }
 
-      // Internal lakes on islands (including Uzbekistan Base Island & resource islands)
+      // Internal lakes on islands
       const lakeDefs = [
-        { x: -65, z: -25, radius: 22 },
-        { x: 78, z: 22, radius: 18 },
-        { x: 930, z: -530, radius: 20 },
-        { x: -965, z: -590, radius: 19 },
-        { x: -865, z: 845, radius: 24 },
-        { x: 950, z: 825, radius: 20 }
+        { x: -95, z: -38, radius: 28 },
+        { x: 105, z: 34, radius: 24 },
+        { x: -1430, z: -655, radius: 26 },
+        { x: 1665, z: -920, radius: 24 },
+        { x: -1730, z: -1820, radius: 24 },
+        { x: -1600, z: 1735, radius: 28 },
+        { x: 1765, z: 1630, radius: 24 },
+        { x: 1570, z: 205, radius: 32 },
+        { x: -3120, z: 745, radius: 30 },
+        { x: 3270, z: -1630, radius: 28 }
       ];
       for (const ld of lakeDefs) {
         let lakeMesh = null;
@@ -1368,10 +1810,10 @@
         lakes.push({ ...ld, mesh: lakeMesh });
       }
 
-      // Abundant trees, rocks, and crystals across all islands
+      // Rich trees, rocks, and crystals across all 10 islands
       for (const isl of islands) {
-        const treeCount = isl.isBase ? 44 : 36;
-        const rockCount = isl.isBase ? 24 : 22;
+        const treeCount = isl.isBase ? 48 : 34;
+        const rockCount = isl.isBase ? 26 : 20;
 
         for (let t = 0; t < treeCount; t++) {
           let tx = isl.x;
@@ -1379,10 +1821,10 @@
           let ok = false;
           for (let attempt = 0; attempt < 25; attempt++) {
             const ang = (t / treeCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
-            const radFactor = 0.24 + Math.random() * 0.64;
+            const radFactor = 0.26 + Math.random() * 0.62;
             tx = isl.x + Math.cos(ang) * isl.scaleX * radFactor;
             tz = isl.z + Math.sin(ang) * isl.scaleZ * radFactor;
-            if (isPointOnIsland(tx, tz) === isl && !isPointInLake(tx, tz) && Math.hypot(tx - isl.x, tz - isl.z) > 26) {
+            if (isPointOnIsland(tx, tz) === isl && !isPointInLake(tx, tz) && Math.hypot(tx - isl.x, tz - isl.z) > 38) {
               ok = true;
               break;
             }
@@ -1393,10 +1835,10 @@
           if (useWebGL) {
             treeGrp = new THREE.Group();
             const trunk = new THREE.Mesh(SHARED_GEO.trunk, SHARED_MAT.trunk);
-            trunk.position.y = 2.2;
+            trunk.position.y = 2.6;
             treeGrp.add(trunk);
             const crown = new THREE.Mesh(SHARED_GEO.crown, SHARED_MAT[isl.foliageMatKey] || SHARED_MAT.foliageWarm);
-            crown.position.y = 6.6;
+            crown.position.y = 7.8;
             treeGrp.add(crown);
             treeGrp.position.set(tx, 2.6, tz);
             worldGroup.add(treeGrp);
@@ -1418,24 +1860,24 @@
           let ok = false;
           for (let attempt = 0; attempt < 25; attempt++) {
             const ang = (r / rockCount) * Math.PI * 2 + Math.random() * 0.6;
-            const radFactor = 0.28 + Math.random() * 0.62;
+            const radFactor = 0.3 + Math.random() * 0.6;
             rx = isl.x + Math.cos(ang) * isl.scaleX * radFactor;
             rz = isl.z + Math.sin(ang) * isl.scaleZ * radFactor;
-            if (isPointOnIsland(rx, rz) === isl && !isPointInLake(rx, rz) && Math.hypot(rx - isl.x, rz - isl.z) > 24) {
+            if (isPointOnIsland(rx, rz) === isl && !isPointInLake(rx, rz) && Math.hypot(rx - isl.x, rz - isl.z) > 35) {
               ok = true;
               break;
             }
           }
           if (!ok) continue;
 
-          const isCrystal = !isl.isBase && r % 5 === 0;
+          const isCrystal = !isl.isBase && r % 4 === 0;
           let rMesh = null;
           if (useWebGL) {
             rMesh = new THREE.Mesh(
               isCrystal ? SHARED_GEO.crystal : SHARED_GEO.rock,
               isCrystal ? SHARED_MAT.crystal : SHARED_MAT.rock
             );
-            rMesh.position.set(rx, 3.8, rz);
+            rMesh.position.set(rx, 4.2, rz);
             worldGroup.add(rMesh);
           }
           resourceNodes.push({
@@ -1450,111 +1892,164 @@
         }
       }
 
-      refreshBaseBuildingsAndTroops();
+      refreshBaseBuildingsAndPopulation();
 
-      // Wild companion "Uy Hayvonlari" on resource islands
-      const yapon = islands.find(i => i.id === "japan");
-      const italiya = islands.find(i => i.id === "italy");
-      const islandiya = islands.find(i => i.id === "iceland");
-      const britaniya = islands.find(i => i.id === "britain");
-
-      if (yapon) {
-        spawnWildAmikin("ignis_fox", yapon, -35, -35);
-        spawnWildAmikin("voltaris_eagle", yapon, 38, 45);
-      }
-      if (italiya) {
-        spawnWildAmikin("terra_bear", italiya, 28, -25);
-        spawnWildAmikin("ignis_fox", italiya, -22, 48);
-      }
-      if (islandiya) {
-        spawnWildAmikin("glacius_wolf", islandiya, -45, 25);
-        spawnWildAmikin("glacius_wolf", islandiya, 52, -20);
-      }
-      if (britaniya) {
-        spawnWildAmikin("voltaris_eagle", britaniya, -25, -40);
-        spawnWildAmikin("terra_bear", britaniya, 32, 36);
+      // Spawn realistic multi-part animated "Uy Hayvonlari" (all 5 species)
+      const petOrder = ["ignis_fox", "glacius_wolf", "voltaris_eagle", "terra_bear", "tempest_panther"];
+      const nonBaseIslands = islands.filter(i => !i.isBase);
+      for (let idx = 0; idx < nonBaseIslands.length; idx++) {
+        const isl = nonBaseIslands[idx];
+        const petA = petOrder[idx % petOrder.length];
+        const petB = petOrder[(idx + 2) % petOrder.length];
+        spawnWildAmikin(petA, isl, -42, -32);
+        spawnWildAmikin(petB, isl, 45, 42);
       }
 
-      // Obstacle-aware smart enemy Vikings on resource islands
-      if (yapon) {
-        spawnSmartEnemyVikingOnIsland(yapon, -55, 65);
-        spawnSmartEnemyVikingOnIsland(yapon, 45, -75);
-      }
-      if (italiya) {
-        spawnSmartEnemyVikingOnIsland(italiya, -45, -55);
-        spawnSmartEnemyVikingOnIsland(italiya, 55, 65);
-      }
-      if (islandiya) {
-        spawnSmartEnemyVikingOnIsland(islandiya, -75, -35);
-        spawnSmartEnemyVikingOnIsland(islandiya, 68, 42);
-      }
-      if (britaniya) {
-        spawnSmartEnemyVikingOnIsland(britaniya, -52, 55);
-        spawnSmartEnemyVikingOnIsland(britaniya, 48, -62);
+      // Spawn obstacle-aware smart enemy Vikings on non-base islands
+      for (let idx = 0; idx < nonBaseIslands.length; idx++) {
+        const isl = nonBaseIslands[idx];
+        spawnSmartEnemyVikingOnIsland(isl, -62, 58);
+        spawnSmartEnemyVikingOnIsland(isl, 58, -64);
       }
 
-      for (let i = 0; i < 5; i++) spawnEnemyShip();
+      for (let i = 0; i < 8; i++) spawnEnemyShip();
       for (let i = 0; i < MAX_SEA_CRATES; i++) spawnSeaCrate();
+      for (let i = 0; i < MAX_SURVIVOR_BOATS; i++) spawnSurvivorBoat();
 
       rebuildActiveAmikinMesh();
     }
 
-    function refreshBaseBuildingsAndTroops() {
+    function createArchitecturalBuildingMesh(bDef, lvl) {
+      const grp = new THREE.Group();
+      const hScale = 1 + (lvl - 1) * 0.14;
+      const w = bDef.baseW;
+      const h = bDef.baseH * hScale;
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: bDef.color, roughness: 0.72, flatShading: true });
+      const roofMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, flatShading: true });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.35, roughness: 0.45 });
+
+      if (bDef.key === "hall") {
+        // Grand Viking Hall with pitched roof & side wings
+        const mainBody = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.85), wallMat);
+        mainBody.position.y = h * 0.5;
+        grp.add(mainBody);
+
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.78, h * 0.55, 4), roofMat);
+        roof.rotation.y = Math.PI / 4;
+        roof.position.y = h + h * 0.25;
+        grp.add(roof);
+
+        const banner = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 5.5, 6), trimMat);
+        banner.position.set(0, h + h * 0.45, 0);
+        grp.add(banner);
+      } else if (bDef.key === "tower") {
+        // Tall watchtower with battlements
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.48, w * 0.62, h, 8), wallMat);
+        shaft.position.y = h * 0.5;
+        grp.add(shaft);
+
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(w * 0.68, 4.5, 8), trimMat);
+        cap.position.y = h + 2.2;
+        grp.add(cap);
+      } else if (bDef.key === "houses") {
+        // Twin cottage dwellings with gabled/conical roofs
+        for (const ox of [-3.4, 3.4]) {
+          const cottage = new THREE.Mesh(new THREE.BoxGeometry(w * 0.52, h * 0.82, w * 0.52), wallMat);
+          cottage.position.set(ox, h * 0.41, 0);
+          grp.add(cottage);
+
+          const cRoof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.42, h * 0.45, 4), roofMat);
+          cRoof.rotation.y = Math.PI / 4;
+          cRoof.position.set(ox, h * 0.82 + h * 0.21, 0);
+          grp.add(cRoof);
+        }
+      } else {
+        // Workshop / Barracks / Storage / Nest with arched/sloped roof
+        const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.88), wallMat);
+        box.position.y = h * 0.5;
+        grp.add(box);
+
+        const pitched = new THREE.Mesh(new THREE.ConeGeometry(w * 0.72, h * 0.42, 4), roofMat);
+        pitched.rotation.y = Math.PI / 4;
+        pitched.position.y = h + h * 0.2;
+        grp.add(pitched);
+      }
+
+      return grp;
+    }
+
+    function refreshBaseBuildingsAndPopulation() {
       if (!baseIsland) return;
       if (useWebGL && worldGroup) {
         for (const m of baseStructureMeshes) worldGroup.remove(m);
+        for (const cz of alliedCitizens) {
+          if (cz.mesh) worldGroup.remove(cz.mesh);
+        }
         for (const tr of alliedTroops) {
           if (tr.mesh) worldGroup.remove(tr.mesh);
         }
       }
       baseStructureMeshes.length = 0;
+      alliedCitizens.length = 0;
       alliedTroops.length = 0;
 
-      const layout = [
-        { key: "hall", label: "Qal'a", x: 0, z: -12, color: 0xb45309, baseW: 12, baseH: 10 },
-        { key: "weapons", label: "Qurol", x: -24, z: -6, color: 0xdc2626, baseW: 8, baseH: 7 },
-        { key: "barracks", label: "Kazarma", x: 24, z: -6, color: 0x2563eb, baseW: 9, baseH: 7 },
-        { key: "nest", label: "Hayvon Uyasi", x: -28, z: 22, color: 0x059669, baseW: 8, baseH: 6 },
-        { key: "storage", label: "Ombor", x: 28, z: 22, color: 0x7c3aed, baseW: 8, baseH: 6.5 },
-        { key: "tower", label: "Minora", x: 0, z: -34, color: 0x475569, baseW: 5.5, baseH: 13 },
-        { key: "houses", label: "Uylar", x: -46, z: 8, color: 0xd97706, baseW: 7, baseH: 5.5 },
-        { key: "houses2", label: "Uylar II", x: 46, z: 8, color: 0xca8a04, baseW: 7, baseH: 5.5 }
-      ];
-
-      for (const b of layout) {
-        const lvl = b.key === "houses2"
-          ? Math.max(1, state.baseBuildings.houses - 1)
-          : (state.baseBuildings[b.key] || 1);
-        const hScale = 1 + (lvl - 1) * 0.14;
-        const bx = baseIsland.x + b.x;
-        const bz = baseIsland.z + b.z;
-        const bh = b.baseH * hScale;
-
-        let mesh = null;
+      const keys = Object.keys(BUILDING_DEFS);
+      for (const key of keys) {
+        const bDef = BUILDING_DEFS[key];
+        const lvl = state.baseBuildings[key] || 1;
+        const bx = baseIsland.x + bDef.x;
+        const bz = baseIsland.z + bDef.z;
         if (useWebGL) {
-          mesh = new THREE.Mesh(
-            new THREE.BoxGeometry(b.baseW, bh, b.baseW),
-            new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.72, flatShading: true })
-          );
-          mesh.position.set(bx, 2.6 + bh * 0.5, bz);
+          const mesh = createArchitecturalBuildingMesh(bDef, lvl);
+          mesh.position.set(bx, 2.6, bz);
           worldGroup.add(mesh);
           baseStructureMeshes.push(mesh);
         }
       }
 
-      // Allied troops stationed on Base Island scaling with barracks & weapons
-      const troopCount = Math.min(12, 3 + state.baseBuildings.barracks + Math.floor(state.weapons.sword / 2));
-      for (let i = 0; i < troopCount; i++) {
-        const ang = (i / troopCount) * Math.PI * 2;
-        const tx = baseIsland.x + Math.cos(ang) * 34;
-        const tz = baseIsland.z + Math.sin(ang) * 26;
+      // Visible walking citizens ("Aholi") on Base Island scaling with population & houses
+      const citizenVisualCount = Math.min(14, Math.max(4, Math.floor(state.population / 3) + state.baseBuildings.houses));
+      for (let i = 0; i < citizenVisualCount; i++) {
+        const ang = (i / citizenVisualCount) * Math.PI * 2;
+        const cx = baseIsland.x + Math.cos(ang) * 58;
+        const cz = baseIsland.z + Math.sin(ang) * 44;
+        let cMesh = null;
+        if (useWebGL) {
+          cMesh = createMuscularVikingMesh({
+            tunicColor: 0x0d9488,
+            skinColor: 0xfdba74,
+            helmetColor: 0xd97706,
+            scale: 0.85
+          });
+          cMesh.position.set(cx, 2.6, cz);
+          worldGroup.add(cMesh);
+        }
+        alliedCitizens.push({
+          x: cx,
+          z: cz,
+          homeX: cx,
+          homeZ: cz,
+          phase: i * 1.3,
+          mesh: cMesh
+        });
+      }
+
+      // Visible armed troops ("Qo'shin") on Base Island scaling with troopCount & barracks
+      const troopVisualCount = Math.min(14, Math.max(3, state.troopCount + state.baseBuildings.barracks - 1));
+      for (let i = 0; i < troopVisualCount; i++) {
+        const ang = (i / troopVisualCount) * Math.PI * 2 + 0.35;
+        const tx = baseIsland.x + Math.cos(ang) * 38;
+        const tz = baseIsland.z + Math.sin(ang) * 30;
         let tMesh = null;
         if (useWebGL) {
-          tMesh = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.5, 0.62, 1.5, 7),
-            new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.65 })
-          );
-          tMesh.position.set(tx, 3.35, tz);
+          tMesh = createMuscularVikingMesh({
+            tunicColor: 0x16a34a,
+            skinColor: 0xfdba74,
+            helmetColor: 0xe2e8f0,
+            scale: 0.95
+          });
+          tMesh.position.set(tx, 2.6, tz);
           worldGroup.add(tMesh);
         }
         alliedTroops.push({
@@ -1574,11 +2069,8 @@
       const wz = island.z + oz;
       let mesh = null;
       if (useWebGL) {
-        mesh = new THREE.Mesh(
-          new THREE.DodecahedronGeometry(1.35, 0),
-          new THREE.MeshStandardMaterial({ color: new THREE.Color(spec.color), roughness: 0.5 })
-        );
-        mesh.position.set(wx, 3.8, wz);
+        mesh = createRealisticAnimalMesh(catalogId);
+        mesh.position.set(wx, 2.6, wz);
         worldGroup.add(mesh);
       }
       wildAmikins.push({
@@ -1601,11 +2093,13 @@
       const ez = island.z + oz;
       let mesh = null;
       if (useWebGL) {
-        mesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.65, 0.78, 1.85, 8),
-          new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.6 })
-        );
-        mesh.position.set(ex, 3.55, ez);
+        mesh = createMuscularVikingMesh({
+          tunicColor: 0xdc2626,
+          skinColor: 0xfca5a5,
+          helmetColor: 0xef4444,
+          scale: 1.02
+        });
+        mesh.position.set(ex, 2.6, ez);
         worldGroup.add(mesh);
       }
       enemyVikings.push({
@@ -1617,7 +2111,7 @@
         hp: 95,
         maxHp: 95,
         atk: 14,
-        speed: 14.5,
+        speed: 17.5,
         attackCd: 0,
         strafeDir: Math.random() < 0.5 ? 1 : -1,
         mesh
@@ -1626,7 +2120,7 @@
 
     function spawnEnemyShip() {
       const ang = Math.random() * Math.PI * 2;
-      const dist = 420 + Math.random() * (WORLD_RADIUS * 0.65);
+      const dist = 580 + Math.random() * (WORLD_RADIUS * 0.72);
       const sx = Math.cos(ang) * dist;
       const sz = Math.sin(ang) * dist;
       if (isPointOnIsland(sx, sz)) return;
@@ -1634,7 +2128,7 @@
       let mesh = null;
       if (useWebGL) {
         mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(5.2, 2.6, 13.5),
+          new THREE.BoxGeometry(5.6, 2.8, 14.5),
           new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.65 })
         );
         mesh.position.set(sx, 1.1, sz);
@@ -1651,6 +2145,87 @@
       });
     }
 
+    function spawnSurvivorBoat(nearX = null, nearZ = null) {
+      while (survivorBoats.length >= MAX_SURVIVOR_BOATS) {
+        const old = survivorBoats.shift();
+        if (useWebGL && old && old.mesh) worldGroup.remove(old.mesh);
+      }
+      let x = 0;
+      let z = 0;
+      let valid = false;
+      for (let attempt = 0; attempt < 35; attempt++) {
+        if (nearX !== null && nearZ !== null) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = 90 + Math.random() * 260;
+          x = nearX + Math.cos(ang) * dist;
+          z = nearZ + Math.sin(ang) * dist;
+        } else {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = 320 + Math.random() * (WORLD_RADIUS * 0.76);
+          x = Math.cos(ang) * dist;
+          z = Math.sin(ang) * dist;
+        }
+        x = Math.max(-WORLD_RADIUS * 0.92, Math.min(WORLD_RADIUS * 0.92, x));
+        z = Math.max(-WORLD_RADIUS * 0.92, Math.min(WORLD_RADIUS * 0.92, z));
+        if (!isPointOnIsland(x, z)) {
+          valid = true;
+          break;
+        }
+      }
+      if (!valid) return;
+
+      let mesh = null;
+      if (useWebGL) {
+        mesh = new THREE.Group();
+        const boatHull = new THREE.Mesh(
+          new THREE.BoxGeometry(3.2, 1.2, 6.8),
+          new THREE.MeshStandardMaterial({ color: 0xca8a04, roughness: 0.7 })
+        );
+        boatHull.position.y = 0.5;
+        mesh.add(boatHull);
+        const waving = new THREE.Mesh(
+          new THREE.SphereGeometry(0.65, 6, 6),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.5 })
+        );
+        waving.position.y = 1.45;
+        mesh.add(waving);
+        mesh.position.set(x, 0.2, z);
+        worldGroup.add(mesh);
+      }
+
+      survivorBoats.push({
+        x,
+        z,
+        survivors: 3 + Math.floor(Math.random() * 4),
+        phase: Math.random() * 6,
+        mesh
+      });
+    }
+
+    function rescueNearbySurvivorBoats(radius = 75) {
+      if (state.onFoot) return 0;
+      let rescuedTotal = 0;
+      for (let i = survivorBoats.length - 1; i >= 0; i--) {
+        const sb = survivorBoats[i];
+        if (Math.hypot(state.ship.x - sb.x, state.ship.z - sb.z) <= radius) {
+          rescuedTotal += sb.survivors;
+          state.population += sb.survivors;
+          spawnBurstParticles(sb.x, 1.6, sb.z, 0x38bdf8, 8);
+          if (useWebGL && sb.mesh) worldGroup.remove(sb.mesh);
+          survivorBoats.splice(i, 1);
+          spawnSurvivorBoat(state.ship.x, state.ship.z);
+        }
+      }
+      if (rescuedTotal > 0) {
+        sfx.tameSuccess();
+        refreshBaseBuildingsAndPopulation();
+        saveProgress();
+        updateHUD();
+        showToast(`🛶 Qayiqdagi adashgan +${rescuedTotal} aholi qutqarilib manzilgohingizga qo'shildi!`);
+      }
+      return rescuedTotal;
+    }
+
     function spawnSeaCrate(nearX = null, nearZ = null) {
       while (seaCrates.length >= MAX_SEA_CRATES) {
         const old = seaCrates.shift();
@@ -1663,24 +2238,19 @@
       for (let attempt = 0; attempt < 40; attempt++) {
         if (nearX !== null && nearZ !== null) {
           const ang = Math.random() * Math.PI * 2;
-          const dist = 45 + Math.random() * 140;
+          const dist = 50 + Math.random() * 180;
           x = nearX + Math.cos(ang) * dist;
           z = nearZ + Math.sin(ang) * dist;
         } else {
           const ang = Math.random() * Math.PI * 2;
-          const dist = 220 + Math.random() * (WORLD_RADIUS * 0.72);
+          const dist = 260 + Math.random() * (WORLD_RADIUS * 0.78);
           x = Math.cos(ang) * dist;
           z = Math.sin(ang) * dist;
         }
-        x = Math.max(-WORLD_RADIUS * 0.9, Math.min(WORLD_RADIUS * 0.9, x));
-        z = Math.max(-WORLD_RADIUS * 0.9, Math.min(WORLD_RADIUS * 0.9, z));
+        x = Math.max(-WORLD_RADIUS * 0.92, Math.min(WORLD_RADIUS * 0.92, x));
+        z = Math.max(-WORLD_RADIUS * 0.92, Math.min(WORLD_RADIUS * 0.92, z));
 
-        const overIsland = islands.some(isl => {
-          const nx = (x - isl.x) / isl.scaleX;
-          const nz = (z - isl.z) / isl.scaleZ;
-          return pointInPolygon(nx, nz, isl.poly);
-        });
-        if (!overIsland) {
+        if (!isPointOnIsland(x, z)) {
           valid = true;
           break;
         }
@@ -1702,12 +2272,12 @@
 
     function spawnBossLeviathan() {
       if (bossObj) return;
-      const bx = state.ship.x + 140;
-      const bz = state.ship.z + 140;
+      const bx = state.ship.x + 170;
+      const bz = state.ship.z + 170;
       let mesh = null;
       if (useWebGL) {
         mesh = new THREE.Mesh(
-          new THREE.ConeGeometry(7.5, 22, 8),
+          new THREE.ConeGeometry(8.5, 24, 8),
           new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0x450a0a, emissiveIntensity: 0.4, roughness: 0.4 })
         );
         mesh.rotation.x = Math.PI / 2;
@@ -1739,9 +2309,9 @@
     }
 
     // =========================================================================
-    // 7. PROJECTILES, PARTICLES & COMBAT / TAMING / EMBARK MECHANICS
+    // 8. PROJECTILES, PARTICLES & COMBAT / TAMING / EMBARK / BUILDING MENUS
     // =========================================================================
-    function spawnProjectile(x, y, z, vx, vz, fromPlayer, dmg, isTameShot = false) {
+    function spawnProjectile(x, y, z, vx, vz, fromPlayer, dmg) {
       while (projectiles.length >= MAX_PROJECTILES) {
         const old = projectiles.shift();
         if (useWebGL && old && old.mesh) worldGroup.remove(old.mesh);
@@ -1756,8 +2326,7 @@
         x, y, z, vx, vz,
         fromPlayer,
         dmg,
-        isTameShot,
-        life: 2.1,
+        life: 2.2,
         mesh
       });
     }
@@ -1807,6 +2376,27 @@
       }
     }
 
+    function upgradeShipStageAction() {
+      if (!state.started) return;
+      const nextStg = SHIP_STAGES[state.ship.stage] || null;
+      if (!nextStg) {
+        showToast("🏆 Kema allaqachon maksimal 4-bosqichda!");
+        return;
+      }
+      if (!canAfford(nextStg.cost)) {
+        showToast(`❌ Kema bosqichi uchun kerak: ${nextStg.cost.wood}🪵 ${nextStg.cost.stone}🪨 ${nextStg.cost.gold}🪙`);
+        return;
+      }
+      payCost(nextStg.cost);
+      state.ship.stage = nextStg.stage;
+      applyShipStageVisuals();
+      state.ship.hp = state.ship.maxHp;
+      sfx.tameSuccess();
+      saveProgress();
+      updateHUD();
+      showToast(`⛵ ${nextStg.name}ga rivojlandi!`);
+    }
+
     function performShootAction(targetX = null, targetZ = null) {
       if (!state.started) return;
       const leader = getActiveLeaderObj();
@@ -1825,17 +2415,16 @@
           dirZ = dz / len;
           state.playerFoot.yaw = Math.atan2(dirX, dirZ);
         }
-        const dmg = Math.round((16 + state.weapons.sword * 5 + state.weapons.bow * 6 + state.baseBuildings.weapons * 4 + petBonus) * leader.atkMult);
-        const spd = 68;
+        const dmg = Math.round((18 + state.weapons.sword * 5 + state.weapons.bow * 6 + state.baseBuildings.weapons * 4 + state.troopCount * 1.2 + petBonus) * leader.atkMult);
+        const spd = 72;
         spawnProjectile(
-          state.playerFoot.x + dirX * 2.2,
-          4.2,
-          state.playerFoot.z + dirZ * 2.2,
+          state.playerFoot.x + dirX * 2.4,
+          4.4,
+          state.playerFoot.z + dirZ * 2.4,
           dirX * spd,
           dirZ * spd,
           true,
-          dmg,
-          false
+          dmg
         );
         sfx.shoot();
       } else {
@@ -1850,16 +2439,15 @@
           dirZ = dz / len;
         }
         const dmg = Math.round((stg.cannonDmg + state.weapons.cannon * 9 + state.cabinUpgrades.armory * 8 + petBonus) * leader.atkMult);
-        const spd = 82;
+        const spd = 88;
         spawnProjectile(
-          state.ship.x + dirX * 5.5,
-          2.6,
-          state.ship.z + dirZ * 5.5,
+          state.ship.x + dirX * 6.0,
+          2.8,
+          state.ship.z + dirZ * 6.0,
           dirX * spd,
           dirZ * spd,
           true,
-          dmg,
-          false
+          dmg
         );
         sfx.shoot();
       }
@@ -1874,7 +2462,7 @@
       const px = state.playerFoot.x;
       const pz = state.playerFoot.z;
       let nearest = null;
-      let bestDist = 42;
+      let bestDist = 48;
       for (const wa of wildAmikins) {
         const d = Math.hypot(px - wa.x, pz - wa.z);
         if (d < bestDist) {
@@ -1916,17 +2504,45 @@
       showToast(`🎉 ${spec.name} qo'lga o'rgatildi va sodiq Uy Hayvoningizga aylandi!`);
     }
 
+    function findNearbyBaseBuilding() {
+      if (!state.onFoot || !baseIsland) return null;
+      const px = state.playerFoot.x;
+      const pz = state.playerFoot.z;
+      let best = null;
+      let bestD = 30;
+      for (const key of Object.keys(BUILDING_DEFS)) {
+        const bd = BUILDING_DEFS[key];
+        const bx = baseIsland.x + bd.x;
+        const bz = baseIsland.z + bd.z;
+        const d = Math.hypot(px - bx, pz - bz);
+        if (d < bestD) {
+          bestD = d;
+          best = bd;
+        }
+      }
+      return best;
+    }
+
+    function handleInteractKeyOrSensor() {
+      if (!state.started) return;
+      if (state.onFoot) {
+        const bDef = findNearbyBaseBuilding();
+        if (bDef) {
+          openBuildingMenu(bDef.key);
+          return;
+        }
+      }
+      toggleEmbarkDisembark();
+    }
+
     function toggleEmbarkDisembark() {
       if (!state.started) return;
       if (state.onFoot) {
         const curIsl = isPointOnIsland(state.playerFoot.x, state.playerFoot.z);
-        if (!curIsl) {
-          showToast("⛵ Siz hozir oroldasiz, qirg'oqqa yaqinlashib kemaga chiqing.");
-          return;
-        }
+        if (!curIsl) return;
         const waterPt = findNearestWaterPoint(state.playerFoot.x, state.playerFoot.z, curIsl);
         const distToWater = Math.hypot(state.playerFoot.x - waterPt.x, state.playerFoot.z - waterPt.z);
-        if (distToWater > 52) {
+        if (distToWater > 68) {
           showToast("🌊 Kemaga chiqish uchun orol qirg'og'iga yaqinroq boring!");
           return;
         }
@@ -1937,12 +2553,12 @@
         sfx.embark();
         saveProgress();
         updateHUD();
-        showToast(`⛵ Kemaga chiqdingiz! ${curIsl.name} qirg'og'idan dengizga suzishingiz mumkin.`);
+        showToast(`⛵ Kemaga chiqdingiz! ${curIsl.name} qirg'og'idan dengizga suzing.`);
       } else {
         let targetIsl = null;
         for (const isl of islands) {
           const shore = findNearestShorePoint(state.ship.x, state.ship.z, isl);
-          if (Math.hypot(state.ship.x - shore.x, state.ship.z - shore.z) <= 58) {
+          if (Math.hypot(state.ship.x - shore.x, state.ship.z - shore.z) <= 72) {
             targetIsl = isl;
             state.playerFoot.x = shore.x;
             state.playerFoot.z = shore.z;
@@ -1964,27 +2580,32 @@
 
     function gatherNearbyResources() {
       if (!state.started) return;
-      const cargoMult = 1 + (state.cabinUpgrades.cargo - 1) * 0.25 + (state.baseBuildings.storage - 1) * 0.12;
+      const workMult = getWorkSpeedMultiplier();
+      const cargoMult = (1 + (state.cabinUpgrades.cargo - 1) * 0.25 + (state.baseBuildings.storage - 1) * 0.14) * workMult;
       let gathered = 0;
+
+      if (!state.onFoot) {
+        rescueNearbySurvivorBoats(85);
+      }
 
       if (state.onFoot) {
         const px = state.playerFoot.x;
         const pz = state.playerFoot.z;
         for (const rn of resourceNodes) {
           if (rn.cooldown > 0) continue;
-          if (Math.hypot(px - rn.x, pz - rn.z) <= 28) {
-            rn.cooldown = 16;
+          if (Math.hypot(px - rn.x, pz - rn.z) <= 34) {
+            rn.cooldown = 10;
             if (useWebGL && rn.mesh) rn.mesh.visible = false;
             if (rn.kind === "tree") {
-              const amt = Math.round((20 + state.weapons.sword * 2) * cargoMult);
+              const amt = Math.round((24 + state.weapons.sword * 3) * cargoMult);
               state.resources.wood += amt;
               gathered += amt;
             } else if (rn.kind === "crystal") {
-              const amt = Math.max(5, Math.round(7 * cargoMult));
+              const amt = Math.max(6, Math.round(9 * cargoMult));
               state.resources.crystal += amt;
               gathered += amt;
             } else {
-              const amt = Math.round((18 + state.weapons.bow * 2) * cargoMult);
+              const amt = Math.round((22 + state.weapons.bow * 3) * cargoMult);
               state.resources.stone += amt;
               gathered += amt;
             }
@@ -1995,12 +2616,12 @@
         const sz = playerShip.position.z;
         for (let i = seaCrates.length - 1; i >= 0; i--) {
           const sc = seaCrates[i];
-          if (Math.hypot(sx - sc.x, sz - sc.z) <= 38) {
+          if (Math.hypot(sx - sc.x, sz - sc.z) <= 46) {
             if (useWebGL && sc.mesh) worldGroup.remove(sc.mesh);
             seaCrates.splice(i, 1);
-            const wAmt = Math.round(18 * cargoMult);
-            const sAmt = Math.round(15 * cargoMult);
-            const gAmt = Math.round(20 * cargoMult);
+            const wAmt = Math.round(22 * cargoMult);
+            const sAmt = Math.round(18 * cargoMult);
+            const gAmt = Math.round(24 * cargoMult);
             state.resources.wood += wAmt;
             state.resources.stone += sAmt;
             state.resources.gold += gAmt;
@@ -2011,19 +2632,19 @@
 
         for (const rn of resourceNodes) {
           if (rn.cooldown > 0) continue;
-          if (Math.hypot(sx - rn.x, sz - rn.z) <= 46) {
-            rn.cooldown = 18;
+          if (Math.hypot(sx - rn.x, sz - rn.z) <= 54) {
+            rn.cooldown = 12;
             if (useWebGL && rn.mesh) rn.mesh.visible = false;
             if (rn.kind === "tree") {
-              const amt = Math.round((16 + state.ship.stage * 3) * cargoMult);
+              const amt = Math.round((20 + state.ship.stage * 4) * cargoMult);
               state.resources.wood += amt;
               gathered += amt;
             } else if (rn.kind === "crystal") {
-              const amt = Math.max(4, Math.round(6 * cargoMult));
+              const amt = Math.max(5, Math.round(8 * cargoMult));
               state.resources.crystal += amt;
               gathered += amt;
             } else {
-              const amt = Math.round((15 + state.ship.stage * 2) * cargoMult);
+              const amt = Math.round((18 + state.ship.stage * 3) * cargoMult);
               state.resources.stone += amt;
               gathered += amt;
             }
@@ -2037,12 +2658,10 @@
         saveProgress();
         updateHUD();
         showToast(state.onFoot
-          ? `⛏️ Oroldan resurslar yig'ildi (+${gathered})!`
-          : `⛵ Kemada dengiz/qirg'oq resurslari yig'ildi (+${gathered})!`);
-      } else {
-        showToast(state.onFoot
-          ? "🔍 Yaqin atrofda daraxt yoki tosh topilmadi — orol ichida yuring."
-          : "🔍 Kemaga yaqin suzuvchi sandiq yoki qirg'oq boyligi topilmadi.");
+          ? `⛏️ Tezlashgan ish bilan resurslar yig'ildi (+${gathered})!`
+          : `⛵ Kemada resurslar yig'ildi (+${gathered})!`);
+      } else if (state.onFoot) {
+        showToast("🔍 Yaqin atrofda daraxt yoki tosh topilmadi — orol ichida yuring.");
       }
     }
 
@@ -2050,28 +2669,22 @@
       if (!state.started) return;
       if (!state.autoBuildEnabled && !manualTrigger) return;
 
-      const bOrder = ["hall", "weapons", "barracks", "nest", "storage", "tower", "houses"];
+      const bOrder = ["hall", "houses", "barracks", "weapons", "nest", "storage", "tower"];
       for (const key of bOrder) {
         const lvl = state.baseBuildings[key] || 1;
         if (lvl >= 10) continue;
-        const cost = { wood: 35 * lvl, stone: 25 * lvl, gold: 20 * lvl };
+        const cost = { wood: 30 * lvl, stone: 22 * lvl, gold: 18 * lvl };
         if (canAfford(cost)) {
           payCost(cost);
           state.baseBuildings[key] = lvl + 1;
-          refreshBaseBuildingsAndTroops();
+          state.population += 3;
+          state.troopCount += 1;
+          refreshBaseBuildingsAndPopulation();
           sfx.tameSuccess();
           saveProgress();
           updateHUD();
-          const bNames = {
-            hall: "Bosh Qal'a",
-            nest: "Uy Hayvonlari Uyasi",
-            storage: "Omborxona",
-            weapons: "Qurol Ustaxonasi",
-            barracks: "Qo'shin Kazarmasi",
-            tower: "Himoya Minorasi",
-            houses: "Aholi Uylari"
-          };
-          showToast(`🏗️ Avto-Qurilish: ${bNames[key]} Lv.${lvl + 1} ga rivojlandi (${getSettlementStageLabel()})!`);
+          const bDef = BUILDING_DEFS[key];
+          showToast(`🏗️ Avto-Qurilish: ${bDef ? bDef.name : key} Lv.${lvl + 1} (${getSettlementStageLabel()})!`);
           return;
         }
       }
@@ -2080,12 +2693,13 @@
       for (const wKey of wOrder) {
         const lvl = state.weapons[wKey] || 1;
         if (lvl >= 10) continue;
-        const cost = { wood: 25 * lvl, stone: 25 * lvl, gold: 35 * lvl };
+        const cost = { wood: 24 * lvl, stone: 22 * lvl, gold: 30 * lvl };
         if (canAfford(cost)) {
           payCost(cost);
           state.weapons[wKey] = lvl + 1;
-          if (wKey === "shield") state.playerFoot.hp = state.playerFoot.maxHp + state.weapons.shield * 15;
-          refreshBaseBuildingsAndTroops();
+          if (wKey === "shield") state.playerFoot.maxHp += 18;
+          state.playerFoot.hp = state.playerFoot.maxHp;
+          refreshBaseBuildingsAndPopulation();
           sfx.tameSuccess();
           saveProgress();
           updateHUD();
@@ -2098,7 +2712,7 @@
         state.autoBuildEnabled = !state.autoBuildEnabled;
         updateHUD();
         showToast(state.autoBuildEnabled
-          ? "🏗️ Avto-Qurilish YOQILDI — resurs yig'ilganda baza avtomatik quriladi!"
+          ? "🏗️ Avto-Qurilish YOQILDI!"
           : "⏸️ Avto-Qurilish to'xtatildi.");
       }
     }
@@ -2123,30 +2737,29 @@
       if (state.playerFoot.xp >= needed) {
         state.playerFoot.xp -= needed;
         state.playerFoot.level += 1;
-        state.playerFoot.maxHp += 20;
+        state.playerFoot.maxHp += 22;
         state.playerFoot.hp = state.playerFoot.maxHp;
         showToast(`⭐ Daraja oshdi! Endi ${state.playerFoot.level}-darajadasiz!`);
       }
       const pet = state.ownedAmikins[state.activeAmikin];
       if (pet) {
-        pet.xp += Math.round(amount * 0.7);
-        const petNeed = pet.level * 80;
+        pet.xp += Math.round(amount * 0.8);
+        const petNeed = pet.level * 75;
         if (pet.xp >= petNeed) {
           pet.xp -= petNeed;
           pet.level += 1;
-          pet.maxHp += 18;
+          pet.maxHp += 20;
           pet.hp = pet.maxHp;
         }
       }
     }
 
     // =========================================================================
-    // 8. INPUT HANDLING: JOYSTICK, D-PAD, KEYBOARD, MOUSE & FRAME TOGGLE
+    // 9. INPUT HANDLING: JOYSTICK, D-PAD, KEYBOARD, MOUSE & FRAME TOGGLE
     // =========================================================================
     const input = {
       moveX: 0,
       moveY: 0,
-      rotInput: 0,
       keys: {},
       dpad: { up: false, down: false, left: false, right: false, rotL: false, rotR: false }
     };
@@ -2244,13 +2857,18 @@
       btn.addEventListener("pointercancel", release);
     });
 
-    // Action buttons
+    // Circular action buttons
     document.getElementById("btn-act-fire").addEventListener("click", () => performShootAction());
     document.getElementById("btn-act-tame").addEventListener("click", () => performTameAction());
     document.getElementById("btn-act-gather").addEventListener("click", () => gatherNearbyResources());
     document.getElementById("btn-act-embark").addEventListener("click", () => toggleEmbarkDisembark());
     document.getElementById("btn-act-cabin").addEventListener("click", () => enterCabinRoom("captain"));
-    document.getElementById("btn-act-base").addEventListener("click", () => runAutoBaseConstruction(true));
+    document.getElementById("btn-act-shipup").addEventListener("click", () => upgradeShipStageAction());
+
+    // Proximity sensor button for buildings
+    document.getElementById("proximity-sensor").addEventListener("click", () => {
+      if (nearbyBuildingDef) openBuildingMenu(nearbyBuildingDef.key);
+    });
 
     // Keyboard controls
     window.addEventListener("keydown", e => {
@@ -2264,11 +2882,13 @@
       } else if (code === "KeyF") {
         performTameAction();
       } else if (code === "KeyE" || code === "KeyG") {
-        toggleEmbarkDisembark();
+        handleInteractKeyOrSensor();
       } else if (code === "KeyR") {
         gatherNearbyResources();
       } else if (code === "KeyC") {
         enterCabinRoom("captain");
+      } else if (code === "KeyK") {
+        upgradeShipStageAction();
       } else if (code === "KeyQ" || code === "Digit1" || code === "Digit2" || code === "Digit3") {
         if (state.ownedAmikins.length > 0) {
           state.activeAmikin = (state.activeAmikin + 1) % state.ownedAmikins.length;
@@ -2334,18 +2954,319 @@
 
     glCanvas.addEventListener("wheel", e => {
       e.preventDefault();
-      state.camera.distance = Math.max(24, Math.min(145, state.camera.distance + e.deltaY * 0.04));
+      state.camera.distance = Math.max(30, Math.min(175, state.camera.distance + e.deltaY * 0.045));
     }, { passive: false });
 
     // =========================================================================
-    // 9. MODALS: BASE/SHIP/LEADERS, UY HAYVONLARI & 3D CABIN ROOMS
+    // 10. MODALS: 1-TAP FULL WORLD MAP, BUILDINGS, BASE/SHIP, PETS & CABINS
     // =========================================================================
+    const worldMapModal = document.getElementById("world-map-modal");
+    const buildingModal = document.getElementById("building-modal");
     const manageModal = document.getElementById("manage-modal");
     const amikinModal = document.getElementById("amikin-modal");
     const cabinModal = document.getElementById("cabin-modal");
     let activeManageTab = "base";
     let activeCabinRoom = "captain";
 
+    function openFullWorldMap() {
+      worldMapModal.classList.remove("hidden");
+      drawFullWorldMap();
+    }
+
+    function closeFullWorldMap() {
+      worldMapModal.classList.add("hidden");
+    }
+
+    document.getElementById("minimap-wrap").addEventListener("click", openFullWorldMap);
+    document.getElementById("btn-close-world-map").addEventListener("click", closeFullWorldMap);
+    fullMapCanvas.addEventListener("click", closeFullWorldMap);
+
+    function drawFullWorldMap() {
+      const w = fullMapCanvas.width;
+      const h = fullMapCanvas.height;
+      fullMapCtx.clearRect(0, 0, w, h);
+      fullMapCtx.fillStyle = "#05182d";
+      fullMapCtx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const scale = (Math.min(w, h) * 0.44) / WORLD_RADIUS;
+
+      // Draw all 10 country-silhouette islands
+      for (const isl of islands) {
+        fullMapCtx.beginPath();
+        isl.poly.forEach((pt, idx) => {
+          const sx = cx + (isl.x + pt[0] * isl.scaleX) * scale;
+          const sy = cy + (isl.z + pt[1] * isl.scaleZ) * scale;
+          if (idx === 0) fullMapCtx.moveTo(sx, sy);
+          else fullMapCtx.lineTo(sx, sy);
+        });
+        fullMapCtx.closePath();
+        fullMapCtx.fillStyle = isl.isBase ? "rgba(251, 191, 36, 0.35)" : "rgba(52, 211, 153, 0.28)";
+        fullMapCtx.fill();
+        fullMapCtx.lineWidth = isl.isBase ? 2 : 1.3;
+        fullMapCtx.strokeStyle = isl.isBase ? "#fbbf24" : "#34d399";
+        fullMapCtx.stroke();
+
+        const lx = cx + isl.x * scale;
+        const ly = cy + isl.z * scale;
+        fullMapCtx.fillStyle = "#f8fafc";
+        fullMapCtx.font = "bold 10.5px Inter, sans-serif";
+        fullMapCtx.textAlign = "center";
+        fullMapCtx.fillText(isl.country, lx, ly - 5);
+      }
+
+      // Stranded survivor boats
+      for (const sb of survivorBoats) {
+        const bx = cx + sb.x * scale;
+        const by = cy + sb.z * scale;
+        fullMapCtx.fillStyle = "#38bdf8";
+        fullMapCtx.beginPath();
+        fullMapCtx.arc(bx, by, 3.2, 0, Math.PI * 2);
+        fullMapCtx.fill();
+      }
+
+      // Enemy Viking ships
+      for (const es of enemyShips) {
+        const ex = cx + es.x * scale;
+        const ey = cy + es.z * scale;
+        fullMapCtx.fillStyle = "#ef4444";
+        fullMapCtx.beginPath();
+        fullMapCtx.arc(ex, ey, 4.2, 0, Math.PI * 2);
+        fullMapCtx.fill();
+      }
+
+      // Player position (foot or ship)
+      const px = cx + (state.onFoot ? state.playerFoot.x : state.ship.x) * scale;
+      const py = cy + (state.onFoot ? state.playerFoot.z : state.ship.z) * scale;
+      fullMapCtx.fillStyle = "#60a5fa";
+      fullMapCtx.beginPath();
+      fullMapCtx.arc(px, py, 5.5, 0, Math.PI * 2);
+      fullMapCtx.fill();
+      fullMapCtx.strokeStyle = "#ffffff";
+      fullMapCtx.lineWidth = 1.5;
+      fullMapCtx.stroke();
+
+      document.getElementById("full-map-summary").textContent =
+        `Dunyo radiusi: ${WORLD_RADIUS} • Orollar: ${islands.length} ta • Dushman kemalar: ${enemyShips.length} ta • Aholi: ${state.population}`;
+    }
+
+    // Dedicated Building Interior Task Menus
+    document.getElementById("btn-close-building").addEventListener("click", () => {
+      buildingModal.classList.add("hidden");
+    });
+
+    function openBuildingMenu(key) {
+      const bDef = BUILDING_DEFS[key];
+      if (!bDef) return;
+      const lvl = state.baseBuildings[key] || 1;
+      const upgCost = { wood: 30 * lvl, stone: 22 * lvl, gold: 18 * lvl };
+
+      document.getElementById("building-modal-title").textContent = `${bDef.icon} ${bDef.name} (Lv.${lvl})`;
+      const body = document.getElementById("building-modal-body");
+
+      let taskHtml = "";
+      if (key === "hall") {
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div><b>Manzilgoh Bosqichi:</b> ${getSettlementStageLabel()}</div>
+            <div><b>Aholi:</b> ${state.population} • <b>Qo'shin:</b> ${state.troopCount} • <b>Ish Tezligi:</b> x${getWorkSpeedMultiplier().toFixed(2)}</div>
+          </div>
+          <button class="btn-pill" id="b-act-boost" type="button">⚡ Tezlashgan Avto-Qurilish</button>
+        `;
+      } else if (key === "nest") {
+        const pet = state.ownedAmikins[state.activeAmikin];
+        const pSpec = pet ? AMIKIN_CATALOG[pet.catalogId] : null;
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div><b>Faol Uy Hayvoni:</b> ${pSpec ? `${pSpec.name} (Lv.${pet.level})` : "Yo'q"}</div>
+            <div><b>Jami Uy Hayvonlari:</b> ${state.ownedAmikins.length} ta (Tulki, Bo'ri, Burgut, Ayiq, Qoplon)</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-pill" id="b-act-heal-pet" type="button">💚 Faol Hayvonni Davolash (15🪙)</button>
+            <button class="btn-pill" id="b-act-open-pets" type="button">🐾 Barcha Hayvonlar</button>
+          </div>
+        `;
+      } else if (key === "storage") {
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div>🪵 Yog'och: ${Math.floor(state.resources.wood)} • 🪨 Tosh: ${Math.floor(state.resources.stone)}</div>
+            <div>🪙 Oltin: ${Math.floor(state.resources.gold)} • 💎 Ma'dan: ${Math.floor(state.resources.crystal)}</div>
+          </div>
+          <button class="btn-pill" id="b-act-collect-bonus" type="button">📦 Ombor Tezligini Ishlatish (+25🪵, +20🪨, +20🪙)</button>
+        `;
+      } else if (key === "weapons") {
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div>Qilich Lv.${state.weapons.sword} • Kamon Lv.${state.weapons.bow} • Qalqon Lv.${state.weapons.shield} • To'p Lv.${state.weapons.cannon}</div>
+          </div>
+          <button class="btn-pill" id="b-act-forge" type="button">⚔️ Qurollarni Kuchaytirish (30🪵, 25🪙)</button>
+        `;
+      } else if (key === "barracks") {
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div><b>Joriy Qo'shin:</b> ${state.troopCount} askar • <b>Aholi:</b> ${state.population}</div>
+          </div>
+          <button class="btn-pill" id="b-act-recruit" type="button">🛡️ +3 Jangchi Yollash (25🪙, 15🪵)</button>
+        `;
+      } else if (key === "tower") {
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div><b>Minora Darajasi:</b> Lv.${lvl} • <b>Mudofaa Kuchi:</b> ${lvl * 28}</div>
+          </div>
+          <button class="btn-pill" id="b-act-fortify" type="button">🗼 Mudofaani Kuchaytirish (25🪨, 20🪙)</button>
+        `;
+      } else if (key === "houses") {
+        taskHtml = `
+          <div class="stat-box" style="margin-bottom:8px; font-size:11.5px;">
+            <div><b>Aholi Soni:</b> ${state.population} • <b>Ish Tezligi:</b> x${getWorkSpeedMultiplier().toFixed(2)}</div>
+          </div>
+          <button class="btn-pill" id="b-act-welcome" type="button">🏡 +4 Yangi Aholi Joylashtirish (20🪵, 20🪙)</button>
+        `;
+      }
+
+      body.innerHTML = `
+        <p style="margin:0 0 8px; font-size:11.5px; color:#cbd5e1; line-height:1.4;">${bDef.desc}</p>
+        ${taskHtml}
+        <div class="stat-box" style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="font-size:11px; color:#fbbf24;">
+            Binoni Yangilash (Lv.${lvl + 1}): ${upgCost.wood}🪵 ${upgCost.stone}🪨 ${upgCost.gold}🪙
+          </div>
+          <button class="btn-pill" id="b-act-upgrade" type="button">⬆️ Yangilash</button>
+        </div>
+      `;
+
+      const upgBtn = body.querySelector("#b-act-upgrade");
+      if (upgBtn) {
+        upgBtn.addEventListener("click", () => {
+          if (!canAfford(upgCost)) {
+            showToast("❌ Binoni yangilash uchun resurs yetarli emas!");
+            return;
+          }
+          payCost(upgCost);
+          state.baseBuildings[key] = lvl + 1;
+          state.population += 3;
+          state.troopCount += 1;
+          refreshBaseBuildingsAndPopulation();
+          sfx.tameSuccess();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast(`🏗️ ${bDef.name} Lv.${lvl + 1} ga ko'tarildi!`);
+        });
+      }
+
+      const boostBtn = body.querySelector("#b-act-boost");
+      if (boostBtn) {
+        boostBtn.addEventListener("click", () => {
+          runAutoBaseConstruction(true);
+          openBuildingMenu(key);
+        });
+      }
+
+      const healPetBtn = body.querySelector("#b-act-heal-pet");
+      if (healPetBtn) {
+        healPetBtn.addEventListener("click", () => {
+          const pet = state.ownedAmikins[state.activeAmikin];
+          if (!pet) return;
+          if (state.resources.gold < 15) { showToast("❌ 15🪙 kerak!"); return; }
+          state.resources.gold -= 15;
+          pet.hp = pet.maxHp;
+          sfx.gather();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast("💚 Faol Uy Hayvoni davolandi!");
+        });
+      }
+
+      const openPetsBtn = body.querySelector("#b-act-open-pets");
+      if (openPetsBtn) {
+        openPetsBtn.addEventListener("click", () => {
+          buildingModal.classList.add("hidden");
+          amikinModal.classList.remove("hidden");
+          renderAmikinModal();
+        });
+      }
+
+      const collectBtn = body.querySelector("#b-act-collect-bonus");
+      if (collectBtn) {
+        collectBtn.addEventListener("click", () => {
+          state.resources.wood += 25;
+          state.resources.stone += 20;
+          state.resources.gold += 20;
+          sfx.gather();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast("📦 Omborxona unumdorligi resurs qo'shdi!");
+        });
+      }
+
+      const forgeBtn = body.querySelector("#b-act-forge");
+      if (forgeBtn) {
+        forgeBtn.addEventListener("click", () => {
+          if (!canAfford({ wood: 30, gold: 25 })) { showToast("❌ 30🪵 va 25🪙 kerak!"); return; }
+          payCost({ wood: 30, gold: 25 });
+          state.weapons.sword += 1;
+          state.weapons.cannon += 1;
+          sfx.tameSuccess();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast("⚔️ Qilich va To'p darajasi oshirildi!");
+        });
+      }
+
+      const recruitBtn = body.querySelector("#b-act-recruit");
+      if (recruitBtn) {
+        recruitBtn.addEventListener("click", () => {
+          if (!canAfford({ wood: 15, gold: 25 })) { showToast("❌ 15🪵 va 25🪙 kerak!"); return; }
+          payCost({ wood: 15, gold: 25 });
+          state.troopCount += 3;
+          refreshBaseBuildingsAndPopulation();
+          sfx.tameSuccess();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast("🛡️ +3 yangi jangchi qo'shinga qo'shildi!");
+        });
+      }
+
+      const fortifyBtn = body.querySelector("#b-act-fortify");
+      if (fortifyBtn) {
+        fortifyBtn.addEventListener("click", () => {
+          if (!canAfford({ stone: 25, gold: 20 })) { showToast("❌ 25🪨 va 20🪙 kerak!"); return; }
+          payCost({ stone: 25, gold: 20 });
+          state.baseBuildings.tower += 1;
+          refreshBaseBuildingsAndPopulation();
+          sfx.tameSuccess();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast("🗼 Himoya Minorasi kuchaytirildi!");
+        });
+      }
+
+      const welcomeBtn = body.querySelector("#b-act-welcome");
+      if (welcomeBtn) {
+        welcomeBtn.addEventListener("click", () => {
+          if (!canAfford({ wood: 20, gold: 20 })) { showToast("❌ 20🪵 va 20🪙 kerak!"); return; }
+          payCost({ wood: 20, gold: 20 });
+          state.population += 4;
+          refreshBaseBuildingsAndPopulation();
+          sfx.tameSuccess();
+          saveProgress();
+          updateHUD();
+          openBuildingMenu(key);
+          showToast("🏡 +4 yangi aholi manzilgohga qo'shildi!");
+        });
+      }
+
+      buildingModal.classList.remove("hidden");
+    }
+
+    // Manage Modal (Base / Ship / Leaders)
     document.getElementById("btn-manage").addEventListener("click", () => {
       manageModal.classList.remove("hidden");
       renderManageTab();
@@ -2369,23 +3290,14 @@
         const grid = document.createElement("div");
         grid.className = "item-grid";
 
-        const bDefs = [
-          { key: "hall", name: "Bosh Qal'a", desc: "Manzilgoh markazi va daromad" },
-          { key: "weapons", name: "Qurol Ustaxonasi", desc: "Qilich/kamon/qalqon/to'p kuchi" },
-          { key: "barracks", name: "Qo'shin Kazarmasi", desc: "Baza qo'shinlari soni" },
-          { key: "nest", name: "Uy Hayvonlari Uyasi", desc: "Hamroh hayvonlar maskani" },
-          { key: "storage", name: "Omborxona", desc: "Resurs yig'ish bonusi" },
-          { key: "tower", name: "Himoya Minorasi", desc: "Orol mudofaasi va yog'och" },
-          { key: "houses", name: "Aholi Uylari", desc: "Oltin daromadi va aholi" }
-        ];
-
-        for (const bd of bDefs) {
-          const lvl = state.baseBuildings[bd.key] || 1;
-          const cost = { wood: 35 * lvl, stone: 25 * lvl, gold: 20 * lvl };
+        for (const key of Object.keys(BUILDING_DEFS)) {
+          const bd = BUILDING_DEFS[key];
+          const lvl = state.baseBuildings[key] || 1;
+          const cost = { wood: 30 * lvl, stone: 22 * lvl, gold: 18 * lvl };
           const card = document.createElement("div");
           card.className = "stat-box";
           card.innerHTML = `
-            <div style="font-weight:700; font-size:12px; color:#fbbf24;">${bd.name} (Lv.${lvl})</div>
+            <div style="font-weight:700; font-size:12px; color:#fbbf24;">${bd.icon} ${bd.name} (Lv.${lvl})</div>
             <div style="font-size:10.5px; color:#cbd5e1; margin:3px 0 6px;">${bd.desc}</div>
             <div style="font-size:10px; color:#94a3b8; margin-bottom:6px;">Narx: ${cost.wood}🪵 ${cost.stone}🪨 ${cost.gold}🪙</div>
             <button class="btn-pill" type="button">Qurish / Oshirish</button>
@@ -2396,8 +3308,10 @@
               return;
             }
             payCost(cost);
-            state.baseBuildings[bd.key] = lvl + 1;
-            refreshBaseBuildingsAndTroops();
+            state.baseBuildings[key] = lvl + 1;
+            state.population += 3;
+            state.troopCount += 1;
+            refreshBaseBuildingsAndPopulation();
             sfx.tameSuccess();
             saveProgress();
             updateHUD();
@@ -2439,19 +3353,8 @@
         const upBtn = box.querySelector("#btn-upgrade-ship-modal");
         if (upBtn && nextStg) {
           upBtn.addEventListener("click", () => {
-            if (!canAfford(nextStg.cost)) {
-              showToast("❌ Kemani rivojlantirish uchun resurs yetarli emas!");
-              return;
-            }
-            payCost(nextStg.cost);
-            state.ship.stage = nextStg.stage;
-            applyShipStageVisuals();
-            state.ship.hp = state.ship.maxHp;
-            sfx.tameSuccess();
-            saveProgress();
-            updateHUD();
+            upgradeShipStageAction();
             renderManageTab();
-            showToast(`⛵ ${nextStg.name}ga rivojlandi!`);
           });
         }
       } else if (activeManageTab === "leaders") {
@@ -2538,7 +3441,7 @@
       });
     }
 
-    // Enterable 3D Cabin Rooms (Sea of Conquest style)
+    // Enterable 3D Ship Cabin Rooms
     document.getElementById("btn-cabin-room").addEventListener("click", () => enterCabinRoom(activeCabinRoom));
     document.getElementById("btn-close-cabin").addEventListener("click", () => {
       state.inCabin = null;
@@ -2576,24 +3479,24 @@
           accent: "#fbbf24"
         },
         armory: {
-          title: "💣 Qurol Xonasi",
-          desc: "To'p va kema qurollarini kuchaytirish xonasi.",
+          title: "💣 Qurol Kayutasi",
+          desc: "To'p va kema qurollarini kuchaytirish kayutasi.",
           stat: `Daraja: Lv.${state.cabinUpgrades.armory} • Qo'shimcha Zarba: +${state.cabinUpgrades.armory * 8}`,
           cost: { wood: 28 * state.cabinUpgrades.armory, stone: 20 * state.cabinUpgrades.armory, gold: 30 * state.cabinUpgrades.armory },
           bg: "#450a0a",
           accent: "#f87171"
         },
         amikin: {
-          title: "🐾 Uy Hayvoni Xonasi",
-          desc: "Hamroh Uy Hayvonlari dam oladigan va jangovar quvvatini oshiradigan xona.",
+          title: "🐾 Uy Hayvonlari Kayutasi",
+          desc: "Hamroh Uy Hayvonlari dam oladigan va jangovar quvvatini oshiradigan kayuta.",
           stat: `Daraja: Lv.${state.cabinUpgrades.amikin} • Hayvonlar: ${state.ownedAmikins.length} ta`,
           cost: { wood: 25 * state.cabinUpgrades.amikin, gold: 28 * state.cabinUpgrades.amikin },
           bg: "#082f49",
           accent: "#38bdf8"
         },
         cargo: {
-          title: "📦 Ombor Xonasi",
-          desc: "Dengiz va orollardan yig'ilgan resurslar hajmini oshiruvchi xona.",
+          title: "📦 Ombor Kayutasi",
+          desc: "Dengiz va orollardan yig'ilgan resurslar hajmini oshiruvchi kayuta.",
           stat: `Daraja: Lv.${state.cabinUpgrades.cargo} • Yig'im Bonusi: +${(state.cabinUpgrades.cargo - 1) * 25}%`,
           cost: { wood: 32 * state.cabinUpgrades.cargo, stone: 24 * state.cabinUpgrades.cargo },
           bg: "#2e1065",
@@ -2606,7 +3509,6 @@
       cabinCtx.fillStyle = info.bg;
       cabinCtx.fillRect(0, 0, cabinCanvas.width, cabinCanvas.height);
 
-      // Wooden cabin deck & walls
       cabinCtx.strokeStyle = "#d97706";
       cabinCtx.lineWidth = 4;
       cabinCtx.strokeRect(12, 12, cabinCanvas.width - 24, cabinCanvas.height - 24);
@@ -2614,7 +3516,6 @@
       cabinCtx.fillStyle = "rgba(120, 53, 15, 0.55)";
       cabinCtx.fillRect(22, 130, cabinCanvas.width - 44, 62);
 
-      // Room props
       cabinCtx.fillStyle = info.accent;
       cabinCtx.beginPath();
       cabinCtx.arc(105, 108, 22, 0, Math.PI * 2);
@@ -2636,12 +3537,12 @@
         <div style="font-size:10.5px; color:#94a3b8; margin-bottom:8px;">
           Yangilash narxi: ${info.cost.wood || 0}🪵 ${info.cost.stone || 0}🪨 ${info.cost.gold || 0}🪙
         </div>
-        <button class="btn-pill" id="btn-upgrade-cabin-room" type="button">⬆️ Xonani Yangilash</button>
+        <button class="btn-pill" id="btn-upgrade-cabin-room" type="button">⬆️ Kayutani Yangilash</button>
       `;
 
       details.querySelector("#btn-upgrade-cabin-room").addEventListener("click", () => {
         if (!canAfford(info.cost)) {
-          showToast("❌ Xonani yangilash uchun resurs yetarli emas!");
+          showToast("❌ Kayutani yangilash uchun resurs yetarli emas!");
           return;
         }
         payCost(info.cost);
@@ -2676,11 +3577,11 @@
       sfx.gather();
       runAutoBaseConstruction(false);
       updateHUD();
-      showToast("🚶 Baza Oroli (O'zbekiston)da piyoda boshladingiz! Resurs yig'ilganda baza avtomatik quriladi.");
+      showToast("🚶 Baza Oroli (O'zbekiston)da piyoda boshladingiz! Aholi, qo'shin va avto-qurilish faol.");
     });
 
     // =========================================================================
-    // 10. SIMULATION LOOP, SMART ENEMIES, MINIMAP & HIGH-FPS RENDERING
+    // 11. SIMULATION LOOP, SMART ENEMIES, MINIMAP & HIGH-FPS RENDERING
     // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -2714,16 +3615,23 @@
       document.getElementById("res-stone").textContent = Math.floor(state.resources.stone);
       document.getElementById("res-gold").textContent = Math.floor(state.resources.gold);
       document.getElementById("res-crystal").textContent = Math.floor(state.resources.crystal);
+      document.getElementById("res-pop").textContent = state.population;
       document.getElementById("res-kills").textContent = state.kills;
       document.getElementById("amikin-count").textContent = state.ownedAmikins.length;
 
       const autoEl = document.getElementById("hud-auto-status");
       if (autoEl) {
-        autoEl.textContent = `${state.autoBuildEnabled ? "🏗️ Avto-Qurilish: Yoqilgan" : "⏸️ Avto-Qurilish: O'chiq"} • Manzilgoh: ${getSettlementStageLabel()} • Qo'shin: ${alliedTroops.length}`;
+        autoEl.textContent = `${state.autoBuildEnabled ? "🏗️ Avto-Qurilish: Tez" : "⏸️ Avto-Qurilish: O'chiq"} • ${getSettlementStageLabel()} • Qo'shin: ${state.troopCount}`;
       }
 
-      const embarkBtn = document.getElementById("btn-act-embark");
-      embarkBtn.textContent = state.onFoot ? "⛵ KEMAGA CHIQISH" : "🚶 OROLGA TUSHISH";
+      const sensorEl = document.getElementById("proximity-sensor");
+      nearbyBuildingDef = findNearbyBaseBuilding();
+      if (state.onFoot && nearbyBuildingDef) {
+        sensorEl.style.display = "inline-flex";
+        document.getElementById("proximity-label").textContent = `${nearbyBuildingDef.name} Menyusi [E]`;
+      } else {
+        sensorEl.style.display = "none";
+      }
     }
 
     function drawMinimap() {
@@ -2740,7 +3648,7 @@
       for (const isl of islands) {
         const ix = cx + isl.x * scale;
         const iy = cy + isl.z * scale;
-        const ir = Math.max(3, Math.max(isl.scaleX, isl.scaleZ) * scale);
+        const ir = Math.max(2.5, Math.max(isl.scaleX, isl.scaleZ) * scale);
         minimapCtx.fillStyle = isl.isBase ? "#fbbf24" : "#34d399";
         minimapCtx.beginPath();
         minimapCtx.arc(ix, iy, ir, 0, Math.PI * 2);
@@ -2749,18 +3657,18 @@
 
       const px = cx + (state.onFoot ? state.playerFoot.x : state.ship.x) * scale;
       const py = cy + (state.onFoot ? state.playerFoot.z : state.ship.z) * scale;
-      minimapCtx.fillStyle = "#ef4444";
+      minimapCtx.fillStyle = "#60a5fa";
       minimapCtx.beginPath();
       minimapCtx.arc(px, py, 3, 0, Math.PI * 2);
       minimapCtx.fill();
     }
 
     function updateSimulation(dt) {
-      // Resource node cooldown recovery
+      // Resource node cooldown recovery (accelerated)
       for (let i = 0; i < resourceNodes.length; i++) {
         const rn = resourceNodes[i];
         if (rn.cooldown > 0) {
-          rn.cooldown -= dt;
+          rn.cooldown -= dt * getWorkSpeedMultiplier();
           if (rn.cooldown <= 0) {
             rn.cooldown = 0;
             if (useWebGL && rn.mesh) rn.mesh.visible = true;
@@ -2768,21 +3676,41 @@
         }
       }
 
-      // Passive Base Island income & automatic construction
+      // Accelerated income, population growth, troop growth, and auto-building
       if (state.started) {
-        state.baseTimers.income -= dt;
-        if (state.baseTimers.income <= 0) {
-          state.baseTimers.income = 10;
-          const goldInc = 5 + (state.baseBuildings.houses - 1) * 4 + (state.baseBuildings.hall - 1) * 5;
-          const woodInc = 3 + (state.baseBuildings.tower - 1) * 2;
+        const workMult = getWorkSpeedMultiplier();
+
+        state.timers.income -= dt * workMult;
+        if (state.timers.income <= 0) {
+          state.timers.income = 5.5;
+          const goldInc = 7 + (state.baseBuildings.houses - 1) * 5 + (state.baseBuildings.hall - 1) * 6 + Math.floor(state.population * 0.25);
+          const woodInc = 5 + (state.baseBuildings.tower - 1) * 3;
           state.resources.gold += goldInc;
           state.resources.wood += woodInc;
           updateHUD();
         }
 
-        state.baseTimers.autoBuild -= dt;
-        if (state.baseTimers.autoBuild <= 0) {
-          state.baseTimers.autoBuild = 2.2;
+        state.timers.popGrowth -= dt * workMult;
+        if (state.timers.popGrowth <= 0) {
+          state.timers.popGrowth = 4.5;
+          const popGain = 1 + Math.floor(state.baseBuildings.houses / 2);
+          state.population += popGain;
+          refreshBaseBuildingsAndPopulation();
+          updateHUD();
+        }
+
+        state.timers.troopGrowth -= dt * workMult;
+        if (state.timers.troopGrowth <= 0) {
+          state.timers.troopGrowth = 5.0;
+          const troopGain = 1 + Math.floor(state.baseBuildings.barracks / 3);
+          state.troopCount += troopGain;
+          refreshBaseBuildingsAndPopulation();
+          updateHUD();
+        }
+
+        state.timers.autoBuild -= dt * workMult;
+        if (state.timers.autoBuild <= 0) {
+          state.timers.autoBuild = 1.2;
           runAutoBaseConstruction(false);
         }
       }
@@ -2798,7 +3726,7 @@
       let rot = 0;
       if (input.keys["KeyZ"] || input.dpad.rotL) rot += 1;
       if (input.keys["KeyX"] || input.dpad.rotR) rot -= 1;
-      state.camera.yaw += rot * 1.8 * dt;
+      state.camera.yaw += rot * 1.9 * dt;
 
       const mLen = Math.hypot(mx, my);
       if (mLen > 1) {
@@ -2806,11 +3734,13 @@
         my /= mLen;
       }
 
-      // Movement: strict island-only when on foot; open sea when on ship
+      let isPlayerMoving = false;
+
       if (state.started && !state.inCabin) {
         if (state.onFoot) {
-          const walkSpeed = 24 + state.weapons.sword * 0.8;
+          const walkSpeed = 28 + state.weapons.sword * 0.9;
           if (mLen > 0.05) {
+            isPlayerMoving = true;
             const camYaw = state.camera.yaw;
             const forwardX = Math.sin(camYaw);
             const forwardZ = Math.cos(camYaw);
@@ -2822,7 +3752,6 @@
             const nextX = state.playerFoot.x + moveXWorld * walkSpeed * dt;
             const nextZ = state.playerFoot.z + moveZWorld * walkSpeed * dt;
 
-            // Enforce strict on-foot stay inside an island and out of lakes
             if (isPointOnIsland(nextX, nextZ) && !isPointInLake(nextX, nextZ)) {
               state.playerFoot.x = nextX;
               state.playerFoot.z = nextZ;
@@ -2838,15 +3767,15 @@
             state.ship.yaw -= mx * stg.turnRate * dt;
           }
           if (Math.abs(my) > 0.05) {
-            state.ship.speed += (-my * maxSpd - state.ship.speed) * Math.min(1, dt * 4.5);
+            state.ship.speed += (-my * maxSpd - state.ship.speed) * Math.min(1, dt * 5.0);
           } else {
             state.ship.speed *= Math.max(0, 1 - dt * 2.2);
           }
 
           const nextSX = state.ship.x + Math.sin(state.ship.yaw) * state.ship.speed * dt;
           const nextSZ = state.ship.z + Math.cos(state.ship.yaw) * state.ship.speed * dt;
-          const clampedX = Math.max(-WORLD_RADIUS * 0.92, Math.min(WORLD_RADIUS * 0.92, nextSX));
-          const clampedZ = Math.max(-WORLD_RADIUS * 0.92, Math.min(WORLD_RADIUS * 0.92, nextSZ));
+          const clampedX = Math.max(-WORLD_RADIUS * 0.94, Math.min(WORLD_RADIUS * 0.94, nextSX));
+          const clampedZ = Math.max(-WORLD_RADIUS * 0.94, Math.min(WORLD_RADIUS * 0.94, nextSZ));
 
           if (!isPointOnIsland(clampedX, clampedZ)) {
             state.ship.x = clampedX;
@@ -2854,55 +3783,74 @@
           } else {
             state.ship.speed *= -0.25;
           }
+
+          rescueNearbySurvivorBoats(65);
         }
       }
 
-      // Allied troops gentle patrol around their posts on Base Island
-      for (let i = 0; i < alliedTroops.length; i++) {
-        const tr = alliedTroops[i];
-        tr.phase += dt * 1.4;
-        tr.x = tr.homeX + Math.cos(tr.phase) * 3.5;
-        tr.z = tr.homeZ + Math.sin(tr.phase) * 3.5;
-        if (useWebGL && tr.mesh) tr.mesh.position.set(tr.x, 3.35, tr.z);
+      // Animate walking citizens & troops on Base Island
+      for (let i = 0; i < alliedCitizens.length; i++) {
+        const cz = alliedCitizens[i];
+        cz.phase += dt * 1.6;
+        cz.x = cz.homeX + Math.cos(cz.phase) * 5.5;
+        cz.z = cz.homeZ + Math.sin(cz.phase) * 5.5;
+        if (useWebGL && cz.mesh) {
+          cz.mesh.position.set(cz.x, 2.6, cz.z);
+          cz.mesh.rotation.y = Math.atan2(-Math.sin(cz.phase), Math.cos(cz.phase));
+          animateHumanoidLimbs(cz.mesh, cz.phase, true);
+        }
       }
 
-      // Wild companion "Uy Hayvonlari" idle movement
+      for (let i = 0; i < alliedTroops.length; i++) {
+        const tr = alliedTroops[i];
+        tr.phase += dt * 1.8;
+        tr.x = tr.homeX + Math.cos(tr.phase) * 4.2;
+        tr.z = tr.homeZ + Math.sin(tr.phase) * 4.2;
+        if (useWebGL && tr.mesh) {
+          tr.mesh.position.set(tr.x, 2.6, tr.z);
+          tr.mesh.rotation.y = Math.atan2(-Math.sin(tr.phase), Math.cos(tr.phase));
+          animateHumanoidLimbs(tr.mesh, tr.phase, true);
+        }
+      }
+
+      // Animate realistic multi-part wild companion "Uy Hayvonlari"
       for (let i = 0; i < wildAmikins.length; i++) {
         const wa = wildAmikins[i];
-        wa.phase += dt * 1.5;
-        const nx = wa.homeX + Math.cos(wa.phase) * 8;
-        const nz = wa.homeZ + Math.sin(wa.phase) * 8;
+        wa.phase += dt * 1.6;
+        const nx = wa.homeX + Math.cos(wa.phase) * 10;
+        const nz = wa.homeZ + Math.sin(wa.phase) * 10;
         if (isPointOnIsland(nx, nz) && !isPointInLake(nx, nz)) {
           wa.x = nx;
           wa.z = nz;
         }
         if (useWebGL && wa.mesh) {
-          wa.mesh.position.set(wa.x, 3.8 + Math.abs(Math.sin(wa.phase * 2)) * 0.45, wa.z);
-          wa.mesh.rotation.y = wa.phase;
+          const isBird = wa.catalogId === "voltaris_eagle";
+          wa.mesh.position.set(wa.x, isBird ? 4.4 + Math.sin(wa.phase * 2.2) * 0.6 : 2.6, wa.z);
+          wa.mesh.rotation.y = Math.atan2(-Math.sin(wa.phase), Math.cos(wa.phase));
+          animateAnimalParts(wa.mesh, wa.phase);
         }
       }
 
-      // Obstacle-aware smart enemy Vikings on resource islands
+      // Obstacle-aware smart enemy Vikings on islands
       for (let i = 0; i < enemyVikings.length; i++) {
         const ev = enemyVikings[i];
         if (ev.attackCd > 0) ev.attackCd -= dt;
         const distToPlayer = Math.hypot(state.playerFoot.x - ev.x, state.playerFoot.z - ev.z);
 
-        let goalX = ev.homeX + Math.cos(performance.now() * 0.001 + i) * 14;
-        let goalZ = ev.homeZ + Math.sin(performance.now() * 0.001 + i) * 14;
-        let speedMult = 0.65;
+        let goalX = ev.homeX + Math.cos(performance.now() * 0.001 + i) * 16;
+        let goalZ = ev.homeZ + Math.sin(performance.now() * 0.001 + i) * 16;
+        let speedMult = 0.7;
 
-        if (state.onFoot && distToPlayer < 135) {
+        if (state.onFoot && distToPlayer < 155) {
           if (ev.hp < ev.maxHp * 0.28) {
-            // Smart tactical retreat/strafe when low HP
-            const awayAng = Math.atan2(ev.x - state.playerFoot.x, ev.z - state.playerFoot.z) + ev.strafeDir * 0.6;
-            goalX = ev.x + Math.cos(awayAng) * 25;
-            goalZ = ev.z + Math.sin(awayAng) * 25;
-            speedMult = 1.05;
+            const awayAng = Math.atan2(ev.x - state.playerFoot.x, ev.z - state.playerFoot.z) + ev.strafeDir * 0.7;
+            goalX = ev.x + Math.cos(awayAng) * 28;
+            goalZ = ev.z + Math.sin(awayAng) * 28;
+            speedMult = 1.08;
           } else {
             goalX = state.playerFoot.x;
             goalZ = state.playerFoot.z;
-            speedMult = 1.0;
+            speedMult = 1.05;
           }
         }
 
@@ -2910,9 +3858,8 @@
         let stepX = ev.x + Math.cos(ang) * ev.speed * speedMult * dt;
         let stepZ = ev.z + Math.sin(ang) * ev.speed * speedMult * dt;
 
-        // Avoid lakes & resource obstacles by steering around
         if (!isPointOnIsland(stepX, stepZ) || isPointInLake(stepX, stepZ)) {
-          ang += ev.strafeDir * 1.15;
+          ang += ev.strafeDir * 1.25;
           stepX = ev.x + Math.cos(ang) * ev.speed * speedMult * dt;
           stepZ = ev.z + Math.sin(ang) * ev.speed * speedMult * dt;
         }
@@ -2921,8 +3868,8 @@
           ev.z = stepZ;
         }
 
-        if (state.onFoot && distToPlayer < 12 && ev.attackCd <= 0) {
-          ev.attackCd = 1.35;
+        if (state.onFoot && distToPlayer < 13 && ev.attackCd <= 0) {
+          ev.attackCd = 1.3;
           const armorReduction = Math.min(0.65, state.weapons.shield * 0.05 + state.baseBuildings.weapons * 0.03);
           const taken = Math.max(3, Math.round(ev.atk * (1 - armorReduction)));
           state.playerFoot.hp = Math.max(0, state.playerFoot.hp - taken);
@@ -2931,14 +3878,18 @@
             state.playerFoot.hp = state.playerFoot.maxHp;
             if (baseIsland) {
               state.playerFoot.x = baseIsland.x;
-              state.playerFoot.z = baseIsland.z + 25;
+              state.playerFoot.z = baseIsland.z + 45;
             }
-            showToast("🛡️ Dushman Vikinglar zarba berdi — Baza Orolida qayta tiklandingiz!");
+            showToast("🛡️ Dushman Vikinglar zarba berdi — O'zbekiston Baza Orolida qayta tiklandingiz!");
           }
           updateHUD();
         }
 
-        if (useWebGL && ev.mesh) ev.mesh.position.set(ev.x, 3.55, ev.z);
+        if (useWebGL && ev.mesh) {
+          ev.mesh.position.set(ev.x, 2.6, ev.z);
+          ev.mesh.rotation.y = ang;
+          animateHumanoidLimbs(ev.mesh, performance.now() * 0.002 + i, true);
+        }
       }
 
       // Enemy ships at sea
@@ -2950,9 +3901,9 @@
         if (es.fireCd > 0) es.fireCd -= dt;
         const dist = Math.hypot(anchorX - es.x, anchorZ - es.z);
 
-        if (!state.onFoot && dist < 42 && Math.random() < 0.03) {
-          const wLoot = Math.round((10 + state.ship.stage * 3) * (1 + (state.cabinUpgrades.cargo - 1) * 0.25));
-          const gLoot = Math.round(12 + state.ship.stage * 4);
+        if (!state.onFoot && dist < 44 && Math.random() < 0.03) {
+          const wLoot = Math.round((12 + state.ship.stage * 3) * (1 + (state.cabinUpgrades.cargo - 1) * 0.25));
+          const gLoot = Math.round(14 + state.ship.stage * 4);
           state.resources.wood += wLoot;
           state.resources.gold += gLoot;
           sfx.gather();
@@ -2960,23 +3911,23 @@
           showToast(`⛵ Kemada dengiz o'ljasi yig'ildi (+${wLoot}🪵, +${gLoot}🪙)!`);
         }
 
-        if (!state.onFoot && dist < 340 && dist > 1) {
+        if (!state.onFoot && dist < 420 && dist > 1) {
           const angToPlayer = Math.atan2(anchorX - es.x, anchorZ - es.z);
           es.yaw = angToPlayer;
-          const nx = es.x + Math.sin(es.yaw) * 24 * dt;
-          const nz = es.z + Math.cos(es.yaw) * 24 * dt;
+          const nx = es.x + Math.sin(es.yaw) * 28 * dt;
+          const nz = es.z + Math.cos(es.yaw) * 28 * dt;
           if (!isPointOnIsland(nx, nz)) {
             es.x = nx;
             es.z = nz;
           }
-          if (dist < 130 && es.fireCd <= 0) {
-            es.fireCd = 2.4;
-            spawnProjectile(es.x, 2.2, es.z, Math.sin(es.yaw) * 48, Math.cos(es.yaw) * 48, false, 12, false);
+          if (dist < 155 && es.fireCd <= 0) {
+            es.fireCd = 2.3;
+            spawnProjectile(es.x, 2.2, es.z, Math.sin(es.yaw) * 52, Math.cos(es.yaw) * 52, false, 12);
           }
         } else {
           es.yaw += dt * 0.4;
-          const nx = es.x + Math.sin(es.yaw) * 16 * dt;
-          const nz = es.z + Math.cos(es.yaw) * 16 * dt;
+          const nx = es.x + Math.sin(es.yaw) * 18 * dt;
+          const nz = es.z + Math.cos(es.yaw) * 18 * dt;
           if (!isPointOnIsland(nx, nz)) {
             es.x = nx;
             es.z = nz;
@@ -2989,11 +3940,21 @@
         }
       }
 
-      // Floating sea crates motion for ship resource collection
+      // Stranded survivor boats bobbing on the sea
+      for (let i = 0; i < survivorBoats.length; i++) {
+        const sb = survivorBoats[i];
+        sb.phase += dt * 1.5;
+        if (useWebGL && sb.mesh) {
+          sb.mesh.position.y = 0.2 + Math.sin(sb.phase) * 0.25;
+          sb.mesh.rotation.z = Math.sin(sb.phase * 0.7) * 0.08;
+        }
+      }
+
+      // Floating sea crates motion
       for (let i = 0; i < seaCrates.length; i++) {
         const sc = seaCrates[i];
         sc.phase += dt * 1.6;
-        if (useWebGL && sc.mesh && Math.hypot(sc.x - anchorX, sc.z - anchorZ) < 1500) {
+        if (useWebGL && sc.mesh && Math.hypot(sc.x - anchorX, sc.z - anchorZ) < 1800) {
           sc.mesh.position.y = 0.55 + Math.sin(sc.phase) * 0.28;
           sc.mesh.rotation.y = sc.phase * 0.5;
         }
@@ -3003,7 +3964,7 @@
       if (state.started && !bossObj) {
         state.bossTimer -= dt;
         if (state.bossTimer <= 0) {
-          state.bossTimer = 55;
+          state.bossTimer = 50;
           spawnBossLeviathan();
         }
       } else if (bossObj) {
@@ -3011,17 +3972,17 @@
         const dx = anchorX - bossObj.x;
         const dz = anchorZ - bossObj.z;
         const d = Math.hypot(dx, dz) || 1;
-        if (d < 420 && d > 55) {
-          const nx = bossObj.x + (dx / d) * 20 * dt;
-          const nz = bossObj.z + (dz / d) * 20 * dt;
+        if (d < 480 && d > 55) {
+          const nx = bossObj.x + (dx / d) * 22 * dt;
+          const nz = bossObj.z + (dz / d) * 22 * dt;
           if (!isPointOnIsland(nx, nz)) {
             bossObj.x = nx;
             bossObj.z = nz;
           }
         }
-        if (!state.onFoot && d < 165 && bossObj.fireCd <= 0) {
-          bossObj.fireCd = 2.6;
-          spawnProjectile(bossObj.x, 2.5, bossObj.z, (dx / d) * 52, (dz / d) * 52, false, 18, false);
+        if (!state.onFoot && d < 175 && bossObj.fireCd <= 0) {
+          bossObj.fireCd = 2.5;
+          spawnProjectile(bossObj.x, 2.5, bossObj.z, (dx / d) * 56, (dz / d) * 56, false, 18);
         }
         if (useWebGL && bossObj.mesh) {
           bossObj.mesh.position.set(bossObj.x, 2.2, bossObj.z);
@@ -3029,7 +3990,7 @@
         }
       }
 
-      // Update projectiles & collisions
+      // Update projectiles & collisions (including capturing enemy population/troops)
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const p = projectiles[i];
         p.life -= dt;
@@ -3040,10 +4001,9 @@
         let hit = false;
 
         if (p.fromPlayer) {
-          // Wild companion "Uy Hayvonlari" (weaken <= 40% HP so player can tame)
           for (let j = wildAmikins.length - 1; j >= 0; j--) {
             const wa = wildAmikins[j];
-            if (Math.hypot(p.x - wa.x, p.z - wa.z) < 5.5) {
+            if (Math.hypot(p.x - wa.x, p.z - wa.z) < 6.0) {
               const minHpFloor = Math.ceil(wa.maxHp * 0.12);
               wa.hp = Math.max(minHpFloor, wa.hp - p.dmg);
               spawnBurstParticles(wa.x, 4.0, wa.z, 0xfbbf24, 5);
@@ -3057,11 +4017,10 @@
             }
           }
 
-          // Smart enemy Vikings
           if (!hit) {
             for (let j = enemyVikings.length - 1; j >= 0; j--) {
               const ev = enemyVikings[j];
-              if (Math.hypot(p.x - ev.x, p.z - ev.z) < 5.2) {
+              if (Math.hypot(p.x - ev.x, p.z - ev.z) < 5.6) {
                 ev.hp -= p.dmg;
                 spawnBurstParticles(ev.x, 3.8, ev.z, 0xef4444, 5);
                 sfx.hit();
@@ -3070,23 +4029,27 @@
                   if (useWebGL && ev.mesh) worldGroup.remove(ev.mesh);
                   enemyVikings.splice(j, 1);
                   state.kills += 1;
-                  state.resources.gold += 28;
-                  state.resources.wood += 14;
-                  grantXp(35);
+                  state.resources.gold += 30;
+                  state.resources.wood += 16;
+                  const capPop = 2;
+                  const capTroop = 1;
+                  state.population += capPop;
+                  state.troopCount += capTroop;
+                  refreshBaseBuildingsAndPopulation();
+                  grantXp(40);
                   saveProgress();
                   updateHUD();
-                  showToast("⚔️ Dushman Viking mag'lub etildi! (+28🪙, +14🪵)");
+                  showToast(`⚔️ Dushman Viking yengildi! +${capPop} aholi va +${capTroop} qo'shin olindi!`);
                 }
                 break;
               }
             }
           }
 
-          // Enemy ships
           if (!hit) {
             for (let j = enemyShips.length - 1; j >= 0; j--) {
               const es = enemyShips[j];
-              if (Math.hypot(p.x - es.x, p.z - es.z) < 9.5) {
+              if (Math.hypot(p.x - es.x, p.z - es.z) < 10.0) {
                 es.hp -= p.dmg;
                 spawnBurstParticles(es.x, 2.2, es.z, 0xf97316, 6);
                 sfx.hit();
@@ -3095,21 +4058,25 @@
                   if (useWebGL && es.mesh) worldGroup.remove(es.mesh);
                   enemyShips.splice(j, 1);
                   state.kills += 1;
-                  state.resources.gold += 45;
-                  state.resources.wood += 25;
-                  grantXp(50);
+                  state.resources.gold += 48;
+                  state.resources.wood += 26;
+                  const capPop = 3;
+                  const capTroop = 2;
+                  state.population += capPop;
+                  state.troopCount += capTroop;
+                  refreshBaseBuildingsAndPopulation();
+                  grantXp(55);
                   spawnEnemyShip();
                   saveProgress();
                   updateHUD();
-                  showToast("💥 Dushman kemasi cho'ktirildi! (+45🪙, +25🪵)");
+                  showToast(`💥 Dushman kemasi qo'lga olindi! +${capPop} aholi va +${capTroop} qo'shin qo'shildi!`);
                 }
                 break;
               }
             }
           }
 
-          // Boss Leviathan
-          if (!hit && bossObj && Math.hypot(p.x - bossObj.x, p.z - bossObj.z) < 13) {
+          if (!hit && bossObj && Math.hypot(p.x - bossObj.x, p.z - bossObj.z) < 13.5) {
             bossObj.hp -= p.dmg;
             spawnBurstParticles(p.x, 2.5, p.z, 0xf43f5e, 6);
             sfx.hit();
@@ -3120,23 +4087,25 @@
               bossObj = null;
               updateBossBar();
               state.kills += 1;
-              state.resources.gold += 140;
+              state.resources.gold += 150;
               state.resources.crystal += 25;
-              grantXp(120);
+              state.population += 6;
+              state.troopCount += 4;
+              refreshBaseBuildingsAndPopulation();
+              grantXp(130);
               saveProgress();
               updateHUD();
-              showToast("🏆 Dengiz Ajdarhosi yengildi! (+140🪙, +25💎)");
+              showToast("🏆 Dengiz Ajdarhosi yengildi! (+150🪙, +6 aholi, +4 qo'shin)");
             }
           }
         } else {
-          // Enemy projectile hitting player ship or foot
-          if (!state.onFoot && Math.hypot(p.x - state.ship.x, p.z - state.ship.z) < 8.5) {
+          if (!state.onFoot && Math.hypot(p.x - state.ship.x, p.z - state.ship.z) < 9.0) {
             state.ship.hp = Math.max(15, state.ship.hp - p.dmg);
             spawnBurstParticles(state.ship.x, 2.0, state.ship.z, 0xef4444, 5);
             sfx.hit();
             hit = true;
             updateHUD();
-          } else if (state.onFoot && Math.hypot(p.x - state.playerFoot.x, p.z - state.playerFoot.z) < 4.5) {
+          } else if (state.onFoot && Math.hypot(p.x - state.playerFoot.x, p.z - state.playerFoot.z) < 4.8) {
             state.playerFoot.hp = Math.max(10, state.playerFoot.hp - p.dmg);
             sfx.hit();
             hit = true;
@@ -3179,17 +4148,21 @@
           playerFootMesh.visible = state.onFoot;
           playerFootMesh.position.set(state.playerFoot.x, 2.6, state.playerFoot.z);
           playerFootMesh.rotation.y = state.playerFoot.yaw;
+          animateHumanoidLimbs(playerFootMesh, performance.now() * 0.002, isPlayerMoving);
         }
         if (activeAmikinMesh) {
           activeAmikinMesh.visible = state.onFoot;
-          const followX = state.playerFoot.x - Math.sin(state.playerFoot.yaw) * 3.2;
-          const followZ = state.playerFoot.z - Math.cos(state.playerFoot.yaw) * 3.2;
-          activeAmikinMesh.position.set(followX, 2.6, followZ);
+          const followX = state.playerFoot.x - Math.sin(state.playerFoot.yaw) * 3.8;
+          const followZ = state.playerFoot.z - Math.cos(state.playerFoot.yaw) * 3.8;
+          const petObj = state.ownedAmikins[state.activeAmikin];
+          const isEagle = petObj && petObj.catalogId === "voltaris_eagle";
+          activeAmikinMesh.position.set(followX, isEagle ? 4.3 : 2.6, followZ);
           activeAmikinMesh.rotation.y = state.playerFoot.yaw;
+          animateAnimalParts(activeAmikinMesh, performance.now() * 0.0022);
         }
 
         const focusX = state.onFoot ? state.playerFoot.x : state.ship.x;
-        const focusY = state.onFoot ? 5.2 : 4.2;
+        const focusY = state.onFoot ? 5.6 : 4.6;
         const focusZ = state.onFoot ? state.playerFoot.z : state.ship.z;
 
         const horizDist = Math.cos(state.camera.pitch) * state.camera.distance;
@@ -3219,7 +4192,7 @@
       const cy = h * 0.5;
       const anchorX = state.onFoot ? state.playerFoot.x : state.ship.x;
       const anchorZ = state.onFoot ? state.playerFoot.z : state.ship.z;
-      const zoom = 1.1;
+      const zoom = 0.65;
 
       for (const isl of islands) {
         fbCtx.beginPath();
@@ -3241,7 +4214,7 @@
     }
 
     // =========================================================================
-    // 11. MAIN ANIMATION LOOP & BOOTSTRAP
+    // 12. MAIN ANIMATION LOOP & BOOTSTRAP
     // =========================================================================
     let lastTime = performance.now();
     let uiAccum = 0;
@@ -3262,6 +4235,9 @@
       if (uiAccum >= 0.25) {
         uiAccum = 0;
         drawMinimap();
+        if (!worldMapModal.classList.contains("hidden")) {
+          drawFullWorldMap();
+        }
       }
     }
 
